@@ -1,0 +1,40 @@
+cells3-n50-uniform-t00 a=0 E=11 stock=37 none=34 all=34 epi= joint=34/34 (22 ev) enum=34 x2048 best@v13 2.694s
+cells3-n50-uniform-t00 a=0.1 E=11 stock=37 none=34 all=34 epi= joint=34/34 (22 ev) enum=34 x2048 best@v13 2.124s
+cells3-n50-uniform-t00 a=0.25 E=11 stock=37 none=34 all=34 epi= joint=34/34 (22 ev) enum=34 x2048 best@v13 2.165s
+cells3-n50-uniform-t00 a=0.5 E=11 stock=37 none=34 all=35 epi= joint=34/34 (22 ev) enum=34 x1792 best@v13 2.084s
+cells3-n50-uniform-t01 a=0 E=11 stock=45 none=28 all=32 epi= joint=28/28 (34 ev) enum=28 x512 best@v13 1.809s
+cells3-n50-uniform-t01 a=0.1 E=11 stock=45 none=28 all=32 epi= joint=28/28 (34 ev) enum=28 x512 best@v13 1.452s
+cells3-n50-uniform-t01 a=0.25 E=11 stock=45 none=28 all=32 epi= joint=28/28 (34 ev) enum=28 x512 best@v13 1.534s
+cells3-n50-uniform-t01 a=0.5 E=11 stock=45 none=28 all=32 epi= joint=28/28 (34 ev) enum=28 x512 best@v13 1.979s
+cells3-n50-uniform-t02 a=0 E=12 stock=33 none=27 all=27 epi= joint=27/27 (24 ev) enum=27 x4096 best@v13 6.395s
+cells3-n50-uniform-t02 a=0.1 E=12 stock=33 none=27 all=27 epi= joint=27/27 (24 ev) enum=27 x4096 best@v13 6.903s
+cells3-n50-uniform-t02 a=0.25 E=12 stock=33 none=27 all=27 epi= joint=27/27 (24 ev) enum=27 x4096 best@v13 7.478s
+cells3-n50-uniform-t02 a=0.5 E=12 stock=33 none=27 all=27 epi= joint=27/27 (24 ev) enum=27 x4096 best@v13 7.423s
+cells3-n50-uniform-t03 a=0 E=16 stock=36 none=25 all=25 epi= joint=25/25 (32 ev) enum=25 x53248 best@v13 71.395s
+cells3-n50-uniform-t03 a=0.1 E=16 stock=36 none=25 all=25 epi= joint=25/25 (32 ev) enum=25 x46080 best@v13 69.601s
+cells3-n50-uniform-t03 a=0.25 E=16 stock=36 none=25 all=25.75 epi= joint=25/25 (40 ev) enum=25 x30720 best@v13 45.486s
+cells3-n50-uniform-t03 a=0.5 E=16 stock=36 none=25 all=27.5 epi= joint=25/25 (44 ev) enum=25 x28800 best@v13 37.905s
+cells3-n50-uniform-t04 a=0 E=10 stock=41 none=36 all=36 epi= joint=36/36 (20 ev) enum=36 x1024 best@v28 1.28s
+cells3-n50-uniform-t04 a=0.1 E=10 stock=41 none=36 all=36 epi= joint=36/36 (20 ev) enum=36 x1024 best@v28 1.413s
+cells3-n50-uniform-t04 a=0.25 E=10 stock=41 none=36 all=36 epi= joint=36/36 (20 ev) enum=36 x1024 best@v28 1.361s
+cells3-n50-uniform-t04 a=0.5 E=10 stock=41 none=36 all=36 epi= joint=36/36 (20 ev) enum=36 x1024 best@v28 1.322s
+pumpkin-n50-uniform-t00 a=0 E=44 stock=37 none=33 all=31 epi= joint=31/30 (106 ev) best@v10..v12 3.383s
+pumpkin-n50-uniform-t00 a=0.1 E=44 stock=37 none=33 all=31.8 epi= joint=30.5/30 (187 ev) best@v49 6.865s
+pumpkin-n50-uniform-t00 a=0.25 E=44 stock=37 none=33 all=33 epi= joint=31.25/31.25 (148 ev) best@v10..v12 11.12s
+pumpkin-n50-uniform-t00 a=0.5 E=44 stock=37 none=33 all=35 epi= joint=33/32.5 (96 ev) best@v10..v12 4.644s
+pumpkin-n50-uniform-t01 a=0 E=44 stock=33 none=29 all=29 epi= joint=29/29 (88 ev) best@v49 8.459s
+pumpkin-n50-uniform-t01 a=0.1 E=44 stock=33 none=29 all=29 epi= joint=29/29 (88 ev) best@v49 8.741s
+pumpkin-n50-uniform-t01 a=0.25 E=44 stock=33 none=29 all=29 epi= joint=29/29 (88 ev) best@v49 8.402s
+pumpkin-n50-uniform-t01 a=0.5 E=44 stock=33 none=29 all=29 epi= joint=29/29 (88 ev) best@v49 8.828s
+pumpkin-n50-uniform-t02 a=0 E=44 stock=32 none=26 all=26 epi= joint=26/26 (88 ev) best@v49 7.495s
+pumpkin-n50-uniform-t02 a=0.1 E=44 stock=32 none=26 all=26 epi= joint=26/26 (88 ev) best@v49 6.929s
+pumpkin-n50-uniform-t02 a=0.25 E=44 stock=32 none=26 all=26 epi= joint=26/26 (88 ev) best@v49 7.025s
+pumpkin-n50-uniform-t02 a=0.5 E=44 stock=32 none=26 all=27.5 epi= joint=26/26 (89 ev) best@v49 6.941s
+pumpkin-n50-uniform-t03 a=0 E=44 stock=34 none=26 all=27 epi= joint=26/26 (88 ev) best@v34 7.487s
+pumpkin-n50-uniform-t03 a=0.1 E=44 stock=34 none=26 all=27.8 epi= joint=26/26 (88 ev) best@v34 7.231s
+pumpkin-n50-uniform-t03 a=0.25 E=44 stock=34 none=26 all=29 epi= joint=26/26 (91 ev) best@v34 7.162s
+pumpkin-n50-uniform-t03 a=0.5 E=44 stock=34 none=26 all=31 epi= joint=26/26 (103 ev) best@v34 7.576s
+pumpkin-n50-uniform-t04 a=0 E=44 stock=29 none=21 all=20 epi= joint=21/14 (122 ev) best@v38 0.306s
+pumpkin-n50-uniform-t04 a=0.1 E=44 stock=29 none=21 all=20.9 epi= joint=21/14 (122 ev) best@v38 0.233s
+pumpkin-n50-uniform-t04 a=0.25 E=44 stock=29 none=21 all=22.25 epi= joint=21/15.25 (121 ev) best@v38..v48 0.259s
+pumpkin-n50-uniform-t04 a=0.5 E=44 stock=29 none=21 all=24.5 epi= joint=21/16.5 (168 ev) best@v42..v48 0.212s

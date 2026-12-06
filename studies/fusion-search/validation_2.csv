@@ -1,0 +1,51 @@
+graph,check,mine,ref,src,ok
+cells3-n50-uniform-t00,memmodel A,34,34,out_p2,1
+cells3-n50-uniform-t00,memmodel A+D,34,34,out_p2,1
+cells3-n50-uniform-t00,stock vs project simulate,37,37,graph.js simulate,1
+cells3-n50-uniform-t00,none vs project exactOpt,34,34,exact.js exactOpt,1
+cells3-n50-uniform-t00,all vs project exactOpt,34,34,exact.js exactOpt,1
+cells3-n50-uniform-t01,memmodel A,28,28,out_p2+memmodel_rerun,1
+cells3-n50-uniform-t01,memmodel A+D,32,32,out_p2+memmodel_rerun,1
+cells3-n50-uniform-t01,stock vs project simulate,45,45,graph.js simulate,1
+cells3-n50-uniform-t01,none vs project exactOpt,28,28,exact.js exactOpt,1
+cells3-n50-uniform-t01,all vs project exactOpt,32,32,exact.js exactOpt,1
+cells3-n50-uniform-t02,memmodel A,27,27,out_p2,1
+cells3-n50-uniform-t02,memmodel A+D,27,27,out_p2,1
+cells3-n50-uniform-t02,stock vs project simulate,33,33,graph.js simulate,1
+cells3-n50-uniform-t02,none vs project exactOpt,27,27,exact.js exactOpt,1
+cells3-n50-uniform-t02,all vs project exactOpt,27,27,exact.js exactOpt,1
+cells3-n50-uniform-t03,memmodel A,25,25,out_p2,1
+cells3-n50-uniform-t03,memmodel A+D,25,25,out_p2,1
+cells3-n50-uniform-t03,stock vs project simulate,36,36,graph.js simulate,1
+cells3-n50-uniform-t03,none vs project exactOpt,25,25,exact.js exactOpt,1
+cells3-n50-uniform-t03,all vs project exactOpt,25,25,exact.js exactOpt,1
+cells3-n50-uniform-t04,memmodel A,36,36,out_p2,1
+cells3-n50-uniform-t04,memmodel A+D,36,36,out_p2,1
+cells3-n50-uniform-t04,stock vs project simulate,41,41,graph.js simulate,1
+cells3-n50-uniform-t04,none vs project exactOpt,36,36,exact.js exactOpt,1
+cells3-n50-uniform-t04,all vs project exactOpt,36,36,exact.js exactOpt,1
+pumpkin-n50-uniform-t00,memmodel A,33,33,out_p2,1
+pumpkin-n50-uniform-t00,memmodel A+D,31,31,out_p2,1
+pumpkin-n50-uniform-t00,stock vs project simulate,37,37,graph.js simulate,1
+pumpkin-n50-uniform-t00,none vs project exactOpt,33,33,exact.js exactOpt,1
+pumpkin-n50-uniform-t00,all vs project exactOpt,31,31,exact.js exactOpt,1
+pumpkin-n50-uniform-t01,memmodel A,29,29,out_p2,1
+pumpkin-n50-uniform-t01,memmodel A+D,29,29,out_p2,1
+pumpkin-n50-uniform-t01,stock vs project simulate,33,33,graph.js simulate,1
+pumpkin-n50-uniform-t01,none vs project exactOpt,29,29,exact.js exactOpt,1
+pumpkin-n50-uniform-t01,all vs project exactOpt,29,29,exact.js exactOpt,1
+pumpkin-n50-uniform-t02,memmodel A,26,26,out_p2,1
+pumpkin-n50-uniform-t02,memmodel A+D,26,26,out_p2,1
+pumpkin-n50-uniform-t02,stock vs project simulate,32,32,graph.js simulate,1
+pumpkin-n50-uniform-t02,none vs project exactOpt,26,26,exact.js exactOpt,1
+pumpkin-n50-uniform-t02,all vs project exactOpt,26,26,exact.js exactOpt,1
+pumpkin-n50-uniform-t03,memmodel A,26,26,out_p2+memmodel_rerun,1
+pumpkin-n50-uniform-t03,memmodel A+D,27,27,out_p2+memmodel_rerun,1
+pumpkin-n50-uniform-t03,stock vs project simulate,34,34,graph.js simulate,1
+pumpkin-n50-uniform-t03,none vs project exactOpt,26,26,exact.js exactOpt,1
+pumpkin-n50-uniform-t03,all vs project exactOpt,27,27,exact.js exactOpt,1
+pumpkin-n50-uniform-t04,memmodel A,21,21,out_p2,1
+pumpkin-n50-uniform-t04,memmodel A+D,20,20,out_p2,1
+pumpkin-n50-uniform-t04,stock vs project simulate,29,29,graph.js simulate,1
+pumpkin-n50-uniform-t04,none vs project exactOpt,21,21,exact.js exactOpt,1
+pumpkin-n50-uniform-t04,all vs project exactOpt,20,20,exact.js exactOpt,1
