@@ -2,6 +2,7 @@
 //   peakmem selftest [name]
 //   peakmem run <e0..e8|all> [--out results] [--seed 1] [--threads 8] [--quick] [--graphs graphs]
 //   peakmem solve <graph.txt> [--evals N] [--seed S] [--cap STATES] [--out order.csv]
+//   peakmem arena [--out studies/arena] [--threads 8]
 #include "exp_search.hpp"
 #include "selftest_search.hpp"
 
@@ -17,6 +18,7 @@ int main(int argc, char** argv) {
         return 0;
     }
     if (argc >= 2 && std::strcmp(argv[1], "solve") == 0) return solve_main(argc, argv);
+    if (argc >= 2 && std::strcmp(argv[1], "arena") == 0) { all_selftests(); return arena_main(argc, argv); }
     if (argc >= 3 && std::strcmp(argv[1], "run") == 0) {
         Opt o;
         std::string what = argv[2];
@@ -47,6 +49,7 @@ int main(int argc, char** argv) {
         return 0;
     }
     std::fprintf(stderr, "usage: peakmem selftest [name] | peakmem run <e0..e8|all> [--out results] [--seed 1] [--threads 8] [--quick] [--graphs graphs]\n"
-                         "       peakmem solve <graph.txt> [--evals N] [--seed S] [--cap STATES] [--out order.csv]\n");
+                         "       peakmem solve <graph.txt> [--evals N] [--seed S] [--cap STATES] [--out order.csv]\n"
+                         "       peakmem arena [--out studies/arena] [--threads 8]\n");
     return 2;
 }
