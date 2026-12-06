@@ -1,6 +1,6 @@
 # Results: leximax acceptance at low budget (confirmatory, 2026-12-06)
 
-Pre-registration: `PREREGISTRATION.md`, commit 9120d20, made before any confirmatory run. All numbers below come from `python analyse.py`. Its full output is in `res/summary.txt`.
+Pre-registration: `PREREGISTRATION.md`, commit dde0c3d, made before any confirmatory run. All numbers below come from `python analyse.py`. Its full output is in `res/summary.txt`.
 
 ## What ran
 
@@ -53,7 +53,7 @@ A = `ga_keys_rndwin10_lexi`, B = `ga_keys_p32_rndwin10`, 100 full evaluations pe
    - Runs on the shared machine took 1.6–2× the pilot's per-run time.
    - The overshoot only showed up after S1. The primary batch was unaffected. S2 was run as planned because it was small. The design was not shrunk.
 2. **Pilot command.** The pilot was run with the command line that `sh run.sh pilot` contains, before `run.sh` existed. Its output is not in `res/log.txt`.
-3. **Analysis script.** The pre-registration said "written after this commit" only for the manifest. The analysis script was also written after the pre-registration commit, but committed (268f16e) before any confirmatory run (data commit e8ad59c).
+3. **Analysis script.** The pre-registration said "written after this commit" only for the manifest. The analysis script was also written after the pre-registration commit, but committed (c233c6b) before any confirmatory run (data commit 96408e2).
 4. **Output format.** After the first primary analysis, the printed p-value format changed from 4 decimals to 3 significant digits, because "0.0000" hid the value. The computation did not change.
 
 ## Caveats
