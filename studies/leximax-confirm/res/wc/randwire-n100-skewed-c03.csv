@@ -1,0 +1,11 @@
+config,evals_per_op,instance_id,family,n,seed,ref,lb_trap,best_peak,gap_pct,closed,time_s,budget_steps,steps_used,generations,lns_calls,lns_gains,lns_dp_steps,peak_ws_mb_so_far,peak_commit_mb_so_far
+ga_keys_p32_rndwin10,149,randwire-n100-skewed-c03,randwire,100,0,712,512,529,3.320,0.9150,0.294,1490000,1490000,382,381,169,276955,4.9,1.6
+ga_keys_p32_rndwin10,149,randwire-n100-skewed-c03,randwire,100,1,712,512,529,3.320,0.9150,0.297,1490000,1490000,386,385,195,257198,4.9,1.6
+ga_keys_p32_rndwin10,149,randwire-n100-skewed-c03,randwire,100,2,712,512,533,4.102,0.8950,0.296,1490000,1490000,381,381,216,271470,4.9,1.6
+ga_keys_p32_rndwin10,149,randwire-n100-skewed-c03,randwire,100,3,712,512,528,3.125,0.9200,0.307,1490000,1490000,371,370,201,304132,4.9,1.6
+ga_keys_p32_rndwin10,149,randwire-n100-skewed-c03,randwire,100,4,712,512,529,3.320,0.9150,0.336,1490000,1490000,374,373,194,294246,4.9,1.6
+ga_keys_p32_rndwin10,149,randwire-n100-skewed-c03,randwire,100,5,712,512,531,3.711,0.9050,0.400,1490000,1490000,391,390,196,246312,4.9,1.6
+ga_keys_p32_rndwin10,149,randwire-n100-skewed-c03,randwire,100,6,712,512,528,3.125,0.9200,0.565,1490000,1490000,381,380,189,274787,4.9,1.6
+ga_keys_p32_rndwin10,149,randwire-n100-skewed-c03,randwire,100,7,712,512,528,3.125,0.9200,0.362,1490000,1490000,380,380,207,276993,4.9,1.6
+ga_keys_p32_rndwin10,149,randwire-n100-skewed-c03,randwire,100,8,712,512,531,3.711,0.9050,0.305,1490000,1490000,382,381,188,273731,4.9,1.6
+ga_keys_p32_rndwin10,149,randwire-n100-skewed-c03,randwire,100,9,712,512,529,3.320,0.9150,0.305,1490000,1490000,377,376,156,294587,4.9,1.6
