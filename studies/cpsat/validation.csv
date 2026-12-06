@@ -1,0 +1,15 @@
+instance_id,n,edges,opt,lb_trap,dp_states,status,peak,bound,time_s,same_opt
+randwire-n50-uniform-t02,50,109,93,88,493372,FEASIBLE,93,88,60.045,True
+randwire-n50-skewed-t05,50,116,442,429,180736,OPTIMAL,442,442,33.25,True
+randwire-n50-shapes-t08,50,113,1232,1168,243413,FEASIBLE,1232,1168,60.03,True
+randwire-n50-skewed-t01,50,106,474,474,7625,OPTIMAL,474,474,0.981,True
+layered-n100-skewed-t05,100,189,182,170,2828,OPTIMAL,182,182,5.034,True
+layered-n100-uniform-t05,100,184,31,29,2181,OPTIMAL,31,31,6.078,True
+layered-n200-shapes-t07,200,379,704,640,7204,OPTIMAL,704,704,16.841,True
+layered-n200-uniform-t00,200,384,41,39,5668,OPTIMAL,41,41,31.844,True
+pumpkin-n100-shapes-t05,100,102,328,320,349205,FEASIBLE,328,320,60.084,True
+pumpkin-n100-uniform-t05,100,102,26,26,415739,OPTIMAL,26,26,12.974,True
+cells3-n100-skewed-t01,100,151,154,152,11330,OPTIMAL,154,154,9.493,True
+cells3-n200-uniform-t07,200,310,38,34,7187,OPTIMAL,38,38,31.039,True
+cells3-n200-shapes-t02,200,314,704,640,8692,OPTIMAL,704,704,20.116,True
+cells3-n50-shapes-t02,50,73,448,448,24869,OPTIMAL,448,448,1.868,True

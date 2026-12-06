@@ -1,0 +1,102 @@
+# randwire-n100-skewed-t01: 100 ops, 221 edges, graph_hash 6015230132488861246
+# exported by studies/cpsat/export.mjs from lab/src/core/graph.js
+v0 4
+v1 8 v0
+v2 32 v0
+v3 16 v2
+v4 4 v0
+v5 8 v3
+v6 64 v0
+v7 8 v5
+v8 4 v7
+v9 2 v2
+v10 64 v0
+v11 64 v3 v5 v6
+v12 4 v10
+v13 32 v11
+v14 8 v0
+v15 2 v13
+v16 1 v0
+v17 16 v0
+v18 8 v0
+v19 4 v6 v18
+v20 1 v18
+v21 64 v15
+v22 2 v20
+v23 32 v9 v15 v16
+v24 8 v22
+v25 1 v3 v10
+v26 16 v0
+v27 8 v26
+v28 64 v20 v21
+v29 32 v27
+v30 2 v1
+v31 2 v30
+v32 32 v6
+v33 4 v3 v29 v32
+v34 1 v10 v24
+v35 1 v24 v25 v34
+v36 8 v29
+v37 32 v0
+v38 2 v2
+v39 1 v38
+v40 1 v12 v21 v31 v38 v39
+v41 2 v14 v28 v31 v39
+v42 1 v2 v17 v41
+v43 16 v3 v9 v27 v34
+v44 16 v0
+v45 64 v1 v44
+v46 16 v23 v45
+v47 1 v17
+v48 16 v37 v46
+v49 2 v1 v34 v47
+v50 16 v26 v48
+v51 8 v20 v36 v44 v50
+v52 8 v16
+v53 4 v33 v43
+v54 64 v9 v16 v17 v23 v33 v49 v52 v53
+v55 16 v13
+v56 32 v29 v36 v55
+v57 4 v4
+v58 4 v7 v57
+v59 4 v42
+v60 2 v11 v58
+v61 64 v14 v57 v59
+v62 1 v8 v56 v61
+v63 4 v0
+v64 1 v9 v12
+v65 64 v33
+v66 32 v14 v20 v23 v50
+v67 2 v45 v63 v65
+v68 32 v52
+v69 64 v9 v67
+v70 64 v42
+v71 64 v64
+v72 1 v4 v32 v60 v66
+v73 16 v53 v71
+v74 1 v36 v42 v73
+v75 2 v19 v68 v74
+v76 32 v1 v34 v44
+v77 64 v0
+v78 32 v68 v74 v77
+v79 16 v2 v60
+v80 4 v12 v24 v69 v78 v79
+v81 1 v59 v63 v68 v77 v80
+v82 1 v3 v8 v31 v35 v80
+v83 8 v20 v32 v63 v76
+v84 8 v82
+v85 64 v43
+v86 8 v46 v71 v84
+v87 8 v31 v58 v62 v70 v85 v86
+v88 1 v35 v65 v71
+v89 64 v13 v19 v74 v76
+v90 4 v24 v88
+v91 8 v6
+v92 32 v20 v42
+v93 2 v48 v49 v66 v91
+v94 64 v22 v38 v83
+v95 4 v20 v90
+v96 4 v24 v37 v92
+v97 32 v1 v32 v87 v95
+v98 32 v1 v37 v40 v65
+v99 4 v51 v54 v72 v75 v81 v89 v93 v94 v96 v97 v98

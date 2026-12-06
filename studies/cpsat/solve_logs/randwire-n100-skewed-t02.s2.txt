@@ -1,0 +1,15 @@
+randwire-n100-skewed-t02: 100 ops, 225 edges, 2 forced cuts
+  stock         peak 862
+  bfs           peak 891
+  dfs_rpo       peak 809
+  post_sinks    peak 775
+  greedy_delta  peak 638
+  greedy_small  peak 535
+lower bounds: simple 152, event cut 300, best certified 364
+exact DP stopped (cap 500000 done sets or a segment wider than 256 ops); searching with 10000000 evaluations per method
+  beam_search         peak 392 (gap to bound 7.7 %)
+  window_alone_rnd10  peak 373 (gap to bound 2.5 %)
+  brkga_p32           peak 426 (gap to bound 17.0 %)
+  gomea_full          peak 377 (gap to bound 3.6 %)
+best order: peak 373 from window_alone_rnd10; at most 9 above the optimum
+order written to orders/randwire-n100-skewed-t02.tmp.csv

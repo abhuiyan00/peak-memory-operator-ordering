@@ -1,0 +1,15 @@
+layered-n100-skewed-t05: 100 ops, 189 edges, 2 forced cuts
+  stock         peak 228
+  bfs           peak 228
+  dfs_rpo       peak 285
+  post_sinks    peak 264
+  greedy_delta  peak 216
+  greedy_small  peak 256
+lower bounds: simple 164, event cut 167, best certified 170
+exact optimum 182 (2828 done sets): 15.7 % below the best heuristic
+best order: peak 182 from exact DP; certified optimal
+order written to orders/layered-n100-skewed-t05.csv
+
+real	0m0.074s
+user	0m0.000s
+sys	0m0.015s

@@ -1,0 +1,15 @@
+randwire-n50-shapes-t08: 50 ops, 113 edges, 2 forced cuts
+  stock         peak 1600
+  bfs           peak 1520
+  dfs_rpo       peak 1520
+  post_sinks    peak 1568
+  greedy_delta  peak 1520
+  greedy_small  peak 1520
+lower bounds: simple 384, event cut 1088, best certified 1168
+exact optimum 1232 (243413 done sets): 18.9 % below the best heuristic
+best order: peak 1232 from exact DP; certified optimal
+order written to orders/randwire-n50-shapes-t08.csv
+
+real	0m0.510s
+user	0m0.030s
+sys	0m0.000s

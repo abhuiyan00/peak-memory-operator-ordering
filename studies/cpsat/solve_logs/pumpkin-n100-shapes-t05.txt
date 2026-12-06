@@ -1,0 +1,15 @@
+pumpkin-n100-shapes-t05: 100 ops, 102 edges, 2 forced cuts
+  stock         peak 352
+  bfs           peak 576
+  dfs_rpo       peak 352
+  post_sinks    peak 352
+  greedy_delta  peak 384
+  greedy_small  peak 400
+lower bounds: simple 256, event cut 280, best certified 320
+exact optimum 328 (349205 done sets): 6.8 % below the best heuristic
+best order: peak 328 from exact DP; certified optimal
+order written to orders/pumpkin-n100-shapes-t05.csv
+
+real	0m0.292s
+user	0m0.000s
+sys	0m0.000s

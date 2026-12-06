@@ -1,0 +1,102 @@
+# randwire-n100-uniform-t02: 100 ops, 225 edges, graph_hash 13683793658985850577
+# exported by studies/cpsat/export.mjs from lab/src/core/graph.js
+v0 7
+v1 6 v0
+v2 5 v0
+v3 7 v1 v2
+v4 7 v2
+v5 8 v1 v2
+v6 5 v0
+v7 2 v6
+v8 5 v0
+v9 6 v2 v7
+v10 5 v6 v8
+v11 1 v0
+v12 1 v3 v11
+v13 6 v9
+v14 5 v6
+v15 5 v14
+v16 5 v0
+v17 4 v15 v16
+v18 7 v1 v16
+v19 2 v0
+v20 2 v0
+v21 9 v20
+v22 6 v21
+v23 5 v12 v18
+v24 8 v0
+v25 5 v20
+v26 4 v3 v24
+v27 8 v14 v25
+v28 1 v11 v17 v27
+v29 8 v24
+v30 4 v8
+v31 1 v30
+v32 5 v7
+v33 2 v7 v32
+v34 8 v14
+v35 8 v23
+v36 6 v35
+v37 9 v35
+v38 4 v0
+v39 6 v4 v29 v38
+v40 7 v10 v33 v37
+v41 1 v40
+v42 4 v0
+v43 4 v14
+v44 6 v0
+v45 7 v30
+v46 2 v21 v26 v41 v44
+v47 4 v8 v45
+v48 1 v20 v35 v46
+v49 4 v0
+v50 6 v19 v44 v49
+v51 1 v31
+v52 6 v20 v47 v51
+v53 9 v21 v34 v40 v51 v52
+v54 4 v8 v9 v44 v48 v53
+v55 2 v34 v37
+v56 1 v5 v53
+v57 6 v0
+v58 4 v0
+v59 4 v27
+v60 8 v24 v58
+v61 1 v15 v36
+v62 5 v59 v60
+v63 7 v28 v42 v62
+v64 8 v13 v31 v33 v58
+v65 5 v1 v26 v28
+v66 4 v44
+v67 4 v12 v36 v41 v59
+v68 8 v42 v52
+v69 5 v28 v67
+v70 4 v17 v58 v68 v69
+v71 8 v41 v52 v57 v62 v70
+v72 3 v41 v48
+v73 1 v19 v51
+v74 5 v18 v22 v44
+v75 1 v19 v70 v73
+v76 9 v71 v74 v75
+v77 9 v4 v37 v39 v68 v71 v75
+v78 7 v5 v56
+v79 7 v22 v57 v78
+v80 6 v79
+v81 3 v23 v38 v58
+v82 8 v27 v42
+v83 6 v0
+v84 1 v28 v49 v52 v76 v83
+v85 5 v49 v83
+v86 5 v13 v40 v46
+v87 9 v3 v52 v66
+v88 5 v14 v58 v65 v80
+v89 2 v64
+v90 7 v2 v68 v89
+v91 4 v3 v68 v89
+v92 3 v54
+v93 7 v42 v66 v89 v92
+v94 7 v3 v54 v57 v61 v80
+v95 3 v10 v43 v61 v94
+v96 5 v59 v70
+v97 2 v15 v46 v63 v96
+v98 9 v2 v29 v68 v85 v97
+v99 5 v50 v55 v72 v77 v81 v82 v84 v86 v87 v88 v90 v91 v93 v95 v98

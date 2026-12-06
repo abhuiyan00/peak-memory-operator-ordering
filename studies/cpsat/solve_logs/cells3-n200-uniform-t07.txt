@@ -1,0 +1,15 @@
+cells3-n200-uniform-t07: 200 ops, 310 edges, 4 forced cuts
+  stock         peak 46
+  bfs           peak 48
+  dfs_rpo       peak 64
+  post_sinks    peak 64
+  greedy_delta  peak 54
+  greedy_small  peak 55
+lower bounds: simple 27, event cut 34, best certified 34
+exact optimum 38 (7187 done sets): 17.4 % below the best heuristic
+best order: peak 38 from exact DP; certified optimal
+order written to orders/cells3-n200-uniform-t07.csv
+
+real	0m0.113s
+user	0m0.000s
+sys	0m0.015s

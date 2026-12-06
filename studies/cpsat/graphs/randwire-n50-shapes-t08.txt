@@ -1,0 +1,52 @@
+# randwire-n50-shapes-t08: 50 ops, 113 edges, graph_hash 9715911786308841958
+# exported by studies/cpsat/export.mjs from lab/src/core/graph.js
+v0 64
+v1 128 v0
+v2 128 v0
+v3 64 v1
+v4 64 v3
+v5 64 v0
+v6 64 v4 v5
+v7 128 v5
+v8 64 v2
+v9 64 v6
+v10 128 v9
+v11 128 v0
+v12 64 v3 v10 v11
+v13 64 v2 v12
+v14 64 v0
+v15 32 v0
+v16 64 v4 v15
+v17 32 v0
+v18 32 v7 v17
+v19 32 v0
+v20 64 v11
+v21 64 v4 v11 v12 v18
+v22 64 v7 v13 v19
+v23 32 v1 v21
+v24 32 v2 v10 v18
+v25 16 v9 v20 v23
+v26 32 v3 v19 v24
+v27 16 v5 v11
+v28 16 v14 v22
+v29 16 v25 v27
+v30 32 v0
+v31 32 v2 v16 v20 v30
+v32 32 v26 v30
+v33 16 v6 v8 v22 v32
+v34 32 v5 v32
+v35 16 v8 v11 v17
+v36 32 v0
+v37 32 v3 v14 v36
+v38 8 v34 v37
+v39 8 v7 v13 v23 v37
+v40 16 v1 v19 v20 v38
+v41 8 v20 v39
+v42 8 v8 v15 v21 v28 v33 v36 v41
+v43 8 v20 v29
+v44 8 v7 v14 v29 v30
+v45 8 v11 v14 v36
+v46 8 v33 v40 v43
+v47 8 v1
+v48 8 v26 v36 v40 v47
+v49 8 v31 v35 v42 v44 v45 v46 v48

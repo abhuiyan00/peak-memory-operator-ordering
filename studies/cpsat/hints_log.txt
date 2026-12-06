@@ -1,0 +1,6 @@
+randwire-n100-uniform-t00: seed 2 improves the hint 183 -> 180
+randwire-n100-uniform-t01: seed 2 improves the hint 151 -> 149
+randwire-n100-shapes-t00: seed 2 improves the hint 1856 -> 1800
+randwire-n200-uniform-t00: seed 2 improves the hint 345 -> 343
+randwire-n200-shapes-t00: seed 2 improves the hint 4384 -> 4328
+randwire-n200-shapes-t01: seed 2 improves the hint 3792 -> 3712

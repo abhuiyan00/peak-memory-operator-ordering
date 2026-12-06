@@ -1,0 +1,15 @@
+layered-n200-uniform-t00: 200 ops, 384 edges, 2 forced cuts
+  stock         peak 55
+  bfs           peak 52
+  dfs_rpo       peak 77
+  post_sinks    peak 64
+  greedy_delta  peak 53
+  greedy_small  peak 65
+lower bounds: simple 29, event cut 39, best certified 39
+exact optimum 41 (5668 done sets): 21.2 % below the best heuristic
+best order: peak 41 from exact DP; certified optimal
+order written to orders/layered-n200-uniform-t00.csv
+
+real	0m0.146s
+user	0m0.030s
+sys	0m0.000s

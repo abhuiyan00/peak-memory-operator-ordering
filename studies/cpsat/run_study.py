@@ -50,7 +50,8 @@ class Out:
 
 def check():
     inst = table(f'{RES}/instances.csv')
-    out = Out('export_check.csv', ['instance_id', 'ref_csv', 'ref_solve', 'opt_csv', 'opt_solve', 'lb_trap_csv', 'lb_trap_solve', 'match'])
+    out = Out('export_check.csv', ['instance_id', 'graph_hash_csv', 'graph_hash_export', 'ref_csv', 'ref_solve', 'opt_csv', 'opt_solve',
+                                   'lb_trap_csv', 'lb_trap_solve', 'match'])
     for fn in sorted(f for f in os.listdir("solve_logs") if ".s" not in f):  # seed-1 logs only
         i, log = fn[:-4], open(os.path.join('solve_logs', fn)).read()
         heur = [int(x) for x in re.findall(r'^\s+(?:stock|bfs|dfs_rpo|post_sinks|greedy_delta|greedy_small)\s+peak (\d+)', log, re.M)]
@@ -58,9 +59,10 @@ def check():
         opt = re.search(r'exact optimum (\d+)', log)
         opt = int(opt.group(1)) if opt else -1
         lbt = int(re.search(r'best certified (\d+)', log).group(1))
+        h = re.search(r'graph_hash (\d+)', open(f'graphs/{i}.txt').readline()).group(1)  # written by export.mjs
         r = inst[i]
-        match = (int(r['ref']), int(r['opt']), int(r['lb_trap'])) == (ref, opt, lbt)
-        out.row(dict(instance_id=i, ref_csv=r['ref'], ref_solve=ref, opt_csv=r['opt'], opt_solve=opt, lb_trap_csv=r['lb_trap'],
+        match = (r['graph_hash'], int(r['ref']), int(r['opt']), int(r['lb_trap'])) == (h, ref, opt, lbt)
+        out.row(dict(instance_id=i, graph_hash_csv=r['graph_hash'], graph_hash_export=h, ref_csv=r['ref'], ref_solve=ref, opt_csv=r['opt'], opt_solve=opt, lb_trap_csv=r['lb_trap'],
                      lb_trap_solve=lbt, match=match))
 
 

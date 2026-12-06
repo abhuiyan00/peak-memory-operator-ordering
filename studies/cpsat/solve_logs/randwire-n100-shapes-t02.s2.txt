@@ -1,0 +1,15 @@
+randwire-n100-shapes-t02: 100 ops, 224 edges, 2 forced cuts
+  stock         peak 3040
+  bfs           peak 2672
+  dfs_rpo       peak 2392
+  post_sinks    peak 2752
+  greedy_delta  peak 2192
+  greedy_small  peak 2256
+lower bounds: simple 416, event cut 1280, best certified 1656
+exact DP stopped (cap 500000 done sets or a segment wider than 256 ops); searching with 10000000 evaluations per method
+  beam_search         peak 2152 (gap to bound 30.0 %)
+  window_alone_rnd10  peak 1936 (gap to bound 16.9 %)
+  brkga_p32           peak 1912 (gap to bound 15.5 %)
+  gomea_full          peak 1904 (gap to bound 15.0 %)
+best order: peak 1904 from gomea_full; at most 248 above the optimum
+order written to orders/randwire-n100-shapes-t02.tmp.csv

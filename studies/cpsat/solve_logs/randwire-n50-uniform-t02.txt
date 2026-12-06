@@ -1,0 +1,15 @@
+randwire-n50-uniform-t02: 50 ops, 109 edges, 2 forced cuts
+  stock         peak 132
+  bfs           peak 128
+  dfs_rpo       peak 138
+  post_sinks    peak 135
+  greedy_delta  peak 105
+  greedy_small  peak 117
+lower bounds: simple 36, event cut 78, best certified 88
+exact optimum 93 (493372 done sets): 11.4 % below the best heuristic
+best order: peak 93 from exact DP; certified optimal
+order written to orders/randwire-n50-uniform-t02.csv
+
+real	0m1.101s
+user	0m0.015s
+sys	0m0.015s

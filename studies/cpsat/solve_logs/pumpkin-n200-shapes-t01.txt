@@ -1,0 +1,19 @@
+pumpkin-n200-shapes-t01: 200 ops, 202 edges, 2 forced cuts
+  stock         peak 336
+  bfs           peak 640
+  dfs_rpo       peak 344
+  post_sinks    peak 336
+  greedy_delta  peak 336
+  greedy_small  peak 336
+lower bounds: simple 256, event cut 280, best certified 320
+exact DP stopped (cap 500000 done sets or a segment wider than 256 ops); searching with 20000000 evaluations per method
+  beam_search         peak 328 (gap to bound 2.5 %)
+  window_alone_rnd10  peak 336 (gap to bound 5.0 %)
+  brkga_p32           peak 328 (gap to bound 2.5 %)
+  gomea_full          peak 336 (gap to bound 5.0 %)
+best order: peak 328 from beam_search; at most 8 above the optimum
+order written to orders/pumpkin-n200-shapes-t01.csv
+
+real	0m11.833s
+user	0m0.015s
+sys	0m0.000s
