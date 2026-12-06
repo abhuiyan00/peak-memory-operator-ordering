@@ -1,0 +1,9 @@
+group,k,A_stock,A_best,B_stock,B_best,C_stock,C_best,D_stock,D_best,BC_best,BCD_stock,BCD_best,Dstem_best,Dpool_best,arena_ratio,arenaLS_ratio,arena_ratio_A,arenaLS_ratio_A,how
+googlenet,1,100,100,100,100,100,100,57.5,57.5,100,57.5,57.5,75,47.5,1,1,1,1,dp-exact
+darts_imagenet,1,100,100,100,100,100,100,100,75.057,100,100,75.057,75.057,100,1,1,1.001,1,dp-exact
+randwire_ws_small,1,100,73.684,100,73.684,100,73.684,100,73.684,73.684,100,73.684,73.684,73.684,1,1,1.071,1,dp-exact
+randwire-n50-skewed,5,100,67.996,100,67.996,NaN,NaN,101.128,69.74,67.996,101.128,69.74,NaN,NaN,1.128,1.02,1.054,1.024,dp-exact
+layered-n50-skewed,5,100,73.585,100,73.421,NaN,NaN,99.409,73.761,73.421,99.409,73.597,NaN,NaN,1.031,1.002,1.005,1,dp-exact
+pumpkin-n50-uniform,5,100,81.44,98.75,81.44,NaN,NaN,80.258,80.258,81.44,80.258,80.258,NaN,NaN,1,1,1.127,1.029,dp-exact
+cells3-n50-uniform,5,100,78.636,100,78.636,NaN,NaN,101.179,80.414,78.636,101.179,80.414,NaN,NaN,1.17,1.073,1.137,1.03,dp-exact
+randwire-n100-skewed,3,100,57.272,100,57.272,NaN,NaN,100,57.272,57.272,100,57.272,NaN,NaN,1.049,1.008,1.019,1.012,ls

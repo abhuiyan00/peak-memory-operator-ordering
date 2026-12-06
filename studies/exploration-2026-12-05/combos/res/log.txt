@@ -1,0 +1,4 @@
+beam_search 1000: done in 252.2 s (prep 4.6 s), peak WS 474.2 MB, peak commit 564.8 MB
+_rga_beam25_then_lns10 1000: done in 228.9 s (prep 4.7 s), peak WS 361.5 MB, peak commit 40beam50_then_lns10 1000: done in 286.9 s (prep 5.3 s), peak WS 470.5 MB, peak commit 562.ga_keys_rndwin10_lexi 1000: done in 228.9 s (prep 5.9 s), peak WS 6.1 MB, peak commit 2.8 MB
+eak commit 1.6 lns_only_rndwin10 100: done in 15.2 s (prep 4.9 s), peak WS 5.0 MB, peak coga_keys_rndwiga_keys_rndwin10_seedbeam25 100: done in 27.5 s (prep 5.1 s), peak WS 58.7 MB,beam2beam50_then_lns10ga_keys_rndwin14 100: done in 14.7 s (prep 4.9 s), peak WS 7.9 MB, pgga_keylns_only_rndwin10_lexi 100: done in 15.6 s (prep 4.7 s), peak WS 5.0 MB, peak commbrkga_p32_rndwin10 100: done in 13.5 s (prep 4.5 s), peak WS 5.3 MB, peak commit 2.0 MB
+ALLDONE

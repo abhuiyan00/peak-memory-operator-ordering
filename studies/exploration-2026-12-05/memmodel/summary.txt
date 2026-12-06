@@ -1,0 +1,134 @@
+| group | k | A stock | A best | B stock | B best | C stock | C best | D stock | D best | BC best | BCD stock | BCD best | Dstem best | Dpool best | arena/peak BCD-best | arena-LS/peak | how |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| googlenet | 1 | 100 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 57.5 | 57.5 | 100.0 | 57.5 | 57.5 | 75.0 | 47.5 | 1.000 (A: 1.000) | 1.000 (A: 1.000) | dp-exact |
+| darts_imagenet | 1 | 100 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 | 75.1 | 100.0 | 100.0 | 75.1 | 75.1 | 100.0 | 1.000 (A: 1.001) | 1.000 (A: 1.000) | dp-exact |
+| randwire_ws_small | 1 | 100 | 73.7 | 100.0 | 73.7 | 100.0 | 73.7 | 100.0 | 73.7 | 73.7 | 100.0 | 73.7 | 73.7 | 73.7 | 1.000 (A: 1.071) | 1.000 (A: 1.000) | dp-exact |
+| randwire-n50-skewed | 5 | 100 | 68.0 | 100.0 | 68.0 | n/a | n/a | 101.1 | 69.7 | 68.0 | 101.1 | 69.7 | n/a | n/a | 1.128 (A: 1.054) | 1.020 (A: 1.024) | dp-exact |
+| layered-n50-skewed | 5 | 100 | 73.6 | 100.0 | 73.4 | n/a | n/a | 99.4 | 73.8 | 73.4 | 99.4 | 73.6 | n/a | n/a | 1.031 (A: 1.005) | 1.002 (A: 1.000) | dp-exact |
+| pumpkin-n50-uniform | 5 | 100 | 81.4 | 98.8 | 81.4 | n/a | n/a | 80.3 | 80.3 | 81.4 | 80.3 | 80.3 | n/a | n/a | 1.000 (A: 1.127) | 1.000 (A: 1.029) | dp-exact |
+| cells3-n50-uniform | 5 | 100 | 78.6 | 100.0 | 78.6 | n/a | n/a | 101.2 | 80.4 | 78.6 | 101.2 | 80.4 | n/a | n/a | 1.170 (A: 1.137) | 1.073 (A: 1.030) | dp-exact |
+| randwire-n100-skewed | 3 | 100 | 57.3 | 100.0 | 57.3 | n/a | n/a | 100.0 | 57.3 | 57.3 | 100.0 | 57.3 | n/a | n/a | 1.049 (A: 1.019) | 1.008 (A: 1.012) | ls |
+
+Additivity (pp of A stock): ord = A stock-A best; tech = A stock-T stock; both = A stock-T best
+googlenet              B    ord   0.0 tech   0.0 both   0.0 sum   0.0
+googlenet              C    ord   0.0 tech   0.0 both   0.0 sum   0.0
+googlenet              D    ord   0.0 tech  42.5 both  42.5 sum  42.5
+googlenet              BCD  ord   0.0 tech  42.5 both  42.5 sum  42.5
+darts_imagenet         B    ord   0.0 tech   0.0 both   0.0 sum   0.0
+darts_imagenet         C    ord   0.0 tech   0.0 both   0.0 sum   0.0
+darts_imagenet         D    ord   0.0 tech   0.0 both  24.9 sum   0.0
+darts_imagenet         BCD  ord   0.0 tech   0.0 both  24.9 sum   0.0
+randwire_ws_small      B    ord  26.3 tech   0.0 both  26.3 sum  26.3
+randwire_ws_small      C    ord  26.3 tech   0.0 both  26.3 sum  26.3
+randwire_ws_small      D    ord  26.3 tech   0.0 both  26.3 sum  26.3
+randwire_ws_small      BCD  ord  26.3 tech   0.0 both  26.3 sum  26.3
+randwire-n50-skewed    B    ord  32.0 tech   0.0 both  32.0 sum  32.0
+randwire-n50-skewed    D    ord  32.0 tech  -1.1 both  30.3 sum  30.9
+randwire-n50-skewed    BCD  ord  32.0 tech  -1.1 both  30.3 sum  30.9
+layered-n50-skewed     B    ord  26.4 tech   0.0 both  26.6 sum  26.4
+layered-n50-skewed     D    ord  26.4 tech   0.6 both  26.2 sum  27.0
+layered-n50-skewed     BCD  ord  26.4 tech   0.6 both  26.4 sum  27.0
+pumpkin-n50-uniform    B    ord  18.6 tech   1.3 both  18.6 sum  19.8
+pumpkin-n50-uniform    D    ord  18.6 tech  19.7 both  19.7 sum  38.3
+pumpkin-n50-uniform    BCD  ord  18.6 tech  19.7 both  19.7 sum  38.3
+cells3-n50-uniform     B    ord  21.4 tech   0.0 both  21.4 sum  21.4
+cells3-n50-uniform     D    ord  21.4 tech  -1.2 both  19.6 sum  20.2
+cells3-n50-uniform     BCD  ord  21.4 tech  -1.2 both  19.6 sum  20.2
+randwire-n100-skewed   B    ord  42.7 tech   0.0 both  42.7 sum  42.7
+randwire-n100-skewed   D    ord  42.7 tech   0.0 both  42.7 sum  42.7
+randwire-n100-skewed   BCD  ord  42.7 tech   0.0 both  42.7 sum  42.7
+
+Peak location (best order, leximax-polished) and steps within 5 % of peak
+file:googlenet.txt         A        stock@pool1[stem] near5=2 | best=3920 @pool1[stem] near5=2/83
+file:googlenet.txt         A+B      stock@pool1[stem] near5=2 | best=3920 @pool1[stem] near5=2/83
+file:googlenet.txt         A+C      stock@pool1[stem] near5=2 | best=3920 @pool1[stem] near5=2/83
+file:googlenet.txt         A+D      stock@3b_pool..3b_pool_proj[inc3b] near5=1 | best=2254 @3b_3x3_reduce..3b_3x3[inc3b] near5=1/47
+file:googlenet.txt         A+B+C    stock@pool1[stem] near5=2 | best=3920 @pool1[stem] near5=2/83
+file:googlenet.txt         A+B+C+D  stock@3b_pool..3b_pool_proj[inc3b] near5=1 | best=2254 @3b_3x3_reduce..3b_3x3[inc3b] near5=1/47
+file:googlenet.txt         A+Dstem  stock@3b_concat[inc3b] near5=2 | best=2940 @3b_concat[inc3b] near5=1/79
+file:googlenet.txt         A+Dpool  stock@3b_pool..3b_pool_proj[inc3b] near5=3 | best=1862 @3b_3x3_reduce[inc3b] near5=2/69
+file:darts_imagenet.txt    A        stock@stem0_conv1[stem] near5=5 | best=1764 @stem0_conv1[stem] near5=2/186
+file:darts_imagenet.txt    A+B      stock@stem0_conv1[stem] near5=5 | best=1764 @stem0_conv1[stem] near5=2/186
+file:darts_imagenet.txt    A+C      stock@stem0_conv1[stem] near5=11 | best=1764 @stem0_conv1[stem] near5=2/186
+file:darts_imagenet.txt    A+D      stock@c1_concat[cell01] near5=3 | best=1324 @c3_concat[cell03] near5=4/182
+file:darts_imagenet.txt    A+B+C    stock@stem0_conv1[stem] near5=11 | best=1764 @stem0_conv1[stem] near5=2/186
+file:darts_imagenet.txt    A+B+C+D  stock@c1_n2_sum[cell01] near5=9 | best=1324 @c3_n2_sum[cell03] near5=12/182
+file:darts_imagenet.txt    A+Dstem  stock@c1_concat[cell01] near5=3 | best=1324 @c3_concat[cell03] near5=4/185
+file:darts_imagenet.txt    A+Dpool  stock@stem0_conv1[stem] near5=5 | best=1764 @stem0_conv1[stem] near5=2/185
+file:randwire_ws_small.txt A        stock@conv3_node21[stage_conv3] near5=3 | best=3346 @conv3_node13[stage_conv3] near5=6/105
+file:randwire_ws_small.txt A+B      stock@conv3_node21[stage_conv3] near5=3 | best=3346 @conv3_node13[stage_conv3] near5=6/105
+file:randwire_ws_small.txt A+C      stock@conv3_node21[stage_conv3] near5=3 | best=3346 @conv3_node13[stage_conv3] near5=6/105
+file:randwire_ws_small.txt A+D      stock@conv3_node21[stage_conv3] near5=3 | best=3346 @conv3_node21[stage_conv3] near5=5/97
+file:randwire_ws_small.txt A+B+C    stock@conv3_node21[stage_conv3] near5=3 | best=3346 @conv3_node13[stage_conv3] near5=6/105
+file:randwire_ws_small.txt A+B+C+D  stock@conv3_node21[stage_conv3] near5=3 | best=3346 @conv3_node21[stage_conv3] near5=5/97
+file:randwire_ws_small.txt A+Dstem  stock@conv3_node21[stage_conv3] near5=3 | best=3346 @conv3_node13[stage_conv3] near5=6/104
+file:randwire_ws_small.txt A+Dpool  stock@conv3_node21[stage_conv3] near5=3 | best=3346 @conv3_node13[stage_conv3] near5=6/104
+randwire-n50-skewed-t00    A        stock@v26[Q3] near5=4 | best=202 @v34[Q3] near5=4/50
+randwire-n50-skewed-t00    A+B      stock@v26[Q3] near5=4 | best=202 @v34[Q3] near5=4/50
+randwire-n50-skewed-t00    A+C      stock@v26[Q3] near5=4 | best=202 @v34[Q3] near5=4/50
+randwire-n50-skewed-t00    A+D      stock@v27[Q3] near5=3 | best=202 @v34[Q3] near5=4/49
+randwire-n50-skewed-t00    A+B+C    stock@v26[Q3] near5=4 | best=202 @v34[Q3] near5=4/50
+randwire-n50-skewed-t00    A+B+C+D  stock@v27[Q3] near5=3 | best=202 @v34[Q3] near5=4/49
+layered-n50-skewed-t00     A        stock@v30[Q3] near5=3 | best=186 @v27[Q3] near5=1/50
+layered-n50-skewed-t00     A+B      stock@v30[Q3] near5=3 | best=186 @v27[Q3] near5=1/50
+layered-n50-skewed-t00     A+C      stock@v30[Q3] near5=3 | best=186 @v27[Q3] near5=1/50
+layered-n50-skewed-t00     A+D      stock@v34[Q3] near5=4 | best=186 @v27[Q3] near5=1/46
+layered-n50-skewed-t00     A+B+C    stock@v30[Q3] near5=3 | best=186 @v27[Q3] near5=1/50
+layered-n50-skewed-t00     A+B+C+D  stock@v34[Q3] near5=4 | best=186 @v27[Q3] near5=1/46
+pumpkin-n50-uniform-t00    A        stock@v42[Q4] near5=3 | best=33 @v12[Q1] near5=1/50
+pumpkin-n50-uniform-t00    A+B      stock@v42[Q4] near5=3 | best=33 @v12[Q1] near5=1/50
+pumpkin-n50-uniform-t00    A+C      stock@v42[Q4] near5=3 | best=33 @v12[Q1] near5=1/50
+pumpkin-n50-uniform-t00    A+D      stock@v37..v48[Q3] near5=2 | best=31 @v25..v36[Q3] near5=2/6
+pumpkin-n50-uniform-t00    A+B+C    stock@v42[Q4] near5=3 | best=33 @v12[Q1] near5=1/50
+pumpkin-n50-uniform-t00    A+B+C+D  stock@v37..v48[Q3] near5=2 | best=31 @v25..v36[Q3] near5=2/6
+cells3-n50-uniform-t00     A        stock@v18[Q2] near5=2 | best=34 @v13[Q2] near5=2/50
+cells3-n50-uniform-t00     A+B      stock@v18[Q2] near5=2 | best=34 @v13[Q2] near5=2/50
+cells3-n50-uniform-t00     A+C      stock@v18[Q2] near5=2 | best=34 @v13[Q2] near5=2/50
+cells3-n50-uniform-t00     A+D      stock@v40[Q4] near5=1 | best=34 @v13[Q2] near5=2/39
+cells3-n50-uniform-t00     A+B+C    stock@v18[Q2] near5=2 | best=34 @v13[Q2] near5=2/50
+cells3-n50-uniform-t00     A+B+C+D  stock@v40[Q4] near5=1 | best=34 @v13[Q2] near5=2/39
+randwire-n100-skewed-t00   A        stock@v77[Q4] near5=1 | best=630 @v25[Q2] near5=1/100
+randwire-n100-skewed-t00   A+B      stock@v77[Q4] near5=1 | best=630 @v25[Q2] near5=1/100
+randwire-n100-skewed-t00   A+C      stock@v77[Q4] near5=1 | best=630 @v25[Q2] near5=1/100
+randwire-n100-skewed-t00   A+D      stock@v77[Q4] near5=1 | best=630 @v25[Q2] near5=1/100
+randwire-n100-skewed-t00   A+B+C    stock@v77[Q4] near5=1 | best=630 @v25[Q2] near5=1/100
+randwire-n100-skewed-t00   A+B+C+D  stock@v77[Q4] near5=1 | best=630 @v25[Q2] near5=1/100
+
+Region maxima, best order, % of that variant's peak (real graphs; >=95 = heavy)
+file:googlenet.txt A: stem:100 inc3a:40 inc3b:75 trans_pool3:47 inc4a:20 inc4b:21 inc4c:21 inc4d:21 inc4e:33 trans_pool4:20 inc5a:9 inc5b:10 head:5
+file:googlenet.txt A+Dpool: stem:84 inc3a:84 inc3b:100 trans_pool3:99 inc4a:42 inc4b:42 inc4c:42 inc4d:44 inc4e:45 trans_pool4:43 inc5a:17 inc5b:16 head:11
+file:googlenet.txt A+Dstem: stem:40 inc3a:53 inc3b:100 trans_pool3:63 inc4a:27 inc4b:28 inc4c:28 inc4d:28 inc4e:43 trans_pool4:27 inc5a:12 inc5b:13 head:7
+file:googlenet.txt A+D: stem:52 inc3a:70 inc3b:100 trans_pool3:82 inc4a:35 inc4b:35 inc4c:35 inc4d:36 inc4e:46 trans_pool4:35 inc5a:14 inc5b:16 head:9
+file:googlenet.txt A+B+C+D: stem:52 inc3a:61 inc3b:100 trans_pool3:82 inc4a:34 inc4b:35 inc4c:35 inc4d:35 inc4e:46 trans_pool4:35 inc5a:14 inc5b:16 head:9
+file:darts_imagenet.txt A: stem:100 cell00:75 cell01:75 cell02:75 cell03:75 cell04R:67 cell05:46 cell06:38 cell07:38 cell08:38 cell09R:38 cell10:23 cell11:19 cell12:19 cell13:17 head:9
+file:darts_imagenet.txt A+Dpool: stem:100 cell00:75 cell01:75 cell02:75 cell03:75 cell04R:67 cell05:46 cell06:38 cell07:38 cell08:42 cell09R:33 cell10:29 cell11:19 cell12:19 cell13:15 head:9
+file:darts_imagenet.txt A+Dstem: stem:89 cell00:100 cell01:100 cell02:100 cell03:100 cell04R:89 cell05:61 cell06:50 cell07:50 cell08:50 cell09R:44 cell10:31 cell11:25 cell12:25 cell13:22 head:11
+file:darts_imagenet.txt A+D: stem:89 cell00:100 cell02:100 cell01:100 cell03:100 cell04R:89 cell05:61 cell06:50 cell07:50 cell08:56 cell09R:44 cell10:36 cell11:25 cell12:20 cell13:17 head:11
+file:darts_imagenet.txt A+B+C+D: stem:89 cell00:100 cell02:100 cell01:100 cell03:100 cell04R:89 cell05:61 cell06:50 cell07:50 cell08:56 cell09R:45 cell10:42 cell11:25 cell12:20 cell13:17 head:11
+file:randwire_ws_small.txt A: stem:86 stage_conv3:100 stage_conv4:57 stage_conv5:25 head:9
+file:randwire_ws_small.txt A+Dpool: stem:86 stage_conv3:100 stage_conv4:57 stage_conv5:25 head:2
+file:randwire_ws_small.txt A+Dstem: stem:46 stage_conv3:100 stage_conv4:57 stage_conv5:25 head:9
+file:randwire_ws_small.txt A+D: stem:46 stage_conv3:100 stage_conv4:57 stage_conv5:25 head:11
+file:randwire_ws_small.txt A+B+C+D: stem:46 stage_conv3:100 stage_conv4:57 stage_conv5:25 head:11
+
+Synthetic: mean quartile max (% of A stock peak), best order; and share of graphs whose peak is in each quartile
+randwire-n50-skewed    A        Qmax 57/62/67/63  peak-in-Q 0/0/4/1  near5frac 10%
+randwire-n50-skewed    A+B      Qmax 56/62/67/63  peak-in-Q 0/0/4/1  near5frac 10%
+randwire-n50-skewed    A+D      Qmax 57/62/69/62  peak-in-Q 0/0/4/1  near5frac 8%
+randwire-n50-skewed    A+B+C+D  Qmax 57/62/69/62  peak-in-Q 0/0/4/1  near5frac 9%
+layered-n50-skewed     A        Qmax 63/57/71/58  peak-in-Q 2/1/2/0  near5frac 4%
+layered-n50-skewed     A+B      Qmax 63/57/71/58  peak-in-Q 2/1/2/0  near5frac 4%
+layered-n50-skewed     A+D      Qmax 63/57/70/61  peak-in-Q 1/1/2/1  near5frac 4%
+layered-n50-skewed     A+B+C+D  Qmax 63/57/70/61  peak-in-Q 1/1/2/1  near5frac 4%
+pumpkin-n50-uniform    A        Qmax 68/70/75/80  peak-in-Q 1/1/1/2  near5frac 5%
+pumpkin-n50-uniform    A+B      Qmax 69/70/75/80  peak-in-Q 1/1/1/2  near5frac 5%
+pumpkin-n50-uniform    A+D      Qmax 50/41/64/75  peak-in-Q 0/1/2/2  near5frac 23%
+pumpkin-n50-uniform    A+B+C+D  Qmax 50/41/64/75  peak-in-Q 0/1/2/2  near5frac 23%
+cells3-n50-uniform     A        Qmax 69/76/69/63  peak-in-Q 1/3/1/0  near5frac 6%
+cells3-n50-uniform     A+B      Qmax 69/76/69/65  peak-in-Q 1/3/1/0  near5frac 5%
+cells3-n50-uniform     A+D      Qmax 71/76/73/69  peak-in-Q 2/1/1/1  near5frac 8%
+cells3-n50-uniform     A+B+C+D  Qmax 71/76/72/69  peak-in-Q 2/1/1/1  near5frac 8%
+randwire-n100-skewed   A        Qmax 46/55/54/54  peak-in-Q 0/2/0/1  near5frac 2%
+randwire-n100-skewed   A+B      Qmax 49/55/54/54  peak-in-Q 0/2/0/1  near5frac 2%
+randwire-n100-skewed   A+D      Qmax 45/56/54/54  peak-in-Q 0/2/0/1  near5frac 2%
+randwire-n100-skewed   A+B+C+D  Qmax 43/53/54/54  peak-in-Q 0/2/0/1  near5frac 2%

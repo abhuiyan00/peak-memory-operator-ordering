@@ -1,0 +1,7 @@
+win k=6: peak WS 4.6 MB, peak commit 1.5 MB
+win k=10: peak WS 4.7 MB, peak commit 1.5 MB
+win k=14: peak WS 6.4 MB, peak commit 3.4 MB
+win k=18: peak WS 20.4 MB, peak commit 20.8 MB
+win k=22: peak WS 33.7 MB, peak commit 38.1 MB
+win k=26: peak WS 36.8 MB, peak commit 42.9 MB
+win k=30: peak WS 41.4 MB, peak commit 47.4 MB
