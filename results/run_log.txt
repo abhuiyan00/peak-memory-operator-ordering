@@ -1,0 +1,10 @@
+e0: 0.0 s
+e1: 1.5 s
+e2: 44.9 s
+e3: 268.4 s
+e4: 45.4 s
+e6: 119.1 s
+e5: 113.6 s
+e7: 218.0 s
+e8: 397.3 s
+run all: done, files in C:\Users\farha\AppData\Local\Temp/claude/res_full

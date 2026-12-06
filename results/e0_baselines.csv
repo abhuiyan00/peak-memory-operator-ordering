@@ -1,0 +1,9 @@
+method,peak,order
+stock,13,In A1 A2 B1 B2 C1 C2 Mix
+bfs,23,In A1 B1 C1 A2 B2 C2 Mix
+dfs_rpo,15,In C1 C2 B1 B2 A1 A2 Mix
+post_sinks,13,In A1 A2 B1 B2 C1 C2 Mix
+greedy_delta,15,In C1 C2 B1 B2 A1 A2 Mix
+greedy_small,15,In C1 C2 B1 B2 A1 A2 Mix
+exact,13,In A1 A2 B1 B2 C1 C2 Mix
+lower_bound,12,-

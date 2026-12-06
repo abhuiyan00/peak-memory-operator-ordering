@@ -1,0 +1,10 @@
+tier,n,rank,cell,instances,runs_per_instance,budget_evaluations
+S,24,1,layered-n24-skewed,10,10,10000
+S,24,2,pumpkin-n24-skewed,10,10,10000
+S,24,3,randwire-n24-uniform,10,10,10000
+M,50,1,randwire-n50-skewed,10,10,25000
+M,50,2,cells3-n50-uniform,10,10,25000
+M,50,3,layered-n50-skewed,10,10,25000
+L,100,1,layered-n100-skewed,5,5,100000
+L,100,2,cells3-n100-uniform,5,5,100000
+L,100,3,pumpkin-n100-uniform,5,5,100000
