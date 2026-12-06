@@ -1,0 +1,78 @@
+graph,check,mine,ref,src,ok
+file:googlenet.txt,memmodel A,3920,3920,out_p1+memmodel_rerun,1
+file:googlenet.txt,memmodel A+D,2254,2254,out_p1+memmodel_rerun,1
+file:googlenet.txt,memmodel A+Dpool,1862,1862,out_p1+memmodel_rerun,1
+file:googlenet.txt,stock vs project simulate,3920,3920,graph.js simulate,1
+file:googlenet.txt,none vs project exactOpt,3920,3920,exact.js exactOpt,1
+file:googlenet.txt,all vs project exactOpt,2254,2254,exact.js exactOpt,1
+file:darts_imagenet.txt,memmodel A,1764,1764,out_p1+memmodel_rerun,1
+file:darts_imagenet.txt,memmodel A+D,1324,1324,out_p1+memmodel_rerun,1
+file:darts_imagenet.txt,memmodel A+Dpool,1764,1764,out_p1+memmodel_rerun,1
+file:darts_imagenet.txt,stock vs project simulate,1764,1764,graph.js simulate,1
+file:darts_imagenet.txt,none vs project exactOpt,1764,1764,exact.js exactOpt,1
+file:darts_imagenet.txt,all vs project exactOpt,1324,1324,exact.js exactOpt,1
+file:randwire_ws_small.txt,memmodel A,3346,3346,out_p1,1
+file:randwire_ws_small.txt,memmodel A+D,3346,3346,out_p1,1
+file:randwire_ws_small.txt,memmodel A+Dpool,3346,3346,out_p1,1
+file:randwire_ws_small.txt,stock vs project simulate,4541,4541,graph.js simulate,1
+file:randwire_ws_small.txt,none vs project exactOpt,3346,3346,exact.js exactOpt,1
+file:randwire_ws_small.txt,all vs project exactOpt,3346,3346,exact.js exactOpt,1
+randwire-n50-skewed-t00,memmodel A,202,202,out_p1,1
+randwire-n50-skewed-t00,memmodel A+D,202,202,out_p1,1
+randwire-n50-skewed-t00,stock vs project simulate,354,354,graph.js simulate,1
+randwire-n50-skewed-t00,none vs project exactOpt,202,202,exact.js exactOpt,1
+randwire-n50-skewed-t00,all vs project exactOpt,202,202,exact.js exactOpt,1
+randwire-n50-skewed-t01,memmodel A,474,474,out_p1,1
+randwire-n50-skewed-t01,memmodel A+D,474,474,out_p1,1
+randwire-n50-skewed-t01,stock vs project simulate,580,580,graph.js simulate,1
+randwire-n50-skewed-t01,none vs project exactOpt,474,474,exact.js exactOpt,1
+randwire-n50-skewed-t01,all vs project exactOpt,474,474,exact.js exactOpt,1
+randwire-n50-skewed-t02,memmodel A,346,346,out_p1,1
+randwire-n50-skewed-t02,memmodel A+D,346,346,out_p1,1
+randwire-n50-skewed-t02,stock vs project simulate,575,575,graph.js simulate,1
+randwire-n50-skewed-t02,none vs project exactOpt,346,346,exact.js exactOpt,1
+randwire-n50-skewed-t02,all vs project exactOpt,346,346,exact.js exactOpt,1
+randwire-n50-skewed-t03,memmodel A,283,283,out_p1+memmodel_rerun,1
+randwire-n50-skewed-t03,memmodel A+D,315,315,out_p1+memmodel_rerun,1
+randwire-n50-skewed-t03,stock vs project simulate,367,367,graph.js simulate,1
+randwire-n50-skewed-t03,none vs project exactOpt,283,283,exact.js exactOpt,1
+randwire-n50-skewed-t03,all vs project exactOpt,315,315,exact.js exactOpt,1
+randwire-n50-skewed-t04,memmodel A,340,340,out_p1,1
+randwire-n50-skewed-t04,memmodel A+D,340,340,out_p1,1
+randwire-n50-skewed-t04,stock vs project simulate,532,532,graph.js simulate,1
+randwire-n50-skewed-t04,none vs project exactOpt,340,340,exact.js exactOpt,1
+randwire-n50-skewed-t04,all vs project exactOpt,340,340,exact.js exactOpt,1
+layered-n50-skewed-t00,memmodel A,186,186,out_p2,1
+layered-n50-skewed-t00,memmodel A+D,186,186,out_p2,1
+layered-n50-skewed-t00,stock vs project simulate,240,240,graph.js simulate,1
+layered-n50-skewed-t00,none vs project exactOpt,186,186,exact.js exactOpt,1
+layered-n50-skewed-t00,all vs project exactOpt,186,186,exact.js exactOpt,1
+layered-n50-skewed-t01,memmodel A,192,192,out_p2,1
+layered-n50-skewed-t01,memmodel A+D,192,192,out_p2,1
+layered-n50-skewed-t01,stock vs project simulate,226,226,graph.js simulate,1
+layered-n50-skewed-t01,none vs project exactOpt,192,192,exact.js exactOpt,1
+layered-n50-skewed-t01,all vs project exactOpt,192,192,exact.js exactOpt,1
+layered-n50-skewed-t02,memmodel A,182,182,out_p2,1
+layered-n50-skewed-t02,memmodel A+D,182,182,out_p2,1
+layered-n50-skewed-t02,stock vs project simulate,244,244,graph.js simulate,1
+layered-n50-skewed-t02,none vs project exactOpt,182,182,exact.js exactOpt,1
+layered-n50-skewed-t02,all vs project exactOpt,182,182,exact.js exactOpt,1
+layered-n50-skewed-t03,memmodel A,149,149,out_p2,1
+layered-n50-skewed-t03,memmodel A+D,151,151,out_p2,1
+layered-n50-skewed-t03,stock vs project simulate,228,228,graph.js simulate,1
+layered-n50-skewed-t03,none vs project exactOpt,149,149,exact.js exactOpt,1
+layered-n50-skewed-t03,all vs project exactOpt,151,151,exact.js exactOpt,1
+layered-n50-skewed-t04,memmodel A,173,173,out_p2,1
+layered-n50-skewed-t04,memmodel A+D,173,173,out_p2,1
+layered-n50-skewed-t04,stock vs project simulate,264,264,graph.js simulate,1
+layered-n50-skewed-t04,none vs project exactOpt,173,173,exact.js exactOpt,1
+layered-n50-skewed-t04,all vs project exactOpt,173,173,exact.js exactOpt,1
+randwire-n100-skewed-t00,memmodel A,630,630,out_p3,1
+randwire-n100-skewed-t00,memmodel A+D,630,630,out_p3,1
+randwire-n100-skewed-t00,stock vs project simulate,1076,1076,graph.js simulate,1
+randwire-n100-skewed-t01,memmodel A,568,568,out_p3,1
+randwire-n100-skewed-t01,memmodel A+D,568,568,out_p3,1
+randwire-n100-skewed-t01,stock vs project simulate,851,851,graph.js simulate,1
+randwire-n100-skewed-t02,memmodel A,401,401,out_p3,1
+randwire-n100-skewed-t02,memmodel A+D,401,401,out_p3,1
+randwire-n100-skewed-t02,stock vs project simulate,862,862,graph.js simulate,1
