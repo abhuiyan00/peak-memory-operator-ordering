@@ -1,0 +1,15 @@
+tier group                  graphs  heuristic     best          polished       arena > peak (best, polished)
+S    layered-n24-skewed         10  1.004 / 1.103 1.043 / 1.107 1.000 / 1.107  8, 4
+S    pumpkin-n24-skewed         10  1.000 / 1.034 1.011 / 1.170 1.000 / 1.071  5, 2
+S    randwire-n24-uniform       10  1.033 / 1.109 1.078 / 1.185 1.042 / 1.086  8, 6
+M    randwire-n50-skewed        10  1.016 / 1.102 1.064 / 1.153 1.039 / 1.102  10, 8
+M    cells3-n50-uniform         10  1.143 / 1.308 1.194 / 1.320 1.066 / 1.273  10, 8
+M    layered-n50-skewed         10  1.004 / 1.172 1.025 / 1.223 1.000 / 1.189  6, 4
+L    layered-n100-skewed         5  1.024 / 1.100 1.071 / 1.212 1.000 / 1.071  5, 2
+L    cells3-n100-uniform         5  1.067 / 1.150 1.179 / 1.220 1.114 / 1.171  5, 5
+L    pumpkin-n100-uniform        5  1.080 / 1.235 1.154 / 1.208 1.042 / 1.200  3, 3
+E8   randwire-n100              15  1.009 / 1.116 1.059 / 1.224 1.025 / 1.091  15, 13
+E8   randwire-n200               6  1.019 / 1.051 1.060 / 1.133 1.026 / 1.058  6, 6
+E8   pumpkin-n200                6  1.117 / 1.250 1.142 / 1.200 1.010 / 1.200  6, 3
+E8   net                         3  1.000 / 1.083 1.000 / 1.000 1.000 / 1.000  0, 0
+arena / peak shown as median / max; files in studies/arena
