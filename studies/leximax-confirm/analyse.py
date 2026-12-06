@@ -120,7 +120,7 @@ def contrast(ra, rb, label, lines, test=False):
                  f"95% two-level bootstrap [{lo:+.4f}, {hi:+.4f}]")
     lines.append(f"win/tie/loss {win}/{tie}/{loss}; median A12 {st.median(a12(a, b) for a, b in pairs):.3f}; min generations {gens:.0f}")
     if test:
-        lines.append(f"Wilcoxon signed-rank (Pratt, one-sided greater): W+ = {w:g}, exact p = {p_exact:.4f} (normal approx p = {p_norm:.4f})")
+        lines.append(f"Wilcoxon signed-rank (Pratt, one-sided greater): W+ = {w:g}, exact p = {p_exact:.3g} (normal approx p = {p_norm:.3g})")
     for g in ("n100", "n200"):
         sub = [k for k, i in enumerate(ids) if grp(i) == g]
         gap = lambda rows: st.mean(100 * (int(r["best_peak"]) - int(r["lb_trap"])) / int(r["lb_trap"]) for r in rows)

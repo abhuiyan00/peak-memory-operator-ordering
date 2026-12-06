@@ -1,0 +1,12 @@
+fresh graphs: 20 candidates generated, 20 selected, 0 rejected (no headroom); hash clashes with results/instances.csv: 0; ids found in old CSVs: 0
+
+=== PRIMARY (confirmatory): lexi vs peak-only at 100 evals/op ===
+graphs 20, runs/graph 10 vs 10; evals/op cand 100..100, ctrl 100..100
+mean H: candidate 0.8039, control 0.7613
+paired d = H(cand) - H(ctrl): mean +0.0427, Hodges-Lehmann +0.0432, 95% two-level bootstrap [+0.0249, +0.0610]
+win/tie/loss 18/1/1; median A12 0.688; min generations 239
+Wilcoxon signed-rank (Pratt, one-sided greater): W+ = 207, exact p = 3.81e-06 (normal approx p = 6.48e-05)
+  n100: median H cand 0.804 ctrl 0.764; median gap to bound cand 8.2% ctrl 9.8%; W/T/L 8/1/1; s/run cand 0.30 ctrl 0.23 (ratio 1.30); gens/run cand 299 ctrl 260
+  n200: median H cand 0.803 ctrl 0.758; median gap to bound cand 11.8% ctrl 15.1%; W/T/L 10/0/0; s/run cand 0.88 ctrl 0.75 (ratio 1.18); gens/run cand 560 ctrl 537
+  per graph d: +0.016 -0.014 +0.015 +0.028 +0.025 +0.000 +0.078 +0.087 +0.038 +0.077 +0.052 +0.045 +0.047 +0.059 +0.047 +0.066 +0.082 +0.020 +0.018 +0.068
+VERDICT: keep
