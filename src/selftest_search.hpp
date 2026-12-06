@@ -302,12 +302,79 @@ inline void t31_read_graph() {
     std::filesystem::remove(path);
 }
 
+// T32: arena plan. Lifetimes give back the simulator's profile; tensors live at the same step never share an
+// address; arena >= live peak. Equality on chains does NOT hold for greedy by size (hand example below); there the
+// arena stays within 3/2 of the peak. Why: a chain tensor overlaps only its two neighbours, and a neighbour placed
+// above 0 sits at least its own size high, which is at least the size of anything placed after it. So a tensor ends
+// above the peak only if one neighbour is at 0 and the other ends at most at the peak; it then ends at most at
+// peak + its size, and its size is at most half the peak (it is no larger than the neighbour it is live with).
+inline void t32_arena() {
+    auto plan = [](const Graph& g, const std::vector<int>& o) {
+        Arena a = arena_plan(g, o);
+        std::vector<int> prof;
+        int peak = simulate(g, o, &prof), top = 0;
+        for (int t = 0; t < g.n; ++t) {
+            int live = 0;
+            for (int v = 0; v < g.n; ++v) if (a.start[size_t(v)] <= t && t <= a.end[size_t(v)]) live += g.size[size_t(v)];
+            CHECK(live == prof[size_t(t)]);
+        }
+        for (int u = 0; u < g.n; ++u) {
+            CHECK(a.offset[size_t(u)] >= 0);
+            top = std::max(top, a.offset[size_t(u)] + g.size[size_t(u)]);
+            for (int v = u + 1; v < g.n; ++v) {
+                bool time = a.start[size_t(u)] <= a.end[size_t(v)] && a.start[size_t(v)] <= a.end[size_t(u)];
+                bool addr = a.offset[size_t(u)] < a.offset[size_t(v)] + g.size[size_t(v)] && a.offset[size_t(v)] < a.offset[size_t(u)] + g.size[size_t(u)];
+                CHECK(!(time && addr));
+            }
+        }
+        CHECK(a.size == top && a.size >= peak);
+        return std::make_pair(a.size, peak);
+    };
+    Rng rng(32);
+    std::vector<Graph> gs = small_test_graphs(60, 32);
+    gs.push_back(gen_randwire(60, SizeDist::Skewed, rng));
+    gs.push_back(gen_cells(60, 8, 3, SizeDist::Uniform, rng));
+    gs.push_back(gen_layered(60, 4, SizeDist::Shapes, rng));
+    for (const Graph& g : gs)
+        for (int k = 0; k < 5; ++k) plan(g, random_order(g, rng));
+    for (int i = 0; i < 300; ++i) {
+        Graph g = gen_chain(2 + int(rng.below(30)), SizeDist(i % 3), rng);
+        auto [arena, peak] = plan(g, order_stock(g));
+        CHECK(2 * arena <= 3 * peak);
+    }
+    // Chain sizes 8 3 5 10: lifetimes [0,1] [1,2] [2,3] [3,3], profile 8 11 8 15, peak 15. Largest first: v3 at 0;
+    // v0 at 0 (never live with v3); v2 is live with v3, so at 10; v1 is live with v0 [0,8) and v2 [10,15), the gap
+    // [8,10) is too small, so at 15. Arena 18 (even tensors at the bottom, odd ones at the top would fit in 15).
+    Graph ch;
+    for (int s : {8, 3, 5, 10}) ch.add(op_name(ch.n), s, ch.n ? std::vector<int>{ch.n - 1} : std::vector<int>{});
+    CHECK(plan(ch, order_stock(ch)) == std::make_pair(18, 15));
+    CHECK((arena_plan(ch, order_stock(ch)).offset == std::vector<int>{0, 15, 10, 0}));
+    // Toy, best order In A1 A2 B1 B2 C1 C2 Mix (peak 13, profile 4 12 13 11 13 12 9 7). Lifetimes: In [0,5], A1 [1,2],
+    // A2 [2,7], B1 [3,4], B2 [4,7], C1 [5,6], C2 [6,7], Mix [7,7]. Placed by size: A1 (8) at 0; B1 (6) and C1 (5) at 0
+    // (not live with A1 or each other); In (4) is live with all three, so at 8; Mix (3) at 0; B2 (2) is live with B1,
+    // C1, Mix (all from 0, up to 6) and In [8,12): fits at 6; A2 (1, starts before C2) is live with every tensor
+    // placed so far, which fill [0,12) without a gap: at 12; C2 (1) is live with C1 [0,5), Mix [0,3), B2 [6,8), A2: fits at 5. Arena 13.
+    Graph g = toy();
+    std::vector<int> o = order_by_names(g, {"In", "A1", "A2", "B1", "B2", "C1", "C2", "Mix"});
+    CHECK(plan(g, o) == std::make_pair(13, 13));
+    CHECK((arena_plan(g, o).offset == std::vector<int>{8, 0, 12, 0, 6, 0, 5, 0}));  // ids: In A1 A2 B1 B2 C1 C2 Mix
+    // the polish never raises the peak or the arena, and keeps the order legal
+    for (size_t i = 0; i < 12; ++i) {
+        const Graph& h = gs[i];
+        std::vector<int> start = random_order(h, rng);
+        int kept = 0;
+        std::vector<int> p = arena_polish(h, start, rng, 300, &kept);
+        CHECK(is_legal(h, p) && simulate(h, p) <= simulate(h, start) && arena_plan(h, p).size <= arena_plan(h, start).size);
+        CHECK(kept > 0 || p == start);
+    }
+}
+
 inline bool run_selftests_search(const char* only = nullptr) {
     static const std::vector<SelfTest> t{
         {"t28", t28_gom_trials_are_charged}, {"t31", t31_read_graph},
         {"t20", t20_move_op}, {"t21", t21_ppx}, {"t22", t22_methods_terminate_within_budget}, {"t15", t15_no_stale_fitness},
         {"t23", t23_search_determinism}, {"t24", t24_beam_reaches_optimum}, {"t25", t25_toy_optimum},
-        {"t14", t14_upgma_fos}, {"t27", t27_dependency_matrices},
+        {"t14", t14_upgma_fos}, {"t27", t27_dependency_matrices}, {"t32", t32_arena},
     };
     bool ran = false;
     for (const auto& x : t)
