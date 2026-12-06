@@ -1,0 +1,30 @@
+fresh graphs: 20 candidates generated, 20 selected, 0 rejected (no headroom); hash clashes with results/instances.csv: 0; ids found in old CSVs: 0
+
+=== PRIMARY (confirmatory): lexi vs peak-only at 100 evals/op ===
+graphs 20, runs/graph 10 vs 10; evals/op cand 100..100, ctrl 100..100
+mean H: candidate 0.8039, control 0.7613
+paired d = H(cand) - H(ctrl): mean +0.0427, Hodges-Lehmann +0.0432, 95% two-level bootstrap [+0.0249, +0.0610]
+win/tie/loss 18/1/1; median A12 0.688; min generations 239
+Wilcoxon signed-rank (Pratt, one-sided greater): W+ = 207, exact p = 3.81e-06 (normal approx p = 6.48e-05)
+  n100: median H cand 0.804 ctrl 0.764; median gap to bound cand 8.2% ctrl 9.8%; W/T/L 8/1/1; s/run cand 0.30 ctrl 0.23 (ratio 1.30); gens/run cand 299 ctrl 260
+  n200: median H cand 0.803 ctrl 0.758; median gap to bound cand 11.8% ctrl 15.1%; W/T/L 10/0/0; s/run cand 0.88 ctrl 0.75 (ratio 1.18); gens/run cand 560 ctrl 537
+  per graph d: +0.016 -0.014 +0.015 +0.028 +0.025 +0.000 +0.078 +0.087 +0.038 +0.077 +0.052 +0.045 +0.047 +0.059 +0.047 +0.066 +0.082 +0.020 +0.018 +0.068
+VERDICT: keep
+
+=== S1 (exploratory): lexi vs peak-only at 1000 evals/op ===
+graphs 20, runs/graph 10 vs 10; evals/op cand 1000..1000, ctrl 1000..1000
+mean H: candidate 0.8283, control 0.8101
+paired d = H(cand) - H(ctrl): mean +0.0182, Hodges-Lehmann +0.0188, 95% two-level bootstrap [+0.0009, +0.0354]
+win/tie/loss 15/1/4; median A12 0.647; min generations 2431
+  n100: median H cand 0.811 ctrl 0.834; median gap to bound cand 8.0% ctrl 7.8%; W/T/L 6/1/3; s/run cand 4.64 ctrl 2.14 (ratio 2.17); gens/run cand 6016 ctrl 2655
+  n200: median H cand 0.851 ctrl 0.809; median gap to bound cand 9.5% ctrl 11.2%; W/T/L 9/0/1; s/run cand 16.46 ctrl 9.03 (ratio 1.82); gens/run cand 10606 ctrl 5399
+  per graph d: +0.000 -0.019 +0.026 +0.004 +0.023 -0.037 +0.051 +0.021 +0.003 -0.029 +0.051 +0.018 +0.025 +0.049 +0.038 +0.039 +0.078 -0.014 +0.011 +0.024
+
+=== S2 (exploratory): lexi at 100/op vs peak-only at lexi's wall time ===
+graphs 20, runs/graph 10 vs 10; evals/op cand 100..100, ctrl 100..153
+mean H: candidate 0.8039, control 0.7707
+paired d = H(cand) - H(ctrl): mean +0.0332, Hodges-Lehmann +0.0338, 95% two-level bootstrap [+0.0164, +0.0505]
+win/tie/loss 18/1/1; median A12 0.663; min generations 248
+  n100: median H cand 0.804 ctrl 0.783; median gap to bound cand 8.2% ctrl 9.4%; W/T/L 8/1/1; s/run cand 0.30 ctrl 0.26 (ratio 1.15); gens/run cand 299 ctrl 341
+  n200: median H cand 0.803 ctrl 0.759; median gap to bound cand 11.8% ctrl 14.5%; W/T/L 10/0/0; s/run cand 0.88 ctrl 0.94 (ratio 0.94); gens/run cand 560 ctrl 642
+  per graph d: +0.004 -0.022 +0.015 +0.004 +0.025 +0.000 +0.062 +0.051 +0.028 +0.064 +0.038 +0.025 +0.046 +0.059 +0.047 +0.066 +0.076 +0.017 +0.006 +0.052
