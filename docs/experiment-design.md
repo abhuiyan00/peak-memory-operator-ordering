@@ -17,19 +17,28 @@ Peak = the largest step memory. Goal: the legal order with the smallest peak.
 So an order is a path through the lattice of done sets, and its peak is the highest step on the path.
 The toy graph has 29 done sets, 56 steps and 90 paths.
 
-Limits of the model (threats to validity, section 9): one output per operation, no in-place operations, sum of live tensors instead of allocator arena size.
+Limits of the model (threats to validity, section 9): one output per operation, no in-place operations, sum of live tensors instead of allocator arena size, simulated peak instead of the peak a compiler realizes.
 
 ## 2. What the literature review changed
+
+Updated 2026-12-06 with a literature search of 2026-12-05. "Verified" = source page opened; "snippet only" = seen in search results, page not opened.
 
 | Finding | Status | Consequence |
 |---|---|---|
 | REGAL (Paliwal et al., ICLR 2020) runs BRKGA with one random-key priority per operation and a topological decoder to minimise peak memory, 5000 evaluations per graph. | confirmed | The originally planned genome is prior art. It is the mandatory baseline. |
 | qGOMEA (Guijt et al., SWEVO 2022): on real-world-like permutation problems a random linkage tree often matched the learned tree. | confirmed | Any linkage claim needs a size-matched random control. |
-| Fomin, Koryabkin, Sheludko (arXiv 2610.23328, Oct 2026): stock orders are already optimal on most standard inference networks. | preprint, unreviewed | Benchmarks must be branchy. Every study starts by measuring headroom. |
-| Exact methods: DP over done sets (Liberis & Lane 2019; Serenity, MLSys 2020), hierarchical DP (HMCOS, DAC 2022), fusion + ILP (Zhong et al. 2023). They stall on large irregular graphs. | confirmed | Score against the exact optimum where it exists; show where the exact method stops. |
-| Weighted peak-memory ordering is strongly NP-hard even on "pumpkins" (parallel chains between one source and one sink) and out-trees (Jin et al., arXiv 2312.13526). | confirmed | The pumpkin family is a principled hard benchmark. Peak alone cannot compare partial schedules. |
-| Partition crossover for permutations exists for sum-type objectives only (Chicano, Whitley, Ochoa, Tinós, PPSN 2024). No schedule recombination for peak memory and no GOMEA on precedence-constrained orders was found. | keyword web search on 2026-11-17 (GOMEA + precedence, partition crossover + DAG schedules, GA + memory-aware scheduling 2025–2026): still no match | Open gap: contributions C2 and C4. Confirm in Scopus / DBLP before submission. |
-| SwapAdvisor (Huang, Jin, Li, ASPLOS 2020) evolves operator schedule, memory allocation and swap decisions together with a GA. | found 2026-11-17 (search snippet; read before citing) | "No EA since REGAL" is wrong: SwapAdvisor is evolutionary prior art for memory-aware scheduling (with swapping, so a different objective). |
+| Fomin, Koryabkin, Sheludko (arXiv 2610.23328, Oct 2026): stock orders are already optimal on most standard inference networks. All 16 MCU models (up to 134 ops) and all 7 YOLOs are certified optimal under the default order (peak = inputs + output of one op; "further savings require splitting tensors"). Server inference: 0 % gain in 21 of 22 configurations (BERT, GPT-2, Llama, ViT among them), DeepLabV3 10.0 %. Compiled training: median 1.3 %, max 7.6 % on CPU, up to 7.4 % on GPU (25 of 49 improved). Recomputation: 0 on tiny models, 5.2–6.1 % on ReDimNet for < 0.4 % extra MACs. | preprint, unreviewed; still v1, no venue (verified 2026-12-05) | Benchmarks must be branchy. Every study starts by measuring headroom. On standard real networks order alone has almost nothing to gain; stem peaks need fusion or tensor splitting (matches E8 and the 2026-12-05 exploration, section 10). |
+| Exact methods: DP over done sets (Liberis & Lane 2019; Serenity, MLSys 2020), hierarchical DP (HMCOS, DAC 2022), fusion + ILP (Zhong et al., ICCAD 2023). They stall on large irregular graphs. | confirmed | Score against the exact optimum where it exists; show where the exact method stops. |
+| Fomin et al. also give an exact CP-SAT cumulative model (91 of 94 queries solved, median 0.02 s, 3 timeouts at 120 s) and an exact "capacity search" (depth-first search over ideals with min-cut closure). | verified 2026-12-05 (v1) | The pilot's "exact wall" is a limit of the done-set DP, not of exact methods. CP-SAT / capacity search is a required exact baseline beyond the DP wall (in progress, section 11). |
+| Weighted peak-memory ordering is strongly NP-hard even on "pumpkins" (parallel chains between one source and one sink) and out-trees (Jin et al., arXiv 2312.13526). | confirmed; arXiv v1 only, venue unconfirmed (rechecked 2026-12-05) | The pumpkin family is a principled hard benchmark. Peak alone cannot compare partial schedules. |
+| Partition crossover for permutations exists for sum-type objectives only (Chicano, Whitley, Ochoa, Tinós, PPSN 2024). Optimal recombination for permutation problems exists, including makespan, a max objective (Eremeev & Kovalenko, survey; Kovalenko 2016). No recombination for precedence-constrained peak-memory schedules was found. | web search 2026-11-17 and 2026-12-05; Kovalenko 2016 metadata verified, its makespan coverage snippet only | C2 partly survives: claim only "first PX-style recombination for precedence-constrained peak-memory schedules". Confirm in Scopus / DBLP before submission. |
+| GOMEA / linkage EA on precedence-constrained orders: only permutation GOMEA on flowshop (no precedence), hybrid linkage learning for permutations (HLL: Przewozniczek et al., GECCO 2021 companion) and MO-P3 for process planning with a binary encoding were found. | web search 2026-12-05 (HLL verified) | C4 survives. The direction-flip linkage test (section 10) is an empirical-linkage idea: cite HLL. Confirm in Scopus / DBLP before submission. |
+| Exact-subproblem LNS on precedence-constrained scheduling is established (LSSPER: Palpant, Artigues, Michelon, Annals of OR 2004, CP/MIP re-solve on RCPSP), and so are DP-searched exponential neighbourhoods (dynasearch: Congram, Potts, van de Velde, 2002). HMCOS and Zhong et al. partition the graph and solve parts exactly, but not inside an EA. | LSSPER verified 2026-12-05; dynasearch snippet only | C3 (exact window inside an EA) is novel only within peak-memory scheduling. Cite LSSPER and dynasearch as the origin of the idea. |
+| SwapAdvisor (Huang, Jin, Li, ASPLOS 2020) evolves operator schedule, memory allocation and swap decisions together with a custom GA. Shobaki et al. (ACM TACO 2022) compare ACO with exact branch-and-bound for register-pressure (max-live, a peak) DAG sequencing; ACO wins on large instances where branch-and-bound times out. The same ACO runs in parallel on a GPU, 27× faster (Shobaki et al., CGO 2024). | SwapAdvisor: abstract checked 2026-12-05; Shobaki TACO 2022 and CGO 2024: verified 2026-12-05 (CGO DOI unverified) | "No EA since REGAL" is wrong. The nearest metaheuristic prior art for a peak-type DAG objective is SwapAdvisor (GA, with swapping, so a different objective) and Shobaki's ACO (a bottleneck objective, metaheuristic against exact): both must be cited. |
+| Production compilers take a best-of over a few heuristic orders and never search: PyTorch Inductor and XLA keep the order with the least estimated peak from a small fixed set (section 5); TFLite Micro and ExecuTorch planners place tensors for a fixed order and never reorder; IREE has a `min-peak-memory` partitioning favour (12 vs 22 MB transients on JAX MNIST training), with live-range reordering listed as future work; ONNX Runtime offers execution orders DEFAULT / PRIORITY_BASED / MEMORY_EFFICIENT; TVM Relax `StaticPlanBlockMemory` plans storage only. | sources read 2026-12-05 (main branches); XLA GPU path, ONNX Runtime and TVM snippet only | Best-of is the right production reference. Section 5 states which compiler sets it covers and which equivalences are unchecked. |
+| Fomin et al.: PyTorch Inductor's regenerated program misses its own predicted peak in 22 of 54 CPU configurations. A TFLM-style greedy arena exceeds the live peak: MNASNet-0.5 163.8 vs 131.1 KB (+25 %), MobileNetV1-0.25 64.5 vs 55.3 KB (+17 %). | verified 2026-12-05 (v1) | A simulated peak may not be realized by a compiler: construct-validity threat (section 9). |
+| Related numbers: Serenity's DP order 1.68× smaller peak than TFLite, 1.86× with graph rewriting. OLLA: ordering alone 22.5 % average against PyTorch, joint ordering + placement 30.4 % (batch 1). Pisarchyk & Lee: greedy-by-size offsets for a fixed order equal the lower bound on 5 of 6 networks, DeepLabV3 +7.7 %. msf-CNN (NeurIPS 2025): patch-based fusion on MCUs, 50 % less RAM than MCUNetV2 / StreamNet. LATTICE (arXiv 2607.17422, v3): NPU memory-pressure-aware topological scheduling, 18.3 % peak cut against the best baseline. Selvitopi et al. (arXiv 2511.02257): reordering lattice-QCD tensor contractions, up to 2.1× peak cut. | verified 2026-12-05 (LATTICE, Selvitopi: abstract only) | Ordering gains are real but depend on the graph; fusion and placement are separate levers. |
+| No 2024–2026 learned (GNN / RL / LLM) method for peak-memory operator ordering beyond NTO (Gagrani et al., NeurIPS 2022) was found. | web search 2026-12-05 | NTO stays the only learned reference. |
 | Fomin et al. also give "trap" lower bounds, each a series of minimum cuts, that certify 94 % of their held-out graphs optimal. | verified on arXiv 2026-11-17 (v1, unreviewed) | Implemented (section 5): certified bounds replace the loose bound, so graphs beyond the exact wall can be scored. |
 
 ## 3. Research questions, candidate contributions, decision rules
@@ -97,8 +106,13 @@ They are not framework exports: shapes come from the papers' layer tables. A `to
 
 ## 5. Methods
 
-Reference orders (no search): stock (creation order), layer order (BFS), depth-first reverse post-order, post-order from the outputs, greedy list scheduler (grow memory least). **best-of** these five is the only headline reference — it is what PyTorch Inductor and XLA do.
-Exact: DP over done sets, pruned by best-of, split at forced cuts (done sets every order passes). A segment wider than 256 operations (the DP's bit mask) ends the solve as "not solved", like the state cap.
+Reference orders (no search): stock (creation order), layer order (BFS), depth-first reverse post-order, post-order from the outputs, greedy list scheduler (grow memory least). **best-of** these five is the only headline reference. It mirrors production compilers, which also keep the best of a few heuristic orders (sources read 2026-12-05, reference 16):
+- PyTorch Inductor (`reorder_for_peak_memory`, on by default) keeps the order with the least estimated peak among stock, LPMF (greedy "least peak memory first"), BFS and DFS.
+- XLA's `DefaultMemoryScheduler` keeps the best of List, DFS and PostOrder, scored by the HeapSimulator; a BFS scheduler exists but is not in the default. On GPU XLA uses the latency-hiding scheduler under a memory limit (snippet only).
+- Neither runs an exact method or a search.
+
+Our best-of covers XLA's default set only if XLA's List scheduler ≈ our greedy, and Inductor's set only if LPMF ≈ our greedy (and their BFS / DFS ≈ ours). These equivalences are **unchecked**. XLA also scores by heap simulation (an arena), Inductor by its own estimate, this pilot by the sum of live tensors.
+Exact: DP over done sets, pruned by best-of, split at forced cuts (done sets every order passes). A segment wider than 256 operations (the DP's bit mask) ends the solve as "not solved", like the state cap. The DP's wall is not the wall of exact methods: the CP-SAT cumulative model of Fomin et al. solves 91 of 94 of their queries (median 0.02 s), and their capacity search is also exact. A CP-SAT baseline beyond the DP wall is in progress (section 11).
 Lower bounds (no search, `cut_bounds` in `src/exact.hpp`): the simple bound (inputs + output of one operation; all graph outputs), the event-cut bound and the forward and reverse trap bounds of Fomin et al. Each inner problem — the least memory held over done sets between two given sets — is one minimum cut (minimum-weight closure); the trap bounds take a greedy pass of n admissions, which is exact because the values only fall as the done set grows. Certified bound = max(simple, forward, reverse); self-test t29 checks every cut against brute force and the order cut ≤ trap ≤ optimum. On the toy all bounds give 12 (optimum 13).
 Graph files: `peakmem solve <graph.txt>` reads a graph (one op per line: name, size, inputs), runs the heuristics, the bounds and the exact DP, and, where the DP cannot finish, a portfolio (beam search, random exact window, BRKGA, the full mixing method); it prints the result and writes the best order with its memory profile per step.
 
@@ -140,11 +154,17 @@ Self-tests run before every experiment and abort on failure; an independent chec
 ## 9. Threats to validity
 
 - **External.** The search experiments E2–E7 use synthetic graphs with abstract tensor sizes. E8 adds three real networks (GoogLeNet, DARTS, RandWire-WS), built from the papers' layer tables at layer granularity, not exported from a framework; NASNet-A, HRNet and transformer blocks via `torch.fx` / `timm` export remain for the main study.
-- **Construct.** Simulated peak, not allocator arena size; HMCOS reports cases where the two rank schedules differently. One output per operation, no in-place operations.
+  Fomin et al. find almost no reordering headroom on standard real networks (section 2: 0 % in 21 of 22 server inference configurations, compiled training median 1.3 %). Usefulness on real networks is therefore limited to irregular wiring and, possibly, training graphs.
+- **Construct.** Simulated peak, not allocator arena size; HMCOS reports cases where the two rank schedules differently. Size of the gap: in the 2026-12-05 exploration a greedy-by-size arena is 0–17 % above the live-peak optimum, and 0–3 % when the order is chosen for the arena (section 10). In the literature a TFLM-style greedy arena exceeds the live peak by 25 % (MNASNet-0.5) and 17 % (MobileNetV1-0.25) (Fomin et al.), while greedy-by-size offsets reach the lower bound on 5 of 6 networks (DeepLabV3 +7.7 %; Pisarchyk & Lee). Arena scoring is in progress (section 11). One output per operation, no in-place operations (the exploration found in-place and zero-copy concat ≈ 0 on the live peak).
+- **Construct: realization.** A simulated peak need not be realized by a compiler: PyTorch Inductor's regenerated program misses its own predicted peak in 22 of 54 CPU configurations (Fomin et al., unreviewed preprint). The pilot never runs an order in a real runtime.
 - **Conclusion.** Small pilot: few instances per cell; kill rules use intervals, not significance alone. Tier S is close to trivial (methods saturate) and serves ground truth, not ranking.
-- **Internal.** Narrow graphs are cheap for the exact DP (hundreds to thousands of done sets at 100–200 operations), so on them an EA can at best match a method that is orders of magnitude cheaper. Claims about usefulness are limited to graphs beyond the exact wall.
+- **Internal.** Narrow graphs are cheap for the exact DP (hundreds to thousands of done sets at 100–200 operations), so on them an EA can at best match a method that is orders of magnitude cheaper. Claims about usefulness are limited to graphs beyond the exact wall. That wall is the done-set DP's: CP-SAT and capacity search are exact and may reach further (Fomin et al.: 91 of 94 queries, median 0.02 s), so "beyond the wall" claims need the CP-SAT baseline (in progress, section 11).
 - **Selection.** Dropping no-headroom cells biases any EA-versus-heuristic number upward; the rule was frozen first and the retained share is stated.
-- **Novelty.** "No EA since REGAL" is wrong (SwapAdvisor, ASPLOS 2020, evolves schedules jointly with memory allocation and swapping). "No GOMEA on precedence-constrained orders" and "no partition crossover for DAG schedules" survived a keyword web search on 2026-11-17; a database search (Scopus, DBLP) is still due before submission.
+- **Novelty** (web search 2026-11-17 and 2026-12-05; Scopus / DBLP check still due, DBLP blocked automated access).
+  - "No EA since REGAL" is wrong. Nearest metaheuristic prior art for a peak-type DAG objective: SwapAdvisor (GA over schedule, allocation and swaps, ASPLOS 2020) and Shobaki et al.'s ACO for register-pressure DAG sequencing (TACO 2022, CGO 2024).
+  - C4 (GOMEA / linkage EA on precedence-constrained orders): survives. Found only permutation GOMEA on flowshop without precedence, HLL, and MO-P3 for process planning with a binary encoding.
+  - C2 (PX-style recombination for DAG schedules with a max objective): partly survives. Optimal recombination for permutation problems, including makespan, exists (Eremeev & Kovalenko; Kovalenko 2016). Claim only "first for precedence-constrained peak-memory schedules".
+  - C3 (exact-window LNS inside an EA): novel only within peak-memory scheduling. Exact-subproblem LNS on precedence scheduling (LSSPER, 2004) and DP-searched neighbourhoods (dynasearch, 2002) are established; HMCOS and Zhong et al. use partition + exact solving, but not inside an EA.
 
 ## 10. Findings so far (E0, E1 — from the CSVs)
 
@@ -203,6 +223,24 @@ Five methods, five seeds, the tier-L budget (1,000 evaluations per operation), s
 - The certified bound is far from the found peaks on randomly wired graphs (gaps 7–14 % remain); whether the bound or the search is weak there is open — a stronger bound (or a longer exact run) on a few of these graphs would tell.
 - **Real networks.** GoogLeNet and DARTS have no headroom: every heuristic is optimal, certified by the bounds (the DARTS peak sits in the stem at 112 × 112, where cell order cannot matter). RandWire-WS has 12.5 % headroom (best heuristic 3,824 KiB, optimum 3,346 KiB, which the event-cut bound alone certifies), and every method finds the optimum. This matches Fomin et al.: standard inference graphs are mostly optimal already; randomly wired ones are not.
 
+**Note (2026-12-06).** "Exact wall" in this section means the wall of the done-set DP, not of exact methods (section 5). Whether CP-SAT reaches beyond it is open (section 11).
+
+### Exploration 2026-12-05 (exploratory, not pre-registered)
+
+Two small studies after the pilot; details, commands and assumptions in `studies/exploration-2026-12-05/README.md`. They read the project code read-only and do not touch `results/`.
+
+- **Combinations beyond the wall** (12 graphs: randomly wired 100 and 200 ops, pumpkin 200; 3 seeds, 8 for the closest contenders; budgets 1,000 and 100 evaluations per operation; scored against the certified trap bound). The four reference methods reproduce `results/e8_runs.csv` exactly (144 of 144 rows).
+  - At 1,000 per operation no combination beats GA keys + random 10-step window by more than seed noise.
+  - At 100 per operation GA + leximax wins 8 / 2 / 2 over graphs (sign test p = 0.11): suggestive only. A pre-registered confirmation is under way (`studies/leximax-confirm/`, section 11).
+  - Leximax inside the window LNS alone freezes the search (same peak at both budgets in 36 of 36 runs).
+  - Beam seeding and beam → LNS pipelines lose and add 60–470 MB of RAM. Windows wider than 14 steps eat 63–99 % of the budget; k = 10 stays the default.
+- **Solver RAM** (peak working set): GA, BRKGA and window LNS < 10 MB; exact DP ≈ 130 bytes per done set (75 MB at the 500k cap, 260 MB at 2M); beam search 200–470 MB.
+- **Memory-model variants** (in-place, zero-copy concat, chain fusion, arena size by greedy-by-size first fit; exact DP on the three real graphs and 50-op synthetic groups, local search on randomly wired 100).
+  - Reordering saves 19–43 % against stock on randomly wired and synthetic graphs, 0 on GoogLeNet and DARTS (their peak is in the stem).
+  - Fusion is the only technique that moves the stem peak: GoogLeNet −42.5 %; DARTS −24.9 %, only with fusion and reordering together. Fusing every chain is worse than no fusion on 4 of 20 synthetic graphs, so fusion should be chosen with the order (`studies/fusion-search/`). Fusion gains are upper bounds (a fused chain is assumed to need no working memory).
+  - In-place operations and zero-copy concat change the live peak by ≈ 0.
+  - Arena fragmentation adds 0–17 % over the live-peak optimum; choosing the order for the arena cuts it to 0–3 % (`studies/arena/`).
+
 ### Hypotheses for the main study
 
 1. Work beyond the exact wall (randomly wired ≥ 100 operations, pumpkins with more branches, wider layers), scored against the certified min-cut bounds (implemented; E8 shows they make such graphs scorable).
@@ -216,6 +254,12 @@ Recompute / checkpointing as a second objective (Pareto front, NSGA-II or MO-GOM
 
 Done since the first draft (2026-11-17): min-cut lower bounds (section 5) and three real networks (section 4, E8).
 
+In progress on separate branches (2026-12-06):
+- `studies/cpsat/`: CP-SAT exact baseline beyond the done-set DP wall (after Fomin et al.).
+- `src/arena.hpp` + `studies/arena/`: scoring orders by arena size, not only by live peak.
+- `studies/fusion-search/`: fusion chosen jointly with the order.
+- `studies/leximax-confirm/`: pre-registered confirmation of GA + leximax at 100 evaluations per operation.
+
 ## 12. References and verification status
 
 Confirmed by a second, independent lookup unless marked.
@@ -228,22 +272,37 @@ Confirmed by a second, independent lookup unless marked.
 6. Liberis, Lane, operator reordering on microcontrollers, 2019 — arXiv 1910.05110.
 7. Ahn et al., *Ordering Chaos* (Serenity), MLSys 2020 — arXiv 2003.02369.
 8. Wang et al., *HMCOS*, DAC 2022 — code github.com/wzh99/HMCOS.
-9. Zhong et al., *Memory-aware Scheduling for Complex Wired Networks with Iterative Graph Optimization*, 2023 — arXiv 2308.13898 (venue ICCAD per secondary sources).
+9. Zhong et al., *Memory-aware Scheduling for Complex Wired Networks with Iterative Graph Optimization*, ICCAD 2023 — DOI 10.1109/ICCAD57390.2023.10323998 (Crossref, checked 2026-12-05); arXiv 2308.13898.
 10. Chen et al., *MoteNN*, DAC 2024.
 11. Gagrani et al., *Neural Topological Ordering for Computation Graphs*, NeurIPS 2022 — arXiv 2207.05899.
-12. Jin, Purohit, Svitkina, Vee, Wang, *New Tools for Peak Memory Scheduling* — arXiv 2312.13526 (venue unconfirmed).
+12. Jin, Purohit, Svitkina, Vee, Wang, *New Tools for Peak Memory Scheduling* — arXiv 2312.13526 (venue unconfirmed; v1 only, arXiv only, rechecked 2026-12-05).
 13. Steiner et al., *OLLA / MODeL*, ICML 2023 — arXiv 2210.12924.
 14. Jain et al., *Checkmate*, MLSys 2020 — arXiv 1910.02653.
 15. Bierwirth, Mattfeld, Kopfer, precedence preservative crossover, 1996; Hartmann, activity-list GA for RCPSP, 1998.
-16. PyTorch Inductor `memory.py` (`reorder_for_peak_memory`); XLA `HloMemoryScheduler`.
-17. **Unreviewed preprint:** Fomin, Koryabkin, Sheludko, *Peak-Memory Schedules You Can Trust: Exact Realization, Certified Optimality, and the Limits of Recomputation for Inference* — arXiv 2610.23328 (v1, 16 Oct 2026; existence and content checked 2026-11-17). Source of the event-cut and trap bounds (section 5).
+16. PyTorch Inductor `memory.py` (`reorder_for_peak_memory`) and `config.py`; XLA `HloMemoryScheduler` (`hlo_memory_scheduler`, now under `xla/hlo/transforms/simplifiers/`). Source read on the main branches 2026-12-05: Inductor's flag is on by default and keeps the least estimated peak of stock, LPMF, BFS and DFS; XLA's `DefaultMemoryScheduler` keeps the least HeapSimulator peak of List, DFS and PostOrder (BFS exists, not in the default); XLA GPU latency-hiding scheduler snippet only.
+17. **Unreviewed preprint:** Fomin, Koryabkin, Sheludko, *Peak-Memory Schedules You Can Trust: Exact Realization, Certified Optimality, and the Limits of Recomputation for Inference* — arXiv 2610.23328 (v1, 16 Oct 2026; existence and content checked 2026-11-17; still v1, no venue, 2026-12-05). Source of the event-cut and trap bounds (section 5); also an exact CP-SAT model and capacity search, the Inductor realization check and the reordering / recomputation / arena numbers in section 2.
 18. **Abstract only:** Bian, Cui, *Efficient Memory-Aware Scheduling with Dynamic Programming for NAS Networks*, EITCE 2026 (bibliography item 2).
 19. **Memory model unverified:** Fradet, Girault, Honorat, *Graph Transformations for Memory Peak Minimization by Scheduling*, ACM TECS 2025.
 20. Zheng et al., *Atomic Dataflow*, HPCA 2022 (bibliography item 1) — an accelerator mapping method, not a peak-memory method; related only as a hybrid design.
-21. Huang, Jin, Li, *SwapAdvisor: Pushing Deep Learning Beyond the GPU Memory Limit via Smart Swapping*, ASPLOS 2020 — a GA over schedule, allocation and swaps (found 2026-11-17; read before citing).
-22. Shu et al., *ROAM: memory-efficient large DNN training via optimized operator ordering and memory layout* — arXiv 2310.19295 (2023).
+21. Huang, Jin, Li, *SwapAdvisor: Pushing Deep Learning Beyond the GPU Memory Limit via Smart Swapping*, ASPLOS 2020 — a custom GA over operator scheduling, memory allocation and swaps (found 2026-11-17; abstract checked 2026-12-05, full text not read).
+22. Shu et al., *ROAM: memory-efficient large DNN training via optimized operator ordering and memory layout* — arXiv 2310.19295 (2023; preprint, v1, no venue, rechecked 2026-12-05).
 23. Chen et al., *MAGIS: Memory Optimization via Coordinated Graph Transformation and Scheduling for DNN*, ASPLOS 2024.
 24. Szegedy et al., *Going deeper with convolutions*, CVPR 2015 (GoogLeNet graph, Table 1).
 25. Liu, Simonyan, Yang, *DARTS: Differentiable Architecture Search*, ICLR 2019; code github.com/quark0/darts (DARTS graph).
 26. Xie, Kirillov, Girshick, He, *Exploring Randomly Wired Neural Networks for Image Recognition*, ICCV 2019 (RandWire graph, Table 1).
 27. Harik, Lobo, *A parameter-less genetic algorithm*, GECCO 1999 (interleaved multistart, as used by reference 3).
+
+Added 2026-12-06 (literature search of 2026-12-05; "verified" = page opened, "snippet only" = not opened):
+
+28. Shobaki et al., *Register-Pressure-Aware Instruction Scheduling Using Ant Colony Optimization*, ACM TACO 19(2), 2022 — DOI 10.1145/3505558 (verified).
+29. Shobaki et al., *Instruction Scheduling for the GPU on the GPU*, CGO 2024 (verified; DOI seen only in a search snippet, unverified, not given here).
+30. Przewozniczek et al., *Hybrid linkage learning for permutation optimization with GOMEA*, GECCO 2021 companion — DOI 10.1145/3449726.3463152 (verified).
+31. Eremeev, Kovalenko, survey of optimal recombination for permutation problems — arXiv 1307.5519 (verified).
+32. Kovalenko, J. Appl. Ind. Math. 10(2), 2016 — DOI 10.1134/S1990478916020071 (metadata verified; coverage of makespan snippet only).
+33. Palpant, Artigues, Michelon, *LSSPER*, Annals of Operations Research 131, 2004 — DOI 10.1023/B:ANOR.0000039521.26237.62 (verified).
+34. **Snippet only:** Congram, Potts, van de Velde, dynasearch, INFORMS Journal on Computing 14(1), 2002.
+35. Memory planners in other runtimes (source / docs read 2026-12-05): TensorFlow Lite Micro greedy memory planner and ExecuTorch memory planners (offsets for a fixed order, no reordering); IREE `min-peak-memory` partitioning favour. **Snippet only:** ONNX Runtime execution orders; TVM Relax `StaticPlanBlockMemory`.
+36. Pisarchyk, Lee, greedy-by-size tensor offset assignment for inference, ReCoML workshop at MLSys 2020 — arXiv 2001.03288 (verified).
+37. **Abstract only:** LATTICE, NPU memory-pressure-aware topological scheduling — arXiv 2607.17422 (v3, Aug 2026).
+38. **Abstract only:** Selvitopi et al., reordering lattice-QCD tensor contractions for peak memory — arXiv 2511.02257 (Nov 2025).
+39. msf-CNN, patch-based fusion on MCUs, NeurIPS 2025 — arXiv 2505.11483 (verified).
