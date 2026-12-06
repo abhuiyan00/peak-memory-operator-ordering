@@ -1,0 +1,15 @@
+pumpkin-n100-uniform-t05: 100 ops, 102 edges, 2 forced cuts
+  stock         peak 34
+  bfs           peak 39
+  dfs_rpo       peak 36
+  post_sinks    peak 34
+  greedy_delta  peak 37
+  greedy_small  peak 40
+lower bounds: simple 24, event cut 24, best certified 26
+exact optimum 26 (415739 done sets): 23.5 % below the best heuristic
+best order: peak 26 from exact DP; certified optimal
+order written to orders/pumpkin-n100-uniform-t05.csv
+
+real	0m0.344s
+user	0m0.000s
+sys	0m0.031s

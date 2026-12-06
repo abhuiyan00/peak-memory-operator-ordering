@@ -1,0 +1,15 @@
+cells3-n100-skewed-t01: 100 ops, 151 edges, 2 forced cuts
+  stock         peak 196
+  bfs           peak 244
+  dfs_rpo       peak 344
+  post_sinks    peak 354
+  greedy_delta  peak 306
+  greedy_small  peak 156
+lower bounds: simple 136, event cut 152, best certified 152
+exact optimum 154 (11330 done sets): 21.4 % below the best heuristic
+best order: peak 154 from exact DP; certified optimal
+order written to orders/cells3-n100-skewed-t01.csv
+
+real	0m0.071s
+user	0m0.015s
+sys	0m0.000s

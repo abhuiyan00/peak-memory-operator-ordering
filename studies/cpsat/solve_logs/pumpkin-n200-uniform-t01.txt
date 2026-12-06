@@ -1,0 +1,19 @@
+pumpkin-n200-uniform-t01: 200 ops, 202 edges, 2 forced cuts
+  stock         peak 29
+  bfs           peak 40
+  dfs_rpo       peak 36
+  post_sinks    peak 29
+  greedy_delta  peak 28
+  greedy_small  peak 29
+lower bounds: simple 23, event cut 23, best certified 23
+exact DP stopped (cap 500000 done sets or a segment wider than 256 ops); searching with 20000000 evaluations per method
+  beam_search         peak 23 (gap to bound 0.0 %)
+  window_alone_rnd10  peak 25 (gap to bound 8.7 %)
+  brkga_p32           peak 25 (gap to bound 8.7 %)
+  gomea_full          peak 23 (gap to bound 0.0 %)
+best order: peak 23 from beam_search; certified optimal
+order written to orders/pumpkin-n200-uniform-t01.csv
+
+real	0m14.548s
+user	0m0.015s
+sys	0m0.015s

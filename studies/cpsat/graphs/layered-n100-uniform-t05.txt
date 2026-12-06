@@ -1,0 +1,102 @@
+# layered-n100-uniform-t05: 100 ops, 184 edges, graph_hash 18406022572866199295
+# exported by studies/cpsat/export.mjs from lab/src/core/graph.js
+v0 8
+v1 5 v0
+v2 2 v0
+v3 5 v0
+v4 8 v0
+v5 6 v2 v4
+v6 5 v2
+v7 1 v2 v3
+v8 2 v1 v3
+v9 3 v6 v7
+v10 5 v5 v6
+v11 1 v3 v8
+v12 7 v2 v8
+v13 3 v10
+v14 7 v10
+v15 3 v9 v12
+v16 8 v9 v11
+v17 1 v14 v16
+v18 3 v15 v16
+v19 9 v16
+v20 2 v9 v13 v15
+v21 7 v17
+v22 4 v19 v20
+v23 4 v17 v20
+v24 5 v18 v20
+v25 3 v17 v22 v23
+v26 3 v22
+v27 3 v22 v24
+v28 3 v19 v21 v22
+v29 9 v25 v27
+v30 8 v21 v25 v28
+v31 2 v26
+v32 4 v26
+v33 1 v30 v32
+v34 8 v27 v30
+v35 7 v25 v29
+v36 1 v29 v31
+v37 4 v32 v34
+v38 5 v33 v36
+v39 2 v33 v35
+v40 5 v33
+v41 4 v37
+v42 3 v38 v39 v40
+v43 6 v37
+v44 8 v39 v40
+v45 3 v42 v43
+v46 3 v39 v44
+v47 7 v39 v41 v43
+v48 5 v43
+v49 5 v46 v47
+v50 8 v46 v48
+v51 1 v48
+v52 9 v45 v47
+v53 1 v49 v51
+v54 1 v45 v49 v50
+v55 1 v52
+v56 3 v46 v49 v52
+v57 3 v51 v54 v55
+v58 4 v51 v55 v56
+v59 3 v49 v53 v56
+v60 7 v53
+v61 9 v58 v59
+v62 9 v57 v60
+v63 4 v60
+v64 4 v57
+v65 3 v62
+v66 4 v62
+v67 4 v62 v63
+v68 8 v61 v64
+v69 3 v65 v67
+v70 3 v66
+v71 8 v67 v68
+v72 6 v65 v66
+v73 2 v65 v72
+v74 5 v69 v71
+v75 7 v70 v71
+v76 2 v65 v69 v71
+v77 5 v75
+v78 2 v72 v73 v74
+v79 9 v73 v76
+v80 6 v69 v75
+v81 9 v80
+v82 7 v77 v80
+v83 5 v76 v77 v79
+v84 7 v77 v78
+v85 3 v83 v84
+v86 8 v78 v84
+v87 2 v81 v84
+v88 2 v82 v83
+v89 1 v87 v88
+v90 7 v85
+v91 6 v87
+v92 1 v86
+v93 8 v89 v92
+v94 1 v89 v90
+v95 1 v87 v92
+v96 1 v89 v91
+v97 1 v93 v96
+v98 5 v94 v95 v96
+v99 1 v97 v98

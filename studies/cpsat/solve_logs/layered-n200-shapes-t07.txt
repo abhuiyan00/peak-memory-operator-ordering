@@ -1,0 +1,15 @@
+layered-n200-shapes-t07: 200 ops, 379 edges, 2 forced cuts
+  stock         peak 832
+  bfs           peak 896
+  dfs_rpo       peak 832
+  post_sinks    peak 1088
+  greedy_delta  peak 768
+  greedy_small  peak 832
+lower bounds: simple 448, event cut 640, best certified 640
+exact optimum 704 (7204 done sets): 8.3 % below the best heuristic
+best order: peak 704 from exact DP; certified optimal
+order written to orders/layered-n200-shapes-t07.csv
+
+real	0m0.120s
+user	0m0.015s
+sys	0m0.000s

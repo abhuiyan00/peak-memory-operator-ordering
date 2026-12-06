@@ -1,0 +1,15 @@
+randwire-n50-skewed-t01: 50 ops, 106 edges, 2 forced cuts
+  stock         peak 580
+  bfs           peak 602
+  dfs_rpo       peak 587
+  post_sinks    peak 612
+  greedy_delta  peak 541
+  greedy_small  peak 609
+lower bounds: simple 244, event cut 474, best certified 474
+exact optimum 474 (7625 done sets): 12.4 % below the best heuristic
+best order: peak 474 from exact DP; certified optimal
+order written to orders/randwire-n50-skewed-t01.csv
+
+real	0m0.136s
+user	0m0.015s
+sys	0m0.030s

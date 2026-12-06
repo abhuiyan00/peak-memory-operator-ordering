@@ -1,0 +1,15 @@
+cells3-n50-shapes-t02: 50 ops, 73 edges, 2 forced cuts
+  stock         peak 640
+  bfs           peak 608
+  dfs_rpo       peak 568
+  post_sinks    peak 640
+  greedy_delta  peak 544
+  greedy_small  peak 576
+lower bounds: simple 384, event cut 448, best certified 448
+exact optimum 448 (24869 done sets): 17.6 % below the best heuristic
+best order: peak 448 from exact DP; certified optimal
+order written to orders/cells3-n50-shapes-t02.csv
+
+real	0m0.063s
+user	0m0.015s
+sys	0m0.000s

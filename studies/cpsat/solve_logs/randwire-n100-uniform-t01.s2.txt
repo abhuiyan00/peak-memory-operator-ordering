@@ -1,0 +1,15 @@
+randwire-n100-uniform-t01: 100 ops, 223 edges, 2 forced cuts
+  stock         peak 244
+  bfs           peak 256
+  dfs_rpo       peak 257
+  post_sinks    peak 214
+  greedy_delta  peak 223
+  greedy_small  peak 222
+lower bounds: simple 56, event cut 119, best certified 146
+exact DP stopped (cap 500000 done sets or a segment wider than 256 ops); searching with 10000000 evaluations per method
+  beam_search         peak 158 (gap to bound 8.2 %)
+  window_alone_rnd10  peak 162 (gap to bound 11.0 %)
+  brkga_p32           peak 160 (gap to bound 9.6 %)
+  gomea_full          peak 149 (gap to bound 2.1 %)
+best order: peak 149 from gomea_full; at most 3 above the optimum
+order written to orders/randwire-n100-uniform-t01.tmp.csv
