@@ -86,7 +86,7 @@ def e8(ids, t, path):
         r = g8[i]
         names, size, pred = read_graph(f'graphs/{i}.txt')
         s = solve(size, pred, t, 3, read_order(f'orders/{i}.csv', names), int(r['lb_trap']))
-        with open(f'cpsat_orders/{i}.txt', 'w') as f:
+        with open(f'cpsat_orders/{i}' + ('.long' if 'long' in path else '') + '.txt', 'w') as f:
             f.write('\n'.join(names[v] for v in s['order']) + '\n')
         lbt, b8 = int(r['lb_trap']), best[i][0]
         out.row(dict(instance_id=i, n=r['n'], ref=r['ref'], lb_trap=lbt, e8_best=b8, e8_best_method=best[i][1], hint_peak=s['hint_peak'],
