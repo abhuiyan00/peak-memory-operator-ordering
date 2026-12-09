@@ -260,6 +260,20 @@ Done 2026-12-06 (each folder has a README with method, commands and caveats):
 - `src/arena.hpp` + `studies/arena/` (`peakmem arena`; `solve` prints the arena). Greedy-by-size arena over 105 tier and E8 graphs: median 1.063 × the live peak (max 1.32); an arena-aware polish that never raises the peak brings it to 1.020 (max 1.27). Optimal-peak orders fragment more than heuristic orders, but the ordering gain survives in arena terms (polished arena 7–25 % below the heuristic order's, lower or equal on 104 / 105). Greedy-by-size is not exact even on chains (sizes 8 3 5 10: peak 15, arena 18).
 - `studies/fusion-search/` (fusion edges chosen jointly with the order; scratch α × the largest removed intermediate for fused conv–conv chains). GoogLeNet: 47.5 % of the stock peak at every α (stem and `3b_concat` → pool epilogues only) vs 57.5 % for fuse-all. DARTS: 75.1 % at α = 0 (stem conv–conv only), gone at α = 0.5. Fuse-all is worse than no fusion on 4 / 24 graphs at α = 0 and 10 / 24 at α = 0.5; the joint choice is never worse than either and found the enumerated optimum in 72 / 72 cases. Randwire, layered and cells3: the best choice fuses nothing. Gains are upper bounds (no tiling or kernel feasibility modelled).
 
+Done 2026-12-09:
+- `studies/gp-rules/` (pre-registered; fresh test graphs, master seed 20261209). Genetic programming evolves the priority rule of a list scheduler on the 90 pilot tuning graphs. The rule is frozen, chosen by validation from 30 runs, and then orders unseen graphs in one pass, with no search. A GP hyper-heuristic for this problem was not found in the literature (web search; `studies/gp-rules/RESEARCH.md`).
+  - On 180 fresh graphs (5 families × n = 50, 100, 200 × 3 distributions; size 200 never trained on) the rule closes H = +0.249 against the optimum or bound (95 % interval +0.115 to +0.371; median +0.453), 118 / 29 / 33 against the best of five, Holm p = 2.3 × 10⁻⁹ → **keep**. Mean peak 5.7 % below the best of five, at 50–210 µs per graph.
+  - Against random search over the same rule language with the same budget: +0.163 (−0.040 to +0.408) → **inconclusive**.
+  - Every evolved rule uses the longest remaining path to an output (BLEVEL), which the production heuristics lack. The three-terminal rule "largest FREE + BLEVEL first", found by random search, already cuts the peak 4.4 % at greedy_delta's cost.
+  - RandWire-WS: 3,824 → 3,585 KiB in one pass (optimum 3,346). GoogLeNet and DARTS stay optimal.
+  - Caveats: GP alone is worse than the best of five on 17 % of the graphs where the best of five is optimal, so it belongs in a best-of set, not in place of one. The selected rule has 113 nodes. Families were not held out.
+- `studies/gp-rules/`, Part 2 (pre-registered addendum; second fresh test set, master seed 20261210). Parsimony pressure: each node costs 0.001 of fitness, and each run-best is simplified without losing training fitness. 30 runs; the rule is chosen by validation and frozen.
+  - The chosen rule has 9 nodes: priority = (OUT − FREE) / BLEVEL / max(BLEVEL, OUT). In words: the relative memory change, divided by the path length still ahead.
+  - On 180 new fresh graphs it closes H = +0.184 (+0.064 to +0.299), 112 / 27 / 41, Holm p = 6.3 × 10⁻⁷ → **keep**. Mean peak 4.7 % below the best of five, at 13–51 µs per graph.
+  - Within 1 % of the 113-node rule's peak: −0.36 points (−1.70 to +0.94) → **inconclusive**. The 113-node rule replicates on the new set (H +0.198).
+  - Simplification alone takes the 113-node rule only to 65 nodes. A size sweep (α = 0 to 0.003) cuts the median rule from 70 to 9 nodes for about 0.9 points of peak.
+  - Caveats: alone, the rule is worse than the best of five on 32 % of the no-headroom graphs. It loses the RandWire-WS gain (it stays at 3,824 KiB).
+
 ## 12. References and verification status
 
 Confirmed by a second, independent lookup unless marked.

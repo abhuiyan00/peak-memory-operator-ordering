@@ -1,0 +1,60 @@
+test graphs: 239 candidates, 180 selected, 59 rejected (no headroom), 3 real networks
+freshness: hash clashes with results/instances.csv, leximax fresh graphs, training or validation: 0
+cells with fewer than 4 selected graphs (30 candidates tried): none
+lower reference: exact optimum on 141 of 180 selected graphs, lb_trap on the rest
+
+# label prefix-rule. GP / RS: chosen by validation fitness (PREREGISTRATION.md); gpNN / rsNN: every run-best;
+# GP = gp07 (val 0.950030811), RS = rs04 (val 0.983093793); delta = greedy_delta (check)
+
+=== P1: H(GP) > 0 (beats the best of five production heuristics) ===
+graphs 180; mean d +0.2490, median +0.4533, Hodges-Lehmann +0.3932, 95% bootstrap [+0.1152, +0.3711]
+win/tie/loss 118/29/33; Wilcoxon W+ = 11977.5, exact p = 1.13e-09 (normal approx 3.05e-09), Holm p = 2.26e-09
+VERDICT: keep
+
+=== P2: H(GP) - H(RS) > 0 (evolution vs random search) ===
+graphs 180; mean d +0.1633, median +0.0000, Hodges-Lehmann +0.0588, 95% bootstrap [-0.0398, +0.4080]
+win/tie/loss 80/52/48; Wilcoxon W+ = 9117.5, exact p = 0.00799 (normal approx 0.00812), Holm p = 0.00799
+VERDICT: inconclusive
+
+=== Exploratory ===
+E1/E8. mean H by method (selected test graphs; H < 0 = worse than the best of five):
+  GP            mean +0.249  median +0.453  share H>0 0.66
+  RS            mean +0.086  median +0.340  share H>0 0.61
+  greedy_delta  mean -0.806  median +0.000  share H>0 0.00
+  stock         mean -1.198  median -0.444  share H>0 0.00
+  bfs           mean -3.003  median -0.764  share H>0 0.00
+  dfs_rpo       mean -2.128  median -0.703  share H>0 0.00
+  post_sinks    mean -2.376  median -0.876  share H>0 0.00
+  greedy_small  mean -1.661  median -0.434  share H>0 0.13
+  GP - greedy_delta (one pass vs one pass): mean +1.055 [+0.764, +1.421], W/T/L 138/22/20
+E1. by size and by family (mean H of GP | RS | share of graphs where GP < ref):
+  n=50        graphs  60  GP +0.155 [-0.138, +0.401]  RS -0.143  GP<ref 0.57  GP>ref 0.22
+  n=100       graphs  60  GP +0.308 [+0.101, +0.493]  RS +0.245  GP<ref 0.68  GP>ref 0.17
+  n=200       graphs  60  GP +0.284 [+0.093, +0.457]  RS +0.155  GP<ref 0.72  GP>ref 0.17
+  family=cells1    graphs  36  GP +0.561 [+0.391, +0.718]  RS +0.126  GP<ref 0.69  GP>ref 0.03
+  family=cells3    graphs  36  GP +0.034 [-0.314, +0.350]  RS +0.204  GP<ref 0.56  GP>ref 0.28
+  family=layered   graphs  36  GP +0.340 [+0.029, +0.613]  RS -0.117  GP<ref 0.67  GP>ref 0.19
+  family=pumpkin   graphs  36  GP +0.018 [-0.408, +0.362]  RS +0.041  GP<ref 0.50  GP>ref 0.31
+  family=randwire  graphs  36  GP +0.292 [+0.191, +0.389]  RS +0.175  GP<ref 0.86  GP>ref 0.11
+  gap to the lower reference: best of five median 18.2 % (mean 21.4), GP median 8.0 % (mean 13.7)
+E2. GP run-bests on test: mean H min -0.064, median +0.158, max +0.359; 24 of 30 with mean H > 0
+E2. RS run-bests on test: mean H min -0.359, median +0.117, max +0.158; 23 of 30 with mean H > 0
+    Spearman(validation fitness, -test H) over the 30 GP run-bests: +0.30 (does validation pick well?)
+    selected GP rank among the 30 on test: 7
+E3. best of six (five + GP): mean H 0.459; graphs improved 118 of 180
+E4. do-no-harm on 59 rejected candidates (best of five optimal or certified): GP worse on 10 (17 %), mean peak/ref 1.0166, max 1.250
+E5. real-darts_imagenet: ref 1764, low 1764 (opt), GP 1764, RS 1764, greedy_delta 1764, GP run-bests at ref or better 30/30
+E5. real-googlenet: ref 3920, low 3920 (opt), GP 3920, RS 3920, greedy_delta 3920, GP run-bests at ref or better 30/30
+E5. real-randwire_ws_small: ref 3824, low 3346 (opt), GP 3585, RS 3824, greedy_delta 3824, GP run-bests at ref or better 30/30
+E6. n=50: median us per order GP 52, greedy_delta 9
+E6. n=100: median us per order GP 110, greedy_delta 17
+E6. n=200: median us per order GP 214, greedy_delta 32
+E7. anchor GA keys + random window (100 evals/op, 3 seeds): mean H 0.875; GP reaches 28 % of its mean H (best of six: 52 %); GA beats GP on 135 of 180 graphs; median time GA 0.151 s vs GP 0.000114 s
+E9. terminals in the selected GP rule: OUT FREE IN CREDIT NSUCC UNLOCK SUCCOUT BLEVEL TLEVEL CUR PEAK
+    terminals across the 30 GP run-bests (runs using each): OUT 30, FREE 30, IN 15, CREDIT 28, NSUCC 18, UNLOCK 26, SUCCOUT 20, BLEVEL 30, TLEVEL 15, CUR 21, PEAK 22, READY 23
+E10 (post hoc). peak / ref on the selected test graphs (below 1 = better than the best of five):
+  GP            mean 0.9426  median 0.9339  min 0.680  max 1.372  mean H +0.249
+  RS            mean 0.9548  median 0.9548  min 0.693  max 1.273  mean H +0.086
+  rs10          mean 0.9557  median 0.9636  min 0.693  max 1.156  mean H +0.117
+  greedy_delta  mean 1.0508  median 1.0000  min 1.000  max 1.655  mean H -0.806
+  best of six    mean 0.9245  median 0.9339  min 0.680
