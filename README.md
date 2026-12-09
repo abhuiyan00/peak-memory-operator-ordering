@@ -3,6 +3,18 @@
 Thesis code and data: *Evolutionary algorithms for operator ordering to reduce peak memory usage*.
 Given a neural-network graph, find an execution order of its operators that keeps the peak of live tensor memory low.
 
+## Interactive lab
+
+`lab/` builds into one HTML file that explains the problem, races the searches live in the browser and re-cuts the recorded results.
+
+<p align="center">
+  <img src="docs/media/lab-brief.gif" width="880" alt="Brief view: the toy kitchen's lattice of done sets replays two orders, then the verdict board re-cuts as the budget slider moves from 100 % to 1 % and back">
+</p>
+
+| Learn: walk an order by hand | Run: the searches race live (1.6× speed) |
+|:---:|:---:|
+| <img src="docs/media/lab-learn.gif" width="100%" alt="Learn view: stepping through the toy kitchen, then clicking the eight steps in turn to finish an order with peak 13"> | <img src="docs/media/lab-run.gif" width="100%" alt="Run view: eight search methods race on one graph; their headroom curves climb toward the optimum until the run finishes"> |
+
 ## Layout
 
 | Path | What |
