@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -18 928 812" width="928" height="812" role="img" aria-labelledby="t d">
+<title id="t">The GA gains from IMS and restarts; GOMEA gains more from a larger fixed population (1000 evals/op)</title>
+<desc id="d">IMS − fixed 32 : −0.064 [−0.155, +0.020]; restart − fixed 32 : −0.004 [−0.071, +0.050]; IMS − best fixed (f128) best size chosen after the fact: −0.110 [−0.199, −0.040]; IMS − fixed 32 : +0.029 [−0.036, +0.091]; restart − fixed 32 : +0.046 [−0.059, +0.139]; IMS − best fixed (f256) best size chosen after the fact: −0.139 [−0.201, −0.082]; IMS − fixed 32 : +0.011 [−0.025, +0.047]; restart − fixed 32 : +0.005 [−0.032, +0.039]; IMS − best fixed (f128) best size chosen after the fact: −0.052 [−0.100, −0.002]; IMS − fixed 32 : +0.033 [+0.003, +0.069]; restart − fixed 32 : +0.023 [−0.002, +0.052]; IMS − best fixed (f512) best size chosen after the fact: +0.017 [−0.005, +0.043]; IMS − fixed 32 : +0.047 [+0.007, +0.103]; restart − fixed 32 : +0.054 [+0.009, +0.115]; IMS − best fixed (f16) best size chosen after the fact: +0.043 [−0.006, +0.103]</desc>
+<style>
+  svg { --text-1:#191919; --text-2:#666666; --grid:#e3e3e3; --axis:#bdbdbd; --surface:#ffffff; --muted:#a3a3a3; --accent:#257de0;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    svg { --text-1:#efefef; --text-2:#9c9c9c; --grid:#2c2f36; --axis:#4a4f58; --surface:#0d1117; --muted:#6b6f78; --accent:#338ced; }
+  }
+  .t1 { fill: var(--text-1); } .t2 { fill: var(--text-2); } .ttl { font-size: 15px; font-weight: 600; } .lab { font-size: 12.5px; }
+  .sm { font-size: 11.5px; } .num { font-variant-numeric: tabular-nums; } .b { font-weight: 600; }
+  .grid { stroke: var(--grid); stroke-width: 1; } .axis { stroke: var(--axis); stroke-width: 1; }
+</style>
+<rect x="-24" y="-18" width="928" height="812" rx="10" fill="var(--surface)" stroke="var(--grid)"/>
+<text x="0" y="22" class="t1 ttl">The GA gains from IMS and restarts; GOMEA gains more from a larger fixed population (1000 evals/op)</text>
+<text x="0" y="42" class="t2 lab">Paired differences in mean H over 6 graphs (3 seeds each). IMS: start 8, c = 4, stall 10; restart: population 32, stall 10.</text>
+<text x="0" y="78" class="t2 sm">Dot: mean paired difference over graphs. Line: 95 % two-level bootstrap interval. Blue: interval excludes 0.</text>
+<line x1="321.5" y1="88" x2="321.5" y2="732" class="grid"/>
+<text x="321.5" y="748" class="t2 sm num" text-anchor="middle">−0.20</text>
+<line x1="371.4" y1="88" x2="371.4" y2="732" class="grid"/>
+<text x="371.4" y="748" class="t2 sm num" text-anchor="middle">−0.15</text>
+<line x1="421.4" y1="88" x2="421.4" y2="732" class="grid"/>
+<text x="421.4" y="748" class="t2 sm num" text-anchor="middle">−0.10</text>
+<line x1="471.3" y1="88" x2="471.3" y2="732" class="grid"/>
+<text x="471.3" y="748" class="t2 sm num" text-anchor="middle">−0.05</text>
+<line x1="521.2" y1="88" x2="521.2" y2="732" class="axis"/>
+<text x="521.2" y="748" class="t2 sm num" text-anchor="middle">0</text>
+<line x1="571.1" y1="88" x2="571.1" y2="732" class="grid"/>
+<text x="571.1" y="748" class="t2 sm num" text-anchor="middle">+0.05</text>
+<line x1="621.0" y1="88" x2="621.0" y2="732" class="grid"/>
+<text x="621.0" y="748" class="t2 sm num" text-anchor="middle">+0.10</text>
+<line x1="670.9" y1="88" x2="670.9" y2="732" class="grid"/>
+<text x="670.9" y="748" class="t2 sm num" text-anchor="middle">+0.15</text>
+<text x="490.0" y="766" class="t2 sm" text-anchor="middle">difference in mean H (headroom closed)</text>
+<text x="880" y="78" class="t2 sm" text-anchor="end">difference [interval]  W/T/L</text>
+<text x="0" y="109" class="t1 lab b">GOMEA, single-op groups (gomU)</text>
+<text x="0" y="131" class="t1 lab">IMS − fixed 32</text>
+<line x1="366.3" y1="135.0" x2="540.8" y2="135.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="457.4" cy="135.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="139.0" class="t1 sm num" text-anchor="end">−0.064 [−0.155, +0.020]</text>
+<text x="880" y="139.0" class="t2 sm num" text-anchor="end">1/0/5</text>
+<text x="0" y="165" class="t1 lab">restart − fixed 32</text>
+<line x1="450.6" y1="169.0" x2="571.5" y2="169.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="517.2" cy="169.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="173.0" class="t1 sm num" text-anchor="end">−0.004 [−0.071, +0.050]</text>
+<text x="880" y="173.0" class="t2 sm num" text-anchor="end">4/0/2</text>
+<text x="0" y="199" class="t1 lab">IMS − best fixed (f128)</text>
+<text x="0" y="214" class="t2 sm">best size chosen after the fact</text>
+<line x1="322.2" y1="203.0" x2="481.7" y2="203.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="411.6" cy="203.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="207.0" class="t1 sm num" text-anchor="end">−0.110 [−0.199, −0.040]</text>
+<text x="880" y="207.0" class="t2 sm num" text-anchor="end">0/0/6</text>
+<text x="0" y="237" class="t1 lab b">GOMEA, learned linkage tree (gomL)</text>
+<text x="0" y="259" class="t1 lab">IMS − fixed 32</text>
+<line x1="485.4" y1="263.0" x2="611.8" y2="263.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="550.1" cy="263.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="267.0" class="t1 sm num" text-anchor="end">+0.029 [−0.036, +0.091]</text>
+<text x="880" y="267.0" class="t2 sm num" text-anchor="end">4/0/2</text>
+<text x="0" y="293" class="t1 lab">restart − fixed 32</text>
+<line x1="462.6" y1="297.0" x2="659.6" y2="297.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="567.1" cy="297.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="301.0" class="t1 sm num" text-anchor="end">+0.046 [−0.059, +0.139]</text>
+<text x="880" y="301.0" class="t2 sm num" text-anchor="end">3/0/3</text>
+<text x="0" y="327" class="t1 lab">IMS − best fixed (f256)</text>
+<text x="0" y="342" class="t2 sm">best size chosen after the fact</text>
+<line x1="320.4" y1="331.0" x2="439.0" y2="331.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="382.4" cy="331.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="335.0" class="t1 sm num" text-anchor="end">−0.139 [−0.201, −0.082]</text>
+<text x="880" y="335.0" class="t2 sm num" text-anchor="end">0/0/6</text>
+<text x="0" y="365" class="t1 lab b">GOMEA learned + window + seed (gomLc)</text>
+<text x="0" y="387" class="t1 lab">IMS − fixed 32</text>
+<line x1="495.9" y1="391.0" x2="568.3" y2="391.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="532.0" cy="391.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="395.0" class="t1 sm num" text-anchor="end">+0.011 [−0.025, +0.047]</text>
+<text x="880" y="395.0" class="t2 sm num" text-anchor="end">3/1/2</text>
+<text x="0" y="421" class="t1 lab">restart − fixed 32</text>
+<line x1="489.5" y1="425.0" x2="560.0" y2="425.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="526.4" cy="425.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="429.0" class="t1 sm num" text-anchor="end">+0.005 [−0.032, +0.039]</text>
+<text x="880" y="429.0" class="t2 sm num" text-anchor="end">3/0/3</text>
+<text x="0" y="455" class="t1 lab">IMS − best fixed (f128)</text>
+<text x="0" y="470" class="t2 sm">best size chosen after the fact</text>
+<line x1="421.4" y1="459.0" x2="519.3" y2="459.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="468.9" cy="459.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="463.0" class="t1 sm num" text-anchor="end">−0.052 [−0.100, −0.002]</text>
+<text x="880" y="463.0" class="t2 sm num" text-anchor="end">0/0/6</text>
+<text x="0" y="493" class="t1 lab b">GA (random keys) (ga)</text>
+<text x="0" y="515" class="t1 lab">IMS − fixed 32</text>
+<line x1="523.8" y1="519.0" x2="590.3" y2="519.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="554.5" cy="519.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="523.0" class="t1 sm num" text-anchor="end">+0.033 [+0.003, +0.069]</text>
+<text x="880" y="523.0" class="t2 sm num" text-anchor="end">5/0/1</text>
+<text x="0" y="549" class="t1 lab">restart − fixed 32</text>
+<line x1="518.9" y1="553.0" x2="572.8" y2="553.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="544.5" cy="553.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="557.0" class="t1 sm num" text-anchor="end">+0.023 [−0.002, +0.052]</text>
+<text x="880" y="557.0" class="t2 sm num" text-anchor="end">5/0/1</text>
+<text x="0" y="583" class="t1 lab">IMS − best fixed (f512)</text>
+<text x="0" y="598" class="t2 sm">best size chosen after the fact</text>
+<line x1="516.4" y1="587.0" x2="564.4" y2="587.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="537.9" cy="587.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="591.0" class="t1 sm num" text-anchor="end">+0.017 [−0.005, +0.043]</text>
+<text x="880" y="591.0" class="t2 sm num" text-anchor="end">5/0/1</text>
+<text x="0" y="621" class="t1 lab b">GA + window + seed (winner) (gaW)</text>
+<text x="0" y="643" class="t1 lab">IMS − fixed 32</text>
+<line x1="528.3" y1="647.0" x2="624.2" y2="647.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="568.2" cy="647.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="651.0" class="t1 sm num" text-anchor="end">+0.047 [+0.007, +0.103]</text>
+<text x="880" y="651.0" class="t2 sm num" text-anchor="end">6/0/0</text>
+<text x="0" y="677" class="t1 lab">restart − fixed 32</text>
+<line x1="530.7" y1="681.0" x2="635.8" y2="681.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="575.3" cy="681.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="685.0" class="t1 sm num" text-anchor="end">+0.054 [+0.009, +0.115]</text>
+<text x="880" y="685.0" class="t2 sm num" text-anchor="end">6/0/0</text>
+<text x="0" y="711" class="t1 lab">IMS − best fixed (f16)</text>
+<text x="0" y="726" class="t2 sm">best size chosen after the fact</text>
+<line x1="515.0" y1="715.0" x2="624.5" y2="715.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="563.9" cy="715.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="719.0" class="t1 sm num" text-anchor="end">+0.043 [−0.006, +0.103]</text>
+<text x="880" y="719.0" class="t2 sm num" text-anchor="end">4/1/1</text>
+</svg>

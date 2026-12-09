@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -18 928 414" width="928" height="414" role="img" aria-labelledby="t d">
+<title id="t">IMS settings: c and the stall limit matter most (1000 evals/op)</title>
+<desc id="d">gomL, 1000/op: ims 0.675, ims.c2 0.751, ims.c8 0.701, ims.p4 0.696, ims.p32 0.749, ims.s5 0.714, ims.s30 0.693, ims.s0 0.718; ga, 1000/op: ims 0.861, ims.c2 0.819, ims.c8 0.848, ims.p4 0.847, ims.p32 0.854, ims.s5 0.833, ims.s30 0.868, ims.s0 0.857; gaW, 1000/op: ims 0.914, ims.c2 0.901, ims.c8 0.907, ims.p4 0.915, ims.p32 0.876, ims.s5 0.853, ims.s30 0.927, ims.s0 0.924</desc>
+<style>
+  svg { --text-1:#191919; --text-2:#666666; --grid:#e3e3e3; --axis:#bdbdbd; --surface:#ffffff; --muted:#a3a3a3; --accent:#257de0;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    svg { --text-1:#efefef; --text-2:#9c9c9c; --grid:#2c2f36; --axis:#4a4f58; --surface:#0d1117; --muted:#6b6f78; --accent:#338ced; }
+  }
+  .t1 { fill: var(--text-1); } .t2 { fill: var(--text-2); } .ttl { font-size: 15px; font-weight: 600; } .lab { font-size: 12.5px; }
+  .sm { font-size: 11.5px; } .num { font-variant-numeric: tabular-nums; } .b { font-weight: 600; }
+  .grid { stroke: var(--grid); stroke-width: 1; } .axis { stroke: var(--axis); stroke-width: 1; }
+</style>
+<rect x="-24" y="-18" width="928" height="414" rx="10" fill="var(--surface)" stroke="var(--grid)"/>
+<text x="0" y="22" class="t1 ttl">IMS settings: c and the stall limit matter most (1000 evals/op)</text>
+<text x="0" y="42" class="t2 lab">Mean H over 6 graphs × 3 seeds for each IMS variant; blue: best variant per engine (chosen after the fact).</text>
+<text x="0" y="58" class="t2 lab">c = generations of a population per generation of the next larger one; stall = generations without a better best.</text>
+<text x="0" y="123.0" class="t1 lab">ims</text><text x="0" y="135.0" class="t2 sm">default: start 8, c = 4, stall 10</text>
+<text x="0" y="153.0" class="t1 lab">ims.c2</text><text x="0" y="165.0" class="t2 sm">c = 2: next population runs every 2nd generation</text>
+<text x="0" y="183.0" class="t1 lab">ims.c8</text><text x="0" y="195.0" class="t2 sm">c = 8</text>
+<text x="0" y="213.0" class="t1 lab">ims.p4</text><text x="0" y="225.0" class="t2 sm">first population 4</text>
+<text x="0" y="243.0" class="t1 lab">ims.p32</text><text x="0" y="255.0" class="t2 sm">first population 32</text>
+<text x="0" y="273.0" class="t1 lab">ims.s5</text><text x="0" y="285.0" class="t2 sm">stall limit 5 generations</text>
+<text x="0" y="303.0" class="t1 lab">ims.s30</text><text x="0" y="315.0" class="t2 sm">stall limit 30</text>
+<text x="0" y="333.0" class="t1 lab">ims.s0</text><text x="0" y="345.0" class="t2 sm">no stall limit</text>
+<text x="290.0" y="96" class="t1 lab b">gomL, 1000/op</text>
+<line x1="290.0" y1="106" x2="290.0" y2="348" class="axis"/>
+<path d="M290.0,113.0 H421.7 Q425.7,113.0 425.7,117.0 V129.0 Q425.7,133.0 421.7,133.0 H290.0 Z" fill="var(--muted)"/>
+<text x="430.7" y="127.0" class="t1 sm num" text-anchor="start">0.675</text>
+<path d="M290.0,143.0 H436.8 Q440.8,143.0 440.8,147.0 V159.0 Q440.8,163.0 436.8,163.0 H290.0 Z" fill="var(--accent)"/>
+<text x="445.8" y="157.0" class="t1 sm num b" text-anchor="start">0.751</text>
+<path d="M290.0,173.0 H427.0 Q431.0,173.0 431.0,177.0 V189.0 Q431.0,193.0 427.0,193.0 H290.0 Z" fill="var(--muted)"/>
+<text x="436.0" y="187.0" class="t1 sm num" text-anchor="start">0.701</text>
+<path d="M290.0,203.0 H425.8 Q429.8,203.0 429.8,207.0 V219.0 Q429.8,223.0 425.8,223.0 H290.0 Z" fill="var(--muted)"/>
+<text x="434.8" y="217.0" class="t1 sm num" text-anchor="start">0.696</text>
+<path d="M290.0,233.0 H436.6 Q440.6,233.0 440.6,237.0 V249.0 Q440.6,253.0 436.6,253.0 H290.0 Z" fill="var(--muted)"/>
+<text x="445.6" y="247.0" class="t1 sm num" text-anchor="start">0.749</text>
+<path d="M290.0,263.0 H429.5 Q433.5,263.0 433.5,267.0 V279.0 Q433.5,283.0 429.5,283.0 H290.0 Z" fill="var(--muted)"/>
+<text x="438.5" y="277.0" class="t1 sm num" text-anchor="start">0.714</text>
+<path d="M290.0,293.0 H425.2 Q429.2,293.0 429.2,297.0 V309.0 Q429.2,313.0 425.2,313.0 H290.0 Z" fill="var(--muted)"/>
+<text x="434.2" y="307.0" class="t1 sm num" text-anchor="start">0.693</text>
+<path d="M290.0,323.0 H430.4 Q434.4,323.0 434.4,327.0 V339.0 Q434.4,343.0 430.4,343.0 H290.0 Z" fill="var(--muted)"/>
+<text x="439.4" y="337.0" class="t1 sm num" text-anchor="start">0.718</text>
+<text x="496.0" y="96" class="t1 lab b">ga, 1000/op</text>
+<line x1="496.0" y1="106" x2="496.0" y2="348" class="axis"/>
+<path d="M496.0,113.0 H641.7 Q645.7,113.0 645.7,117.0 V129.0 Q645.7,133.0 641.7,133.0 H496.0 Z" fill="var(--muted)"/>
+<text x="650.7" y="127.0" class="t1 sm num" text-anchor="start">0.861</text>
+<path d="M496.0,143.0 H634.4 Q638.4,143.0 638.4,147.0 V159.0 Q638.4,163.0 634.4,163.0 H496.0 Z" fill="var(--muted)"/>
+<text x="643.4" y="157.0" class="t1 sm num" text-anchor="start">0.819</text>
+<path d="M496.0,173.0 H639.4 Q643.4,173.0 643.4,177.0 V189.0 Q643.4,193.0 639.4,193.0 H496.0 Z" fill="var(--muted)"/>
+<text x="648.4" y="187.0" class="t1 sm num" text-anchor="start">0.848</text>
+<path d="M496.0,203.0 H639.2 Q643.2,203.0 643.2,207.0 V219.0 Q643.2,223.0 639.2,223.0 H496.0 Z" fill="var(--muted)"/>
+<text x="648.2" y="217.0" class="t1 sm num" text-anchor="start">0.847</text>
+<path d="M496.0,233.0 H640.4 Q644.4,233.0 644.4,237.0 V249.0 Q644.4,253.0 640.4,253.0 H496.0 Z" fill="var(--muted)"/>
+<text x="649.4" y="247.0" class="t1 sm num" text-anchor="start">0.854</text>
+<path d="M496.0,263.0 H636.7 Q640.7,263.0 640.7,267.0 V279.0 Q640.7,283.0 636.7,283.0 H496.0 Z" fill="var(--muted)"/>
+<text x="645.7" y="277.0" class="t1 sm num" text-anchor="start">0.833</text>
+<path d="M496.0,293.0 H642.8 Q646.8,293.0 646.8,297.0 V309.0 Q646.8,313.0 642.8,313.0 H496.0 Z" fill="var(--accent)"/>
+<text x="651.8" y="307.0" class="t1 sm num b" text-anchor="start">0.868</text>
+<path d="M496.0,323.0 H640.9 Q644.9,323.0 644.9,327.0 V339.0 Q644.9,343.0 640.9,343.0 H496.0 Z" fill="var(--muted)"/>
+<text x="649.9" y="337.0" class="t1 sm num" text-anchor="start">0.857</text>
+<text x="702.0" y="96" class="t1 lab b">gaW, 1000/op</text>
+<line x1="702.0" y1="106" x2="702.0" y2="348" class="axis"/>
+<path d="M702.0,113.0 H846.8 Q850.8,113.0 850.8,117.0 V129.0 Q850.8,133.0 846.8,133.0 H702.0 Z" fill="var(--muted)"/>
+<text x="855.8" y="127.0" class="t1 sm num" text-anchor="start">0.914</text>
+<path d="M702.0,143.0 H844.6 Q848.6,143.0 848.6,147.0 V159.0 Q848.6,163.0 844.6,163.0 H702.0 Z" fill="var(--muted)"/>
+<text x="853.6" y="157.0" class="t1 sm num" text-anchor="start">0.901</text>
+<path d="M702.0,173.0 H845.6 Q849.6,173.0 849.6,177.0 V189.0 Q849.6,193.0 845.6,193.0 H702.0 Z" fill="var(--muted)"/>
+<text x="854.6" y="187.0" class="t1 sm num" text-anchor="start">0.907</text>
+<path d="M702.0,203.0 H846.9 Q850.9,203.0 850.9,207.0 V219.0 Q850.9,223.0 846.9,223.0 H702.0 Z" fill="var(--muted)"/>
+<text x="855.9" y="217.0" class="t1 sm num" text-anchor="start">0.915</text>
+<path d="M702.0,233.0 H840.6 Q844.6,233.0 844.6,237.0 V249.0 Q844.6,253.0 840.6,253.0 H702.0 Z" fill="var(--muted)"/>
+<text x="849.6" y="247.0" class="t1 sm num" text-anchor="start">0.876</text>
+<path d="M702.0,263.0 H836.9 Q840.9,263.0 840.9,267.0 V279.0 Q840.9,283.0 836.9,283.0 H702.0 Z" fill="var(--muted)"/>
+<text x="845.9" y="277.0" class="t1 sm num" text-anchor="start">0.853</text>
+<path d="M702.0,293.0 H848.8 Q852.8,293.0 852.8,297.0 V309.0 Q852.8,313.0 848.8,313.0 H702.0 Z" fill="var(--accent)"/>
+<text x="857.8" y="307.0" class="t1 sm num b" text-anchor="start">0.927</text>
+<path d="M702.0,323.0 H848.3 Q852.3,323.0 852.3,327.0 V339.0 Q852.3,343.0 848.3,343.0 H702.0 Z" fill="var(--muted)"/>
+<text x="857.3" y="337.0" class="t1 sm num" text-anchor="start">0.924</text>
+</svg>

@@ -151,20 +151,21 @@ def lines(title, sub, xlabels, panels, series_names, cols=3, W=880, ylabel="mean
     """panels: (panel title, [values per series]) with values aligned to xlabels (None = missing). Series 0 is gray,
     series 1 blue. split: index where the line breaks (positions from there on are separate points, not a trend)."""
     o, y = heading(title, sub)
-    top = y + 40
+    top = y + 56
     rows_n = math.ceil(len(panels) / cols)
     ph, gx, gy = 190, 36, 64
     pw = (W - 40 - gx * (cols - 1)) / cols
     H = top + rows_n * (ph + gy) - 10
     vals = [v for _, ss in panels for s in ss for v in s if v is not None]
-    tv, step = ticks(min(vals) - 0.02, max(vals) + 0.02, 6)
-    lo, hi = tv[0], tv[-1]
+    _, step = ticks(min(vals), max(vals) + 0.03, 6)  # + room for the best-point label
+    lo, hi = math.floor(min(vals) / step) * step, math.ceil((max(vals) + 0.03) / step) * step
+    tv = [round(lo + k * step, 6) for k in range(round((hi - lo) / step) + 1)]
     o = frame(W, H, title, "; ".join(f"{p}: " + " | ".join(f"{series_names[i]} " + ", ".join(f"{x}={'-' if v is None else num(v, 3, False)}" for x, v in zip(xlabels, s))
                                                               for i, s in enumerate(ss)) for p, ss in panels)) + o
     lx = 0
     for i, name in enumerate(series_names):  # legend
         col = "var(--accent)" if i == len(series_names) - 1 and i > 0 else "var(--muted)"
-        o.append(f'<circle cx="{lx + 5}" cy="{top - 26}" r="4.5" fill="{col}"/><text x="{lx + 15}" y="{top - 22}" class="t1 sm">{esc(name)}</text>')
+        o.append(f'<circle cx="{lx + 5}" cy="{top - 38}" r="4.5" fill="{col}"/><text x="{lx + 15}" y="{top - 34}" class="t1 sm">{esc(name)}</text>')
         lx += 30 + 6.6 * len(name)
     n = len(xlabels)
     for p, (ptitle, ss) in enumerate(panels):
