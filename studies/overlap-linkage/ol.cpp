@@ -20,8 +20,12 @@ static std::vector<Cfg> configs() {
         out.back().win = scheme + (max_subset ? ".t" + std::to_string(max_subset) : "") + (ctx ? ".ctx" : "");  // the variant, for the analysis
     };
     for (Link k : all) { add(k, 0, false, fixed(32), "f32"); add(k, 0, false, ims(), "ims"); }                  // linkage alone
+    for (Link k : all) add(k, 0, false, fixed(256), "f256");  // studies/ims at 1000/op: GOMEA's best fixed size is 128-256, not 32
     for (Link k : {Link::L, Link::R, Link::O, Link::RO, Link::Opu, Link::ROpu, Link::Od, Link::ROd, Link::Su, Link::RSu}) add(k, 8, false, ims(), "ims");  // truncated trees
-    for (Link k : {Link::U, Link::L, Link::R, Link::O, Link::RO, Link::Opu, Link::ROpu, Link::Od, Link::ROd, Link::Su, Link::RSu}) add(k, 0, true, ims(), "ims");  // window + s6 seed
+    for (Link k : {Link::U, Link::L, Link::R, Link::O, Link::RO, Link::Opu, Link::ROpu, Link::Od, Link::ROd, Link::Su, Link::RSu}) {  // window + s6 seed
+        add(k, 0, true, ims(), "ims");
+        add(k, 0, true, fixed(256), "f256");
+    }
     out.push_back(ga_cfg("gaW.f32", ga_keys(true, true), fixed(32)));  // the GA winner, as reference
     out.push_back(ga_cfg("gaW.ims", ga_keys(true, true), ims()));
     out[out.size() - 2].win = "f32"; out.back().win = "ims";
