@@ -192,18 +192,122 @@ test('run: without Web Workers the same engine runs on the page and finishes', a
   await context.close();
 });
 
-test('evidence: size and budget re-cut the charts; comparator and planner answer', async ({ page }) => {
+const WORD = { keep: 'Kept', drop: 'Dropped', inconclusive: 'Open', 'not scored': 'Not scored' };
+
+test('evidence: the map opens an experiment by its card, and an unknown address falls back to the map', async ({ page }) => {
   await page.goto('/#experiments');
-  await page.locator('#ex-n-24').click();
-  await expect(page.getByText('Baseline ladder, 24 operations')).toBeVisible();
-  const e3 = page.locator('#e3');
-  await e3.getByRole('button', { name: 'Show table' }).first().click();
-  await expect(e3.locator('table').first()).toBeVisible();
+  await page.locator('a.stretch[href="#experiments/c1"]').click();
+  await expect(page).toHaveURL(/#experiments\/c1$/);
+  await expect(page.locator('h1')).toBeFocused();
+  await expect(page.locator('.ev-head .eid')).toHaveText('C1 · E2');
+  await expect(page.locator('.ev-head .stamp')).toHaveText(WORD[LAB.D.contrasts.find(c => c.id === 'C1').decision]);
+  await page.getByRole('link', { name: 'All experiments' }).click();
+  await expect(page).toHaveURL(/#experiments$/);
+  await page.goto('/#experiments/nope');
+  await expect(page.locator('.notice')).toContainText('There is no experiment called “nope”');
+  await expect(page.locator('h1')).toHaveCount(1);
+  await page.goto('/');
+  await page.goto('/#experiments/%E0%A4%A');  // a broken escape, as from a cut-off link, on a fresh load
+  await page.reload();
+  await expect(page.locator('.notice')).toContainText('There is no experiment called');
+});
+
+test('evidence: coming back from a page (Esc or Back) returns the reader to its card on the map', async ({ page }) => {
+  await page.goto('/#experiments');
+  const card = page.locator('a.stretch[href="#experiments/arena"]');  // the last card, far down the map
+  await card.scrollIntoViewIfNeeded();
+  await card.click();
+  await expect(page).toHaveURL(/#experiments\/arena$/);
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(/#experiments$/);
+  await expect(card).toBeFocused();
+  await expect(card).toBeInViewport();
+  await card.click();
+  await expect(page).toHaveURL(/#experiments\/arena$/);
+  await page.goBack();
+  await expect(card).toBeFocused();
+  await expect(card).toBeInViewport();
+});
+
+test('evidence: arrow keys step between experiments, Esc returns to the map, a command box keeps its arrows', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#experiments/c1');
+  await expect(page.locator('h1')).toBeFocused();
+  const next = await page.locator('.ev-prevnext a[rel="next"]').getAttribute('href');
+  await page.keyboard.press('ArrowRight');
+  await expect(page).toHaveURL(new RegExp(next + '$'));
+  await page.keyboard.press('ArrowLeft');
+  await expect(page).toHaveURL(/#experiments\/c1$/);
+  const box = page.locator('.cmd pre').first();
+  await box.focus();
+  expect(await box.evaluate(el => el.scrollWidth > el.clientWidth), 'the command overflows its box').toBe(true);
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(() => box.evaluate(el => el.scrollLeft)).toBeGreaterThan(0);
+  await expect(page).toHaveURL(/#experiments\/c1$/);
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(/#experiments$/);
+});
+
+test('evidence: size and budget re-cut the charts of a page; comparator and planner answer on the tools page', async ({ page }) => {
+  await page.goto('/#experiments/e3');
+  await page.locator('#e3-n-24').click();
+  const ladder = page.locator('figure', { hasText: 'Baseline ladder, 24 operations' });
+  await expect(ladder).toBeVisible();
+  await ladder.getByRole('button', { name: 'Show table' }).click();
+  await expect(ladder.locator('table')).toBeVisible();
+  const bar = page.locator('.budgetbar').first(), slider = page.locator('#e3-budget');
+  await bar.getByRole('button', { name: /the budget/ }).click();
+  await expect(bar.locator('button[aria-pressed="true"]')).toHaveText(/Pause/);
+  await expect.poll(async () => Number(await slider.inputValue())).toBeGreaterThan(0);  // playing: the budget has moved on
+  await slider.focus();
+  await slider.press('Home');  // moving the slider stops the playback
+  await expect(bar.locator('button[aria-pressed="true"]')).toHaveCount(0);
+  await page.waitForTimeout(1000);
+  await expect(slider).toHaveValue('0');
+  await page.goto('/#experiments/tools');
   await page.locator('#cmp-exp').selectOption('e3');
   await expect(page.locator('#compare .stamp')).toBeVisible();
   const n80 = Number((await page.locator('[data-testid="plan-n"]').innerText()).match(/[\d,]+/)[0].replace(/,/g, ''));
   await page.locator('#plan-p-0\\.9').click();
   await expect.poll(async () => Number((await page.locator('[data-testid="plan-n"]').innerText()).match(/[\d,]+/)[0].replace(/,/g, ''))).toBeGreaterThan(n80);
+});
+
+test('evidence: a replay asks before it replaces the race of the Run view, then runs beside the record', async ({ page }) => {
+  await page.goto('/#lab');
+  await expect(status(page)).toContainText(/Running|Finished/);
+  await page.locator('nav.views a[href="#experiments"]').click();
+  await page.locator('a.stretch[href="#experiments/c1"]').click();
+  const run = page.getByRole('button', { name: 'Run it in this browser' }), ask = page.getByRole('alertdialog');
+  await run.click();
+  await expect(ask).toContainText('a race you started in the Run view');
+  await ask.getByRole('button', { name: 'Keep it' }).click();
+  await expect(ask).toHaveCount(0);
+  await expect(page.locator('.replicate .live')).toHaveCount(0);
+  await run.click();
+  await ask.getByRole('button', { name: 'Replace it and run' }).click();
+  await expect(page.locator('.replicate .live-state')).toContainText(/Running|Finished/);
+  const seeds = Number(LAB.D.tiers.find(t => Number(t.n) === 50).runs_per_instance);
+  await expect(page.locator('.replicate table.cmp')).toContainText(`Recorded (C++), ${seeds} seeds`);
+  await expect(page.locator('.replicate table.cmp')).toContainText('Live (this browser), 3 seeds');
+});
+
+test('evidence: without WebGL the 3D views fall back to their charts, tables and numbers', async ({ playwright }) => {
+  const browser = await playwright.chromium.launch({ channel: 'msedge', args: ['--disable-webgl', '--disable-3d-apis'] });
+  const page = await browser.newPage({ baseURL: 'http://localhost:4174' }), errs = [];
+  page.on('pageerror', e => errs.push(e.message));
+  await page.goto('/#experiments/e1');
+  expect(await page.evaluate(() => !!document.createElement('canvas').getContext('webgl'))).toBe(false);
+  const wall = page.locator('figure', { hasText: 'Work of the exact solver' });
+  await expect(wall.locator('svg').first()).toBeVisible();
+  await expect(wall.getByRole('button', { name: 'Show in 3D' })).toHaveCount(0);
+  await wall.getByRole('button', { name: 'Show table' }).click();
+  await expect(wall.locator('table')).toBeVisible();
+  await page.goto('/#experiments/c2');
+  await expect(page.locator('.stage-fallback').first()).toBeVisible();
+  await expect(page.locator('.pathkeys')).toContainText('child: peak');
+  await expect(page.locator('canvas')).toHaveCount(0);
+  expect(errs).toEqual([]);
+  await browser.close();
 });
 
 test('method: the headless commands are listed with copy buttons', async ({ page }) => {
@@ -212,8 +316,16 @@ test('method: the headless commands are listed with copy buttons', async ({ page
   expect(await page.locator('.codebox button').count()).toBeGreaterThanOrEqual(6);
 });
 
-test('accessibility smoke: every control has a name and every graphic a label', async ({ page }) => {
-  for (const v of VIEWS) {
+// Every card of the evidence map, as routes ("experiments/c1", ...), plus the tools page.
+const entryRoutes = async page => {
+  await page.goto('http://localhost:4174/#experiments');  // absolute: a page of browser.newContext() has no baseURL
+  const routes = await page.locator('a.stretch').evaluateAll(as => as.map(a => a.getAttribute('href').slice(1)));
+  expect(routes.length).toBeGreaterThan(10);
+  return [...routes, 'experiments/tools'];
+};
+
+test('accessibility smoke: every control has a name and every graphic a label, on every view and experiment page', async ({ page }) => {
+  for (const v of [...VIEWS, ...await entryRoutes(page)]) {
     await page.goto('/#' + v);
     await page.waitForTimeout(v === 'lab' ? 2500 : 800);
     const bad = await page.evaluate(() => {
@@ -226,10 +338,10 @@ test('accessibility smoke: every control has a name and every graphic a label', 
   }
 });
 
-test('phone width: no view scrolls sideways', async ({ browser }) => {
+test('phone width: no view and no experiment page scrolls sideways', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
   const page = await context.newPage();
-  for (const v of VIEWS) {
+  for (const v of [...VIEWS, ...await entryRoutes(page)]) {
     await page.goto('http://localhost:4174/#' + v);
     await page.waitForTimeout(v === 'lab' ? 2500 : 800);
     const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);

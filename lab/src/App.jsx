@@ -4,11 +4,11 @@ import { useRun } from './run/RunContext.jsx';
 import Overview from './views/Overview.jsx';
 import Kitchen from './views/Kitchen.jsx';
 import Lab from './views/Lab.jsx';
-import Experiments from './views/Experiments.jsx';
+import Evidence from './views/Evidence.jsx';
 import Notes from './views/Notes.jsx';
 
 // The hash names stay as they were, so old links keep working; the labels say what each view is for.
-const VIEWS = [['overview', 'Brief', Overview], ['kitchen', 'Learn', Kitchen], ['lab', 'Run', Lab], ['experiments', 'Evidence', Experiments], ['notes', 'Method', Notes]];
+const VIEWS = [['overview', 'Brief', Overview], ['kitchen', 'Learn', Kitchen], ['lab', 'Run', Lab], ['experiments', 'Evidence', Evidence], ['notes', 'Method', Notes]];
 const typing = e => { const t = e.target; return t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)); };
 
 // The live session's state, in the header of every view.

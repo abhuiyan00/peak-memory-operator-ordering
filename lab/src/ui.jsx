@@ -25,12 +25,20 @@ export function useReducedMotion() {
 }
 export const coarsePointer = () => matchMedia('(pointer: coarse)').matches;
 
-// ---------------------------------------------------------------- routing on a plain #name
+// ---------------------------------------------------------------- routing on a plain #name, with an optional #name/sub
+const hashPath = () => location.hash.replace(/^#/, '');
 export function useHashRoute(views, start) {
-  const read = () => { const h = location.hash.replace(/^#/, ''); return views.includes(h) ? h : start; };
+  const read = () => { const h = hashPath().split('/')[0]; return views.includes(h) ? h : start; };
   const [view, setView] = useState(read);
   useEffect(() => { const f = () => { setView(read()); window.scrollTo({ top: 0 }); }; addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
   return view;
+}
+// The part after the first "/" of the hash ("c3" for #experiments/c3); '' when there is none.
+export function useHashSub() {
+  const read = () => { const p = hashPath(), i = p.indexOf('/'); if (i < 0) return ''; try { return decodeURIComponent(p.slice(i + 1)); } catch { return p.slice(i + 1); } };  // a broken escape (cut-off link) stays as typed
+  const [sub, setSub] = useState(read);
+  useEffect(() => { const f = () => setSub(read()); addEventListener('hashchange', f); return () => removeEventListener('hashchange', f); }, []);
+  return sub;
 }
 
 // ---------------------------------------------------------------- measured width (charts draw at real pixels)
@@ -138,6 +146,8 @@ const ICONS = {
   dup: 'M8 8h11v11H8zM5 16V5h11', trash: 'M5 7h14M10 11v6M14 11v6M7 7l1 13h8l1-13M9.5 7V4.5h5V7', restart: 'M4 12a8 8 0 1 0 2.4-5.7M4 4.5V9h4.5',
   bolt: 'M13 3 5 13.5h6L10 21l8-10.5h-6z', flag: 'M5 21V4m0 0h11l-2 4 2 4H5', seeds: 'M6 18a3 3 0 1 0 0-.01M18 18a3 3 0 1 0 0-.01M12 7a3 3 0 1 0 0-.01',
   budget: 'M4 19h16M7 19V9M12 19V5M17 19v-7', note: 'M5 4h14v12l-4 4H5zM15 20v-4h4', key: 'M3 7h18v10H3zM7 11h.01M11 11h.01M15 11h.01M8 14.5h8',
+  check2: 'M2 12.5l4.5 4.5L16.5 7M10.5 16l1 1L21.5 7', search: 'M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20.5 20.5', ruler: 'M3.5 16.5 16.5 3.5l4 4-13 13zM7.5 12.5l2 2M10.5 9.5l2 2M13.5 6.5l2 2',
+  back: 'M15 5l-7 7 7 7', fwd: 'M9 5l7 7-7 7', cube: 'M12 3 20 7.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12 4 7.5M12 12v9',
 };
 export const Icon = ({ name, label, className = '' }) => (
   <svg className={'ico ' + className} viewBox="0 0 24 24" aria-hidden={label ? undefined : 'true'} role={label ? 'img' : undefined} aria-label={label}>
@@ -146,8 +156,11 @@ export const Icon = ({ name, label, className = '' }) => (
 );
 
 // ---------------------------------------------------------------- verdicts: a word, an icon and a colour, never colour alone
-const VERDICT = { keep: ['check', 'Kept'], drop: ['x', 'Dropped'], inconclusive: ['open', 'Open'], 'not scored': ['flag', 'Not scored'], 'not run': ['minus', 'Not run'] };
-export const Verdict = ({ decision }) => { const [icon, text] = VERDICT[decision] || VERDICT['not run']; return <span className={'stamp ' + (decision === 'not run' || decision === 'not scored' ? 'notrun' : decision)}><Icon name={icon} />{text}</span>; };
+// confirmed: a pre-registered replication kept it; exploratory: not declared before the runs; measured: a check or a measurement, no contest
+const VERDICT = { keep: ['check', 'Kept'], drop: ['x', 'Dropped'], inconclusive: ['open', 'Open'], 'not scored': ['flag', 'Not scored'], 'not run': ['minus', 'Not run'],
+  confirmed: ['check2', 'Confirmed'], exploratory: ['search', 'Exploratory'], measured: ['ruler', 'Measured'] };
+export const VERDICT_WORD = Object.fromEntries(Object.entries(VERDICT).map(([k, v]) => [k, v[1]]));
+export const Verdict = ({ decision, small }) => { const [icon, text] = VERDICT[decision] || VERDICT['not run']; return <span className={'stamp ' + (decision === 'not run' || decision === 'not scored' ? 'notrun' : decision) + (small ? ' sm' : '')}><Icon name={icon} />{text}</span>; };
 
 // Graphs won, tied and lost by the idea against its control, as one bar with its numbers written out.
 export function WinBar({ win, tie, loss, width = 260, unit = 'graphs' }) {

@@ -22,12 +22,13 @@ const DESIGN = [
   ['Learning by doing, tracking thought', 'NN/g complex applications', 'Every live change is logged and replayable; the notebook travels with the session file.'],
 ];
 
-const E8 = [
-  ['Real networks', 'Same map, real graphs: NASNet-A, DARTS, RandWire, HRNet', 'Graph export from PyTorch or ONNX (operation, inputs, output bytes)', 'E1 and E7 on real graphs, beside HMCOS numbers'],
-  ['Recompute (checkpointing)', 'Roads may be travelled twice: wash a bowl early, cook it again later', 'Recompute cost per operation', 'Pareto front: peak against extra compute'],
-  ['Arena size', 'The height of a road becomes the size of the allocator arena, not the sum of bowls', 'An offset planner', 'Peak against arena scatter per order'],
-  ['Incremental evaluation', 'A local change re-measures only the roads it moves', 'Nothing new', 'Evaluations per second against graph size'],
-  ['Fourier surrogates', 'A cheap model predicts the height of unseen paths', 'Samples of the landscape', 'Prediction error against sample size'],
+// Steps designed after the pilot; the last field says which have run since, and where the result is.
+const NEXT = [
+  ['Real networks', 'Same map, real graphs: NASNet-A, DARTS, RandWire, HRNet', 'Graph export from PyTorch or ONNX (operation, inputs, output bytes)', 'E1 and E7 on real graphs, beside HMCOS numbers', <>Ran in part: the E8 methods on GoogLeNet, DARTS and RandWire-WS. <a href="#experiments/e8">E8</a></>],
+  ['Recompute (checkpointing)', 'Roads may be travelled twice: wash a bowl early, cook it again later', 'Recompute cost per operation', 'Pareto front: peak against extra compute', 'Not run yet'],
+  ['Arena size', 'The height of a road becomes the size of the allocator arena, not the sum of bowls', 'An offset planner', 'Peak against arena scatter per order', <>Ran: <a href="#experiments/arena">Arena size</a></>],
+  ['Incremental evaluation', 'A local change re-measures only the roads it moves', 'Nothing new', 'Evaluations per second against graph size', 'Not run yet'],
+  ['Fourier surrogates', 'A cheap model predicts the height of unseen paths', 'Samples of the landscape', 'Prediction error against sample size', 'Not run yet'],
 ];
 const GLOSSARY = [
   ['cooking step', 'operation (node of the graph)', 'v'], ['bowl', 'tensor, with its size', 's(v)'], ['state of the kitchen (dot)', 'done set, order ideal', 'D'],
@@ -63,11 +64,11 @@ export default function Notes() {
           </div>
         </div>
       </section>
-      <section aria-labelledby="e8-t">
-        <h2 id="e8-t">Designed, not run yet</h2>
+      <section aria-labelledby="next-t">
+        <h2 id="next-t">Next steps, and which have run</h2>
         <div className="tablebox"><table>
-          <thead><tr><th>Step</th><th>What changes on the map</th><th>Data needed</th><th>The picture it gives</th></tr></thead>
-          <tbody>{E8.map(r => <tr key={r[0]}>{r.map((x, i) => <td key={i}>{x}</td>)}</tr>)}</tbody>
+          <thead><tr><th>Step</th><th>What changes on the map</th><th>Data needed</th><th>The picture it gives</th><th>Status</th></tr></thead>
+          <tbody>{NEXT.map(r => <tr key={r[0]}>{r.map((x, i) => <td key={i}>{x}</td>)}</tr>)}</tbody>
         </table></div>
       </section>
       <div className="two">

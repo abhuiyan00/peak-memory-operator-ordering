@@ -11,7 +11,7 @@ import * as THREE from 'three';
 import { useTokens, useReducedMotion, coarsePointer } from './ui.jsx';
 import { depths } from './core/graph.js';
 
-const webgl = (() => { let v; return () => { if (v === undefined) { try { const cv = document.createElement('canvas'); v = !!(cv.getContext('webgl2') || cv.getContext('webgl')); } catch { v = false; } } return v; }; })();
+export const webgl = (() => { let v; return () => { if (v === undefined) { try { const cv = document.createElement('canvas'); v = !!(cv.getContext('webgl2') || cv.getContext('webgl')); } catch { v = false; } } return v; }; })();
 
 // ---------------------------------------------------------------- labels: scenes publish {id, p, text, cls, tip}; the stage draws them
 const LabelCtx = createContext(null);
@@ -29,7 +29,7 @@ function Projector({ labels, nodes }) {
       if (!el) continue;
       v.set(l.p[0], l.p[1], l.p[2]).project(camera);
       const x = (v.x + 1) / 2 * size.width, y = (1 - v.y) / 2 * size.height;
-      el.style.transform = l.tip ? `translate(${Math.round(x + 14)}px, ${Math.round(y)}px) translateY(-100%)` : `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(-50%, -50%)`;
+      el.style.transform = l.tip ? `translate(${Math.round(x + 14)}px, ${Math.round(y)}px) translateY(-100%)` : `translate(${Math.round(x)}px, ${Math.round(y)}px) translate(${l.end ? '-100%' : '-50%'}, -50%)`;
       el.style.visibility = v.z < 1 ? 'visible' : 'hidden';
     }
   });
@@ -314,6 +314,58 @@ export function GraphScene({ g, layout, order, t, held }) {
         <sphereGeometry args={[1, 22, 16]} />
         <meshStandardMaterial roughness={0.4} metalness={0.05} />
       </instancedMesh>
+    </group>
+  );
+}
+
+// ---------------------------------------------------------------- the exact wall (E1, E8): one tower per family and size
+// Height = log10 of the done sets the exact solver visited (median over the 30 test graphs of the cell). The glass
+// ceiling is the solver's cap, 500,000 done sets: a tower that reaches it is a cell where the optimum is unknown.
+export const WALL_FAMS = ['chain', 'cells1', 'layered', 'cells3', 'pumpkin', 'randwire'];
+export const WALL_NS = [24, 50, 100, 200];
+// sizes run left to right; families front to back with the widest (randomly wired) at the back, so tall towers hide nothing
+const WALL_CAP = 5e5, WY = 0.62, wx = i => (i - 1.5) * 1.9, wz = j => (2.5 - j) * 1.05, wh = s => Math.log10(Math.max(1, s)) * WY;
+// cells: D.e1 rows {family, n, states, solved, total}; famLabel(f); focus: Set of "family|n" to emphasise (E8); runKey replays the growth
+export function Wall({ cells, famLabel, focus, runKey = 0 }) {
+  const tok = useTokens(), reduced = useReducedMotion(), invalidate = useThree(s => s.invalidate), [hover, setHover] = useState(null);
+  const towers = useMemo(() => cells.filter(r => WALL_FAMS.includes(r.family) && WALL_NS.includes(r.n)).map(r => {
+    const beyond = r.solved < r.total, h = beyond && r.solved === 0 ? wh(WALL_CAP) + 0.55 : wh(r.states);
+    return { ...r, key: r.family + '|' + r.n, beyond, h, x: wx(WALL_NS.indexOf(r.n)), z: wz(WALL_FAMS.indexOf(r.family)) };
+  }), [cells]);
+  const meshes = useRef([]), prog = useRef(reduced ? 1 : 0);
+  useEffect(() => { prog.current = reduced ? 1 : 0; invalidate(); }, [runKey, reduced]);
+  useFrame((state, delta) => {
+    if (prog.current < 1) { prog.current = Math.min(1, prog.current + Math.min(0.05, delta) * 0.8); state.invalidate(); }
+    const e = 1 - (1 - prog.current) ** 3;  // ease out
+    towers.forEach((t, i) => { const m = meshes.current[i]; if (m) { const h = Math.max(0.001, t.h * e); m.scale.y = h; m.position.y = h / 2; } });
+  });
+  const cap = wh(WALL_CAP), colourOf = t => t.family === 'chain' ? tok.neutral : t.beyond ? tok.bad : tok.s1;
+  // one label over the red towers, not one each: their counts are in the caption, the table and the hover tip
+  const red = towers.filter(t => focus ? focus.has(t.key) : t.beyond), mid = k => red.reduce((a, t) => a + t[k], 0) / (red.length || 1);
+  const labels = [
+    ...WALL_NS.map((n, i) => ({ id: 'n' + n, p: [wx(i), -0.05, wz(0) + 0.95], text: n + ' ops', cls: 'stage-label soft' })),
+    ...WALL_FAMS.map((f, j) => ({ id: 'f' + f, p: [wx(0) - 0.55, 0.05, wz(j)], text: famLabel(f), cls: 'stage-label soft', end: true })),
+    { id: 'cap', p: [4.5, cap, wz(0)], text: 'cap: 500,000 done sets', cls: 'stage-label' },
+    ...(red.length ? [{ id: 'red', p: [mid('x'), cap + 1.0, mid('z')], text: focus ? 'E8 runs here: optimum unknown' : 'optimum unknown', cls: 'stage-label' }] : []),
+    ...(hover ? [{ id: 'tip', p: hover.p, text: hover.text, cls: 'stage-tip', tip: true }] : []),
+  ];
+  useStageLabels('wall', labels);
+  return (
+    <group onPointerMissed={() => setHover(null)}>
+      <mesh position={[0, -0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[9.4, 7.6]} /><meshStandardMaterial color={tok.grid} transparent opacity={0.35} /></mesh>
+      {towers.map((t, i) => {
+        const dim = focus && !focus.has(t.key);
+        return (
+          <mesh key={t.key} ref={el => { meshes.current[i] = el; }} position={[t.x, t.h / 2, t.z]} scale={[1, Math.max(0.001, t.h), 1]}
+            onPointerOver={ev => { ev.stopPropagation(); setHover({ p: [t.x, Math.min(t.h, cap), t.z], text: `${famLabel(t.family)}, ${t.n} ops: ${Math.round(t.states).toLocaleString('en-US')} done sets (median), ${t.solved} of ${t.total} solved exactly` }); }}
+            onPointerOut={() => setHover(null)}>
+            <boxGeometry args={[0.62, 1, 0.62]} />
+            <meshStandardMaterial color={colourOf(t)} transparent={t.beyond || dim} opacity={dim ? 0.28 : t.beyond ? 0.72 : 1} roughness={0.5} depthWrite={!(t.beyond || dim)} />
+          </mesh>
+        );
+      })}
+      <mesh position={[0, cap, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[9, 7.2]} /><meshStandardMaterial color={tok.bad} transparent opacity={0.1} side={THREE.DoubleSide} depthWrite={false} /></mesh>
+      <Line points={[[-4.5, cap, -3.6], [4.5, cap, -3.6], [4.5, cap, 3.6], [-4.5, cap, 3.6], [-4.5, cap, -3.6]]} color={tok.bad} lineWidth={1.4} dashed dashSize={0.25} gapSize={0.15} />
     </group>
   );
 }

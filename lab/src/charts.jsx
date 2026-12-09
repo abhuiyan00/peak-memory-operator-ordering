@@ -36,11 +36,13 @@ export function RowsChart({ rows, xmin = 0, xmax = 1, ticks, fmt = v => v.toFixe
             <g key={r.key || r.label} {...tipProps(tip, content, { onClick: onSelect ? () => onSelect(r.key) : undefined, className: onSelect ? 'hit' : undefined, role: onSelect ? 'button' : undefined, 'aria-label': r.label + (has ? ' ' + fmt(r.v) : '') })}>
               <rect x={0} y={y0} width={W} height={rh} style={{ fill: selected === r.key ? c('panel') : 'transparent' }} />
               {r.sep && i > 0 && <line x1={0} x2={W} y1={y0} y2={y0} style={{ stroke: c('line') }} />}
-              <T x={stacked ? 8 : L - 10} y={stacked ? y0 + 15 : y + 4} anchor={stacked ? 'start' : 'end'} size={12.5} fill={r.strong ? 'ink' : 'ink2'} weight={r.strong ? 600 : 400}>{r.label}</T>
+              <T x={stacked ? 8 : L - 10} y={stacked ? y0 + 15 : y + 4} anchor={stacked ? 'start' : 'end'} size={12.5} fill={r.strong ? 'ink' : r.dim ? 'muted' : 'ink2'} weight={r.strong ? 600 : 400}>{r.label}</T>
               {has ? <>
-                <line x1={x(r.lo)} x2={x(r.hi)} y1={y} y2={y} style={{ stroke: c(r.colour || 'neutral') }} strokeWidth={2.5} strokeLinecap="round" strokeDasharray={r.dash ? '4 3' : undefined} />
-                <circle cx={x(r.v)} cy={y} r={5.5} style={{ fill: c(r.colour || 'neutral'), stroke: c('surface') }} strokeWidth={2} />
-                <T x={W - R + 10} y={y + 4} size={12} fill="ink" style={{ fill: c('ink'), fontVariantNumeric: 'tabular-nums' }}>{fmt(r.v) + (r.flag ? ' ⚑' : '')}</T>
+                {/* positioned by CSS transforms, so a change of budget slides the marks (class mv; still under reduced motion) */}
+                <line className="mv" x1={0} x2={1} y1={0} y2={0} vectorEffect="non-scaling-stroke" style={{ stroke: c(r.dim ? 'neutral' : r.colour || 'neutral'), transform: `translate(${f1(x(r.lo))}px, ${f1(y)}px) scaleX(${Math.max(0.01, x(r.hi) - x(r.lo))})` }}
+                  strokeWidth={2.5} strokeLinecap="round" strokeDasharray={r.dash ? '4 3' : undefined} opacity={r.dim ? 0.6 : 1} />
+                <circle className="mv" r={r.strong ? 6.5 : 5.5} style={{ fill: c(r.dim ? 'neutral' : r.colour || 'neutral'), stroke: c('surface'), transform: `translate(${f1(x(r.v))}px, ${f1(y)}px)` }} strokeWidth={2} opacity={r.dim ? 0.75 : 1} />
+                <T x={W - R + 10} y={y + 4} size={12} fill="ink" style={{ fill: c(r.dim ? 'ink2' : 'ink'), fontVariantNumeric: 'tabular-nums' }}>{fmt(r.v) + (r.flag ? ' ⚑' : '')}</T>
               </> : <T x={x(xmin) + 4} y={y + 4} size={11.5} fill="muted">{missingText}</T>}
             </g>
           );
@@ -81,7 +83,9 @@ export function LinesChart({ series, xlog, xmin, xmax, ymin, ymax, xticks, ytick
       {ylabel && <div className="axis-cap">{ylabel}</div>}
       <svg width={W} height={H} role="img" aria-label={ylabel + ' against ' + xlabel}>
         {(yticks || [ymin, (ymin + ymax) / 2, ymax]).map(t => <g key={t}><line x1={L} x2={W - R} y1={Y(t)} y2={Y(t)} style={{ stroke: c('grid') }} /><T x={L - 6} y={Y(t) + 4} anchor="end" size={11} fill="muted">{yfmt(t)}</T></g>)}
-        {(xticks || [lo, hi]).filter(t => t >= lo && t <= hi).map(t => <T key={t} x={X(t)} y={H - B + 16} anchor="middle" size={11} fill="muted">{xfmt(t)}</T>)}
+        {(xticks || [lo, hi]).filter(t => t >= lo && t <= hi).map(t => { const s = String(xfmt(t)), half = s.length * 3, x = X(t);  // ~6 px a character at 11 px: keep edge labels inside the chart
+          const anchor = x + half > W - 2 ? 'end' : x - half < 2 ? 'start' : 'middle';
+          return <T key={t} x={anchor === 'end' ? W - 2 : anchor === 'start' ? 2 : x} y={H - B + 16} anchor={anchor} size={11} fill="muted">{s}</T>; })}
         {vis.map(s => <path key={s.key} d={path(s)} fill="none" style={{ stroke: c(s.colour) }} strokeWidth={s.ghost ? 1.6 : s.strong ? 2.6 : 2} opacity={s.ghost ? 0.4 : 1} strokeDasharray={s.ghost ? '2 3' : dashOf(s.dash)} strokeLinejoin="round" />)}
         {hx !== null && <line x1={X(hx)} x2={X(hx)} y1={Tp} y2={H - B} style={{ stroke: c('ink2') }} strokeWidth={1} />}
         {hx !== null && vis.map(s => { const p = at(s, hx); return p ? <circle key={s.key} cx={X(step ? hx : p[0])} cy={Y(p[1])} r={4} style={{ fill: c(s.colour), stroke: c('surface') }} strokeWidth={2} /> : null; })}
@@ -249,5 +253,91 @@ export function IntervalMini({ lo, hi, mid, width = 150, m = 0.12 }) {
       <line x1={X(lo)} x2={X(hi)} y1={y} y2={y} style={{ stroke: c('ink') }} strokeWidth={2.5} strokeLinecap="round" />
       <circle cx={X(mid)} cy={y} r={4.5} style={{ fill: c('ink'), stroke: c('surface') }} strokeWidth={1.5} />
     </svg>
+  );
+}
+
+// ---------------------------------------------------------------- glance bars: ranked, one hue for the point, grey for context
+// Decorative support for a sentence that already gives the numbers (inside entry cards), so not focusable.
+export function MiniBars({ rows, min = 0, max = 1, fmt = v => v.toFixed(2), labelWidth = 96, rowH = 17, unit = '' }) {
+  const [ref, W] = useWidth(260), L = Math.min(labelWidth, W * 0.46), R = 44, H = rows.length * rowH + 2;
+  const x = v => L + (W - L - R) * (Math.min(max, Math.max(min, v)) - min) / ((max - min) || 1);
+  return (
+    <div className="chart mini" ref={ref} aria-hidden="true">
+      <svg width={W} height={H}>
+        {rows.map((r, i) => {
+          const y = i * rowH + 2, h = rowH - 7, w = Math.max(2, x(r.v) - L);
+          return <g key={r.key}>
+            <T x={L - 6} y={y + h} anchor="end" size={11} fill={r.emph ? 'ink' : 'ink2'} weight={r.emph ? 700 : 400}>{r.label}</T>
+            <rect x={L} y={y} width={w} height={h} rx={2} style={{ fill: c(r.emph ? r.colour || 's1' : 'neutral') }} opacity={r.emph ? 1 : 0.6} />
+            <T x={L + w + 4} y={y + h} size={11} fill="ink2" style={{ fill: c('ink2'), fontVariantNumeric: 'tabular-nums' }}>{fmt(r.v)}{unit}</T>
+          </g>;
+        })}
+      </svg>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- bars either side of zero: what one change does (ablation)
+// rows: { key, label, v, note, sep }; right of zero in s1, left in s2, the value written at the bar's end
+export function DivergingBars({ rows, fmt = v => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(3), xlabel, labelWidth = 280, posLabel, negLabel }) {
+  const [ref, W] = useWidth(), tip = useTip(), stacked = W < 560;
+  const L = stacked ? 8 : Math.min(labelWidth, Math.round(W * 0.44)), R = 62, rh = stacked ? 42 : 27, Tp = posLabel || negLabel ? 26 : 10;
+  const m = Math.max(0.02, ...rows.map(r => Math.abs(r.v ?? 0))) * 1.12, H = Tp + rows.length * rh + 30;
+  const X = v => L + (W - L - R) * (v + m) / (2 * m), ticks = [-m * 0.8, -m * 0.4, 0, m * 0.4, m * 0.8].map(v => Math.round(v * 100) / 100);
+  return (
+    <div className="chart" ref={ref}>
+      {xlabel && <div className="axis-cap">{xlabel}</div>}
+      <svg width={W} height={H} role="img" aria-label={xlabel}>
+        {negLabel && <T x={X(0) - 8} y={14} anchor="end" size={11} fill="muted">← {negLabel}</T>}
+        {posLabel && <T x={X(0) + 8} y={14} size={11} fill="muted">{posLabel} →</T>}
+        {ticks.map(t => <g key={t}><line x1={X(t)} x2={X(t)} y1={Tp - 4} y2={H - 26} style={{ stroke: c(t === 0 ? 'ink2' : 'grid') }} /><T x={X(t)} y={H - 10} anchor="middle" size={11} fill="muted">{t === 0 ? '0' : fmt(t)}</T></g>)}
+        {rows.map((r, i) => {
+          const y0 = Tp + i * rh, y = stacked ? y0 + 28 : y0 + rh / 2, has = r.v !== null && r.v !== undefined, a = has ? Math.min(X(0), X(r.v)) : 0, w = has ? Math.max(2, Math.abs(X(r.v) - X(0))) : 0;
+          return <g key={r.key} {...tipProps(tip, <><TipRow colour={has && r.v < 0 ? 's2' : 's1'} value={has ? fmt(r.v) : 'n/a'} label={r.label} />{r.note && <div className="l">{r.note}</div>}</>, { 'aria-label': `${r.label}: ${has ? fmt(r.v) : 'not available'}` })}>
+            <rect x={0} y={y0} width={W} height={rh} fill="transparent" />
+            {r.sep && i > 0 && <line x1={0} x2={W} y1={y0} y2={y0} style={{ stroke: c('line') }} />}
+            <T x={stacked ? 8 : L - 10} y={stacked ? y0 + 15 : y + 4} anchor={stacked ? 'start' : 'end'} size={12.5} fill={r.strong ? 'ink' : 'ink2'} weight={r.strong ? 600 : 400}>{r.label}</T>
+            {has && <rect className="mv" x={0} y={y - 6} width={1} height={12} rx={0} style={{ fill: c(r.v < 0 ? 's2' : 's1'), transform: `translateX(${f1(a)}px) scaleX(${w})` }} />}
+            {has && <T x={r.v < 0 ? a - 6 : a + w + 6} y={y + 4} anchor={r.v < 0 ? 'end' : 'start'} size={11.5} fill="ink" style={{ fill: c('ink'), fontVariantNumeric: 'tabular-nums' }}>{fmt(r.v)}</T>}
+          </g>;
+        })}
+      </svg>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- dumbbells: two or three values per row on one scale
+// series: [{ k, label, colour, shape: 'circle' | 'square' | 'diamond' }] (shape, not colour alone, names the series)
+// rows: [{ key, label, sep, note, pts: { [k]: value } }]; refLine: { v, label } drawn dashed (a threshold, not a grid)
+const Mark = ({ shape, x, y, colour, r = 5 }) => shape === 'square' ? <rect x={x - r} y={y - r} width={2 * r} height={2 * r} rx={1.5} style={{ fill: c(colour), stroke: c('surface') }} strokeWidth={1.5} />
+  : shape === 'diamond' ? <rect x={x - r * 0.9} y={y - r * 0.9} width={1.8 * r} height={1.8 * r} transform={`rotate(45 ${f1(x)} ${f1(y)})`} style={{ fill: c(colour), stroke: c('surface') }} strokeWidth={1.5} />
+    : <circle cx={x} cy={y} r={r} style={{ fill: c(colour), stroke: c('surface') }} strokeWidth={1.5} />;
+export const MarkKey = ({ shape, colour }) => <svg width="14" height="14" aria-hidden="true" style={{ flex: 'none' }}><Mark shape={shape} x={7} y={7} colour={colour} r={5} /></svg>;
+export function DumbbellRows({ rows, series, xmin, xmax, ticks, fmt = v => v.toFixed(2), xlabel, labelWidth = 230, refLine }) {
+  const [ref, W] = useWidth(), tip = useTip(), stacked = W < 560;
+  const L = stacked ? 8 : Math.min(labelWidth, Math.round(W * 0.4)), R = 20, rh = stacked ? 40 : 25, Tp = 12, H = Tp + rows.length * rh + 30;
+  const X = v => L + (W - L - R) * (Math.min(xmax, Math.max(xmin, v)) - xmin) / ((xmax - xmin) || 1);
+  return (
+    <div className="chart" ref={ref}>
+      <div className="legend">{series.map(s => <span key={s.k} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><MarkKey shape={s.shape} colour={s.colour} />{s.label}</span>)}</div>
+      {xlabel && <div className="axis-cap">{xlabel}</div>}
+      <svg width={W} height={H} role="img" aria-label={xlabel}>
+        {(ticks || [xmin, xmax]).map(t => <g key={t}><line x1={X(t)} x2={X(t)} y1={Tp - 6} y2={H - 26} style={{ stroke: c('grid') }} /><T x={X(t)} y={H - 10} anchor="middle" size={11} fill="muted">{fmt(t)}</T></g>)}
+        {refLine && <g><line x1={X(refLine.v)} x2={X(refLine.v)} y1={Tp - 6} y2={H - 26} strokeDasharray="4 4" style={{ stroke: c('ink2') }} /><T x={X(refLine.v) + 4} y={Tp + 2} size={10.5} fill="muted">{refLine.label}</T></g>}
+        {rows.map((r, i) => {
+          const y0 = Tp + i * rh, y = stacked ? y0 + 27 : y0 + rh / 2, vals = series.map(s => r.pts[s.k]).filter(v => v !== null && v !== undefined && Number.isFinite(v));
+          // marks on (almost) the same spot are spread a few pixels up and down, so none hides behind another
+          const mx = series.map(s => Number.isFinite(r.pts[s.k]) ? X(r.pts[s.k]) : null), dy = j => { const same = mx.map((x, q) => x !== null && Math.abs(x - mx[j]) < 5 ? q : -1).filter(q => q >= 0); return same.length > 1 ? (same.indexOf(j) - (same.length - 1) / 2) * 7 : 0; };
+          return <g key={r.key} {...tipProps(tip, <><div className="l">{r.label}</div>{series.map(s => r.pts[s.k] !== null && r.pts[s.k] !== undefined ? <div className="r" key={s.k}><MarkKey shape={s.shape} colour={s.colour} /><span className="v">{fmt(r.pts[s.k])}</span><span className="l">{s.label}</span></div> : null)}{r.note && <div className="l">{r.note}</div>}</>,
+            { 'aria-label': r.label + ': ' + series.map(s => `${s.label} ${r.pts[s.k] === null || r.pts[s.k] === undefined ? 'n/a' : fmt(r.pts[s.k])}`).join(', ') })}>
+            <rect x={0} y={y0} width={W} height={rh} fill="transparent" />
+            {r.sep && i > 0 && <line x1={0} x2={W} y1={y0} y2={y0} style={{ stroke: c('line') }} />}
+            <T x={stacked ? 8 : L - 10} y={stacked ? y0 + 14 : y + 4} anchor={stacked ? 'start' : 'end'} size={12} fill="ink2">{r.label}</T>
+            {vals.length > 1 && <line x1={X(Math.min(...vals))} x2={X(Math.max(...vals))} y1={y} y2={y} style={{ stroke: c('line') }} strokeWidth={2} />}
+            {series.map((s, j) => r.pts[s.k] === null || r.pts[s.k] === undefined || !Number.isFinite(r.pts[s.k]) ? null : <Mark key={s.k} shape={s.shape} x={X(r.pts[s.k])} y={y + dy(j)} colour={s.colour} />)}
+          </g>;
+        })}
+      </svg>
+    </div>
   );
 }

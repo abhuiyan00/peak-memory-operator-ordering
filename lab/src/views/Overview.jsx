@@ -120,7 +120,7 @@ export default function Overview() {
         <div className="board">{rows.map(r => <IdeaCard key={r.id} r={r} open={open === r.id} onToggle={() => setOpen(open === r.id ? null : r.id)} />)}</div>
         {sel && <div className="drill" aria-live="polite">
           <div className="fig-head"><div className="fig-title">{sel.id === 'Full' ? 'Full method' : sel.id}, graph by graph</div><button type="button" className="sm ghost" onClick={() => setOpen(null)}><Icon name="x" />Close</button></div>
-          <p className="note">One dot per graph: the idea's headroom closed minus the control's, each averaged over 10 seeds, at {k === FULL ? 'the full budget' : `${pct(GRID[k])} of the budget`}. Dots right of zero are graphs where the idea did better; the dashed line is the minimum effect of +0.05. The whole experiment is under <a href="#experiments">Evidence, {EXP_OF[sel.id]}</a>.</p>
+          <p className="note">One dot per graph: the idea's headroom closed minus the control's, each averaged over 10 seeds, at {k === FULL ? 'the full budget' : `${pct(GRID[k])} of the budget`}. Dots right of zero are graphs where the idea did better; the dashed line is the minimum effect of +0.05. The whole experiment is under <a href={`#experiments/${sel.id.toLowerCase().replace(/[ab]$/, '')}`}>Evidence, {EXP_OF[sel.id]}</a>.</p>
           <StripChart pairs={sel.pairs} />
         </div>}
         <p className="note">Headroom closed: 0 means no better than the best production heuristic, 1 means the exact optimum. Gains are means over graphs of the difference to the control; intervals come from a two-level bootstrap (graphs, then seeds); p values are Wilcoxon signed-rank, Holm-corrected over the six.</p>
@@ -129,7 +129,7 @@ export default function Overview() {
         <div className="sec-head"><span className="eyebrow">In plain words</span><h2 id="plain-t">What the pilot found</h2></div>
         <ul className="finding" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>{plainWords().map((s, i) => <li key={i}>{rich(s)}</li>)}</ul>
       </section>
-      <div className="next"><span className="note">Next:</span><a className="btn" href="#kitchen"><Icon name="right" />Learn the idea</a><a className="btn" href="#lab">Run the searches</a><a className="btn" href="#experiments">All seven experiments</a></div>
+      <div className="next"><span className="note">Next:</span><a className="btn" href="#kitchen"><Icon name="right" />Learn the idea</a><a className="btn" href="#lab">Run the searches</a><a className="btn" href="#experiments">All experiments and studies</a></div>
     </>
   );
 }
