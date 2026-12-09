@@ -18,6 +18,7 @@ Follow-ups to the permutation screen (`studies/permutations/`). Each step is com
 | F1 | Lifetime-overlap linkage, mechanism: do the new similarity sources agree with measured (direction-flip) linkage? | done: measured linkage lives on unordered pairs; overlap adds little beyond "unordered" | `studies/overlap-linkage/res/mech.csv` | `studies/overlap-linkage/` |
 | F2 | Lifetime-overlap linkage in GOMEA: eight sources against size-matched random controls, fixed and IMS populations, truncated trees, with and without window and seed | queued after E | `studies/overlap-linkage/` |
 | G | Pre-registered confirmation on fresh graphs of whatever E and F point to | to do | `studies/confirm-ims-overlap/` |
+| V | Figures in every README (static SVG, light and dark, values on every mark) | round 1 done; round 2 with its results | `studies/svgfig.py`, `studies/*/fig/` |
 | — | READMEs, design doc section 11, root README | to do | |
 
 ## Log
@@ -37,3 +38,4 @@ Follow-ups to the permutation screen (`studies/permutations/`). Each step is com
 - 2026-12-10 — F2 harness `studies/overlap-linkage/ol.cpp` (57 configs) and analysis scripts for E and F committed; `studies/permutations/compare.py` refactored into a reusable `Data` class (output unchanged).
 - 2026-12-10 — E, 1000/op stage done (1098 runs, 822 s). GOMEA's population of 32 was far too small: gomL mean H 0.646 at 32, 0.814 at 256; gomLc (window + seed) 0.872 at 128. IMS (start 8, c = 4) only grows GOMEA to about 62 within the budget and loses to the best fixed size (gomL −0.139 [−0.201, −0.082]); c = 2 helps (+0.076). For the GA, restart and IMS help: gaW.ims − gaW.f32 = +0.047 [+0.007, +0.103], 6/0/0; best overall gaW.ims.s30 0.927. GA still ahead of the best GOMEA (gomLc.ims − gaW.ims = −0.095). gomL at 256 (0.814) beats gomU at every size (best 0.781): linkage may matter once the population is large.
 - 2026-12-10 — F2 extended before it started: every linkage source also at a fixed population of 256 (17 configs) and, with window and seed, 11 more; 85 configs.
+- 2026-12-10 — V: figures for round 1. Shared drawing code `studies/svgfig.py` (forest plot, bars, small multiples; stdlib, self-test); `figures.py` + `fig/*.svg` in permutations (ranking, main effects), confirm-winner, gomea-budget and gp-beam, embedded in their READMEs. Checked by rendering each SVG in light and dark mode.

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -18 928 636" width="928" height="636" role="img" aria-labelledby="t d">
+<title id="t">Stage 1: what each ingredient is worth on average</title>
+<desc id="d">mean H (headroom closed): engine: gakeys  (27 configs) 0.835, engine: brkga  (27 configs) 0.795, engine: gomL  (27 configs) 0.738, engine: gomL+px  (27 configs) 0.738, engine: gomS+px  (27 configs) 0.719, engine: gomS  (27 configs) 0.711, engine: gomR+px  (27 configs) 0.710, engine: gomR  (27 configs) 0.706, engine: lns  (18 configs) 0.679, engine: ls  (9 configs) 0.664, engine: gapx  (27 configs) 0.657, engine: gappx  (27 configs) 0.629, fitness: sum  (99 configs) 0.744, fitness: lexi  (99 configs) 0.743, fitness: peak  (99 configs) 0.670, window: wr  (99 configs) 0.738, window: wp  (99 configs) 0.720, window: w0  (99 configs) 0.700, seed: s6  (99 configs) 0.765, seed: s5  (99 configs) 0.706, seed: s0  (99 configs) 0.687</desc>
+<style>
+  svg { --text-1:#191919; --text-2:#666666; --grid:#e3e3e3; --axis:#bdbdbd; --surface:#ffffff; --muted:#a3a3a3; --accent:#257de0;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    svg { --text-1:#efefef; --text-2:#9c9c9c; --grid:#2c2f36; --axis:#4a4f58; --surface:#0d1117; --muted:#6b6f78; --accent:#338ced; }
+  }
+  .t1 { fill: var(--text-1); } .t2 { fill: var(--text-2); } .ttl { font-size: 15px; font-weight: 600; } .lab { font-size: 12.5px; }
+  .sm { font-size: 11.5px; } .num { font-variant-numeric: tabular-nums; } .b { font-weight: 600; }
+  .grid { stroke: var(--grid); stroke-width: 1; } .axis { stroke: var(--axis); stroke-width: 1; }
+</style>
+<rect x="-24" y="-18" width="928" height="636" rx="10" fill="var(--surface)" stroke="var(--grid)"/>
+<text x="0" y="22" class="t1 ttl">Stage 1: what each ingredient is worth on average</text>
+<text x="0" y="42" class="t2 lab">Mean H over every config with that level (297 search configs, 8 graphs × 3 seeds, 100 evaluations per op).</text>
+<text x="0" y="58" class="t2 lab">Blue: best level of each factor. Engines: gakeys/brkga = GA with random keys, gom* = GOMEA, ls/lns = local search.</text>
+<text x="0" y="123.0" class="t1 lab">engine: gakeys  (27 configs)</text>
+<text x="0" y="145.0" class="t1 lab">engine: brkga  (27 configs)</text>
+<text x="0" y="167.0" class="t1 lab">engine: gomL  (27 configs)</text>
+<text x="0" y="189.0" class="t1 lab">engine: gomL+px  (27 configs)</text>
+<text x="0" y="211.0" class="t1 lab">engine: gomS+px  (27 configs)</text>
+<text x="0" y="233.0" class="t1 lab">engine: gomS  (27 configs)</text>
+<text x="0" y="255.0" class="t1 lab">engine: gomR+px  (27 configs)</text>
+<text x="0" y="277.0" class="t1 lab">engine: gomR  (27 configs)</text>
+<text x="0" y="299.0" class="t1 lab">engine: lns  (18 configs)</text>
+<text x="0" y="321.0" class="t1 lab">engine: ls  (9 configs)</text>
+<text x="0" y="343.0" class="t1 lab">engine: gapx  (27 configs)</text>
+<text x="0" y="365.0" class="t1 lab">engine: gappx  (27 configs)</text>
+<text x="0" y="387.0" class="t1 lab">fitness: sum  (99 configs)</text>
+<text x="0" y="409.0" class="t1 lab">fitness: lexi  (99 configs)</text>
+<text x="0" y="431.0" class="t1 lab">fitness: peak  (99 configs)</text>
+<text x="0" y="453.0" class="t1 lab">window: wr  (99 configs)</text>
+<text x="0" y="475.0" class="t1 lab">window: wp  (99 configs)</text>
+<text x="0" y="497.0" class="t1 lab">window: w0  (99 configs)</text>
+<text x="0" y="519.0" class="t1 lab">seed: s6  (99 configs)</text>
+<text x="0" y="541.0" class="t1 lab">seed: s5  (99 configs)</text>
+<text x="0" y="563.0" class="t1 lab">seed: s0  (99 configs)</text>
+<text x="300.0" y="96" class="t1 lab b">mean H (headroom closed)</text>
+<line x1="300.0" y1="106" x2="300.0" y2="570" class="axis"/>
+<path d="M300.0,113.0 H787.5 Q791.5,113.0 791.5,117.0 V121.0 Q791.5,125.0 787.5,125.0 H300.0 Z" fill="var(--accent)"/>
+<text x="796.5" y="123.0" class="t1 sm num b" text-anchor="start">0.835</text>
+<path d="M300.0,135.0 H764.5 Q768.5,135.0 768.5,139.0 V143.0 Q768.5,147.0 764.5,147.0 H300.0 Z" fill="var(--muted)"/>
+<text x="773.5" y="145.0" class="t1 sm num" text-anchor="start">0.795</text>
+<path d="M300.0,157.0 H730.7 Q734.7,157.0 734.7,161.0 V165.0 Q734.7,169.0 730.7,169.0 H300.0 Z" fill="var(--muted)"/>
+<text x="739.7" y="167.0" class="t1 sm num" text-anchor="start">0.738</text>
+<path d="M300.0,179.0 H730.4 Q734.4,179.0 734.4,183.0 V187.0 Q734.4,191.0 730.4,191.0 H300.0 Z" fill="var(--muted)"/>
+<text x="739.4" y="189.0" class="t1 sm num" text-anchor="start">0.738</text>
+<path d="M300.0,201.0 H719.5 Q723.5,201.0 723.5,205.0 V209.0 Q723.5,213.0 719.5,213.0 H300.0 Z" fill="var(--muted)"/>
+<text x="728.5" y="211.0" class="t1 sm num" text-anchor="start">0.719</text>
+<path d="M300.0,223.0 H715.0 Q719.0,223.0 719.0,227.0 V231.0 Q719.0,235.0 715.0,235.0 H300.0 Z" fill="var(--muted)"/>
+<text x="724.0" y="233.0" class="t1 sm num" text-anchor="start">0.711</text>
+<path d="M300.0,245.0 H714.0 Q718.0,245.0 718.0,249.0 V253.0 Q718.0,257.0 714.0,257.0 H300.0 Z" fill="var(--muted)"/>
+<text x="723.0" y="255.0" class="t1 sm num" text-anchor="start">0.710</text>
+<path d="M300.0,267.0 H711.8 Q715.8,267.0 715.8,271.0 V275.0 Q715.8,279.0 711.8,279.0 H300.0 Z" fill="var(--muted)"/>
+<text x="720.8" y="277.0" class="t1 sm num" text-anchor="start">0.706</text>
+<path d="M300.0,289.0 H696.0 Q700.0,289.0 700.0,293.0 V297.0 Q700.0,301.0 696.0,301.0 H300.0 Z" fill="var(--muted)"/>
+<text x="705.0" y="299.0" class="t1 sm num" text-anchor="start">0.679</text>
+<path d="M300.0,311.0 H687.1 Q691.1,311.0 691.1,315.0 V319.0 Q691.1,323.0 687.1,323.0 H300.0 Z" fill="var(--muted)"/>
+<text x="696.1" y="321.0" class="t1 sm num" text-anchor="start">0.664</text>
+<path d="M300.0,333.0 H682.9 Q686.9,333.0 686.9,337.0 V341.0 Q686.9,345.0 682.9,345.0 H300.0 Z" fill="var(--muted)"/>
+<text x="691.9" y="343.0" class="t1 sm num" text-anchor="start">0.657</text>
+<path d="M300.0,355.0 H666.4 Q670.4,355.0 670.4,359.0 V363.0 Q670.4,367.0 666.4,367.0 H300.0 Z" fill="var(--muted)"/>
+<text x="675.4" y="365.0" class="t1 sm num" text-anchor="start">0.629</text>
+<path d="M300.0,377.0 H734.4 Q738.4,377.0 738.4,381.0 V385.0 Q738.4,389.0 734.4,389.0 H300.0 Z" fill="var(--accent)"/>
+<text x="743.4" y="387.0" class="t1 sm num b" text-anchor="start">0.744</text>
+<path d="M300.0,399.0 H733.7 Q737.7,399.0 737.7,403.0 V407.0 Q737.7,411.0 733.7,411.0 H300.0 Z" fill="var(--muted)"/>
+<text x="742.7" y="409.0" class="t1 sm num" text-anchor="start">0.743</text>
+<path d="M300.0,421.0 H690.7 Q694.7,421.0 694.7,425.0 V429.0 Q694.7,433.0 690.7,433.0 H300.0 Z" fill="var(--muted)"/>
+<text x="699.7" y="431.0" class="t1 sm num" text-anchor="start">0.670</text>
+<path d="M300.0,443.0 H730.5 Q734.5,443.0 734.5,447.0 V451.0 Q734.5,455.0 730.5,455.0 H300.0 Z" fill="var(--accent)"/>
+<text x="739.5" y="453.0" class="t1 sm num b" text-anchor="start">0.738</text>
+<path d="M300.0,465.0 H720.3 Q724.3,465.0 724.3,469.0 V473.0 Q724.3,477.0 720.3,477.0 H300.0 Z" fill="var(--muted)"/>
+<text x="729.3" y="475.0" class="t1 sm num" text-anchor="start">0.720</text>
+<path d="M300.0,487.0 H708.0 Q712.0,487.0 712.0,491.0 V495.0 Q712.0,499.0 708.0,499.0 H300.0 Z" fill="var(--muted)"/>
+<text x="717.0" y="497.0" class="t1 sm num" text-anchor="start">0.700</text>
+<path d="M300.0,509.0 H746.5 Q750.5,509.0 750.5,513.0 V517.0 Q750.5,521.0 746.5,521.0 H300.0 Z" fill="var(--accent)"/>
+<text x="755.5" y="519.0" class="t1 sm num b" text-anchor="start">0.765</text>
+<path d="M300.0,531.0 H711.5 Q715.5,531.0 715.5,535.0 V539.0 Q715.5,543.0 711.5,543.0 H300.0 Z" fill="var(--muted)"/>
+<text x="720.5" y="541.0" class="t1 sm num" text-anchor="start">0.706</text>
+<path d="M300.0,553.0 H700.9 Q704.9,553.0 704.9,557.0 V561.0 Q704.9,565.0 700.9,565.0 H300.0 Z" fill="var(--muted)"/>
+<text x="709.9" y="563.0" class="t1 sm num" text-anchor="start">0.687</text>
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -18 928 834" width="928" height="834" role="img" aria-labelledby="t d">
+<title id="t">Stage 2: the GA with sum tie-break, random window and GP seed ranks first</title>
+<desc id="d">mean H (headroom closed): gakeys.sum.wr.s6 0.923, gakeys.sum.wp.s0 0.889, brkga.sum.wp.s0 0.887, brkga.lexi.wr.s6 0.886, gakeys.lexi.wr.s5 0.885, gakeys.lexi.w0.s0 0.884, gakeys.sum.w0.s6 0.884, gakeys.sum.wr.s0 0.878, gakeys.lexi.w0.s6 0.878, gakeys.lexi.w0.s5 0.875, gakeys.lexi.wr.s0 0.875, gomS.sum.wp.s6 0.874, gakeys.sum.wp.s6 0.870, brkga.lexi.wr.s5 0.867, gakeys.peak.wr.s0  (E8 winner, base) 0.865, lns.peak.wr.s6 0.864, brkga.lexi.wr.s0 0.863, gakeys.lexi.wp.s0 0.862, gomL+px.lexi.wp.s6 0.853, gomL.lexi.w0.s6 0.851, gomS+px.sum.wp.s6 0.851, ref.beam 0.844, gomR.sum.wr.s6 0.831, gomR+px.lexi.wp.s6 0.816, ls.lexi.w0.s6 0.813, gapx.sum.wr.s6 0.799, gappx.lexi.wr.s6 0.798, brkga.peak.w0.s0  (prior art, REGAL-style) 0.758, ref.random 0.430, ref.greedyms 0.124</desc>
+<style>
+  svg { --text-1:#191919; --text-2:#666666; --grid:#e3e3e3; --axis:#bdbdbd; --surface:#ffffff; --muted:#a3a3a3; --accent:#257de0;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    svg { --text-1:#efefef; --text-2:#9c9c9c; --grid:#2c2f36; --axis:#4a4f58; --surface:#0d1117; --muted:#6b6f78; --accent:#338ced; }
+  }
+  .t1 { fill: var(--text-1); } .t2 { fill: var(--text-2); } .ttl { font-size: 15px; font-weight: 600; } .lab { font-size: 12.5px; }
+  .sm { font-size: 11.5px; } .num { font-variant-numeric: tabular-nums; } .b { font-weight: 600; }
+  .grid { stroke: var(--grid); stroke-width: 1; } .axis { stroke: var(--axis); stroke-width: 1; }
+</style>
+<rect x="-24" y="-18" width="928" height="834" rx="10" fill="var(--surface)" stroke="var(--grid)"/>
+<text x="0" y="22" class="t1 ttl">Stage 2: the GA with sum tie-break, random window and GP seed ranks first</text>
+<text x="0" y="42" class="t2 lab">Mean H over 8 graphs × 3 seeds at 1000 evaluations per op; 30 configs picked from stage 1 on the same graphs.</text>
+<text x="0" y="58" class="t2 lab">Exploratory: the top is biased upward (picked and scored on the same graphs). Fresh-graph test: studies/confirm-winner.</text>
+<text x="0" y="123.0" class="t1 lab">gakeys.sum.wr.s6</text>
+<text x="0" y="145.0" class="t1 lab">gakeys.sum.wp.s0</text>
+<text x="0" y="167.0" class="t1 lab">brkga.sum.wp.s0</text>
+<text x="0" y="189.0" class="t1 lab">brkga.lexi.wr.s6</text>
+<text x="0" y="211.0" class="t1 lab">gakeys.lexi.wr.s5</text>
+<text x="0" y="233.0" class="t1 lab">gakeys.lexi.w0.s0</text>
+<text x="0" y="255.0" class="t1 lab">gakeys.sum.w0.s6</text>
+<text x="0" y="277.0" class="t1 lab">gakeys.sum.wr.s0</text>
+<text x="0" y="299.0" class="t1 lab">gakeys.lexi.w0.s6</text>
+<text x="0" y="321.0" class="t1 lab">gakeys.lexi.w0.s5</text>
+<text x="0" y="343.0" class="t1 lab">gakeys.lexi.wr.s0</text>
+<text x="0" y="365.0" class="t1 lab">gomS.sum.wp.s6</text>
+<text x="0" y="387.0" class="t1 lab">gakeys.sum.wp.s6</text>
+<text x="0" y="409.0" class="t1 lab">brkga.lexi.wr.s5</text>
+<text x="0" y="431.0" class="t1 lab">gakeys.peak.wr.s0  (E8 winner, base)</text>
+<text x="0" y="453.0" class="t1 lab">lns.peak.wr.s6</text>
+<text x="0" y="475.0" class="t1 lab">brkga.lexi.wr.s0</text>
+<text x="0" y="497.0" class="t1 lab">gakeys.lexi.wp.s0</text>
+<text x="0" y="519.0" class="t1 lab">gomL+px.lexi.wp.s6</text>
+<text x="0" y="541.0" class="t1 lab">gomL.lexi.w0.s6</text>
+<text x="0" y="563.0" class="t1 lab">gomS+px.sum.wp.s6</text>
+<text x="0" y="585.0" class="t1 lab">ref.beam</text>
+<text x="0" y="607.0" class="t1 lab">gomR.sum.wr.s6</text>
+<text x="0" y="629.0" class="t1 lab">gomR+px.lexi.wp.s6</text>
+<text x="0" y="651.0" class="t1 lab">ls.lexi.w0.s6</text>
+<text x="0" y="673.0" class="t1 lab">gapx.sum.wr.s6</text>
+<text x="0" y="695.0" class="t1 lab">gappx.lexi.wr.s6</text>
+<text x="0" y="717.0" class="t1 lab">brkga.peak.w0.s0  (prior art, REGAL-style)</text>
+<text x="0" y="739.0" class="t1 lab">ref.random</text>
+<text x="0" y="761.0" class="t1 lab">ref.greedyms</text>
+<text x="300.0" y="96" class="t1 lab b">mean H (headroom closed)</text>
+<line x1="300.0" y1="106" x2="300.0" y2="768" class="axis"/>
+<path d="M300.0,113.0 H787.5 Q791.5,113.0 791.5,117.0 V121.0 Q791.5,125.0 787.5,125.0 H300.0 Z" fill="var(--accent)"/>
+<text x="796.5" y="123.0" class="t1 sm num b" text-anchor="start">0.923</text>
+<path d="M300.0,135.0 H769.6 Q773.6,135.0 773.6,139.0 V143.0 Q773.6,147.0 769.6,147.0 H300.0 Z" fill="var(--muted)"/>
+<text x="778.6" y="145.0" class="t1 sm num" text-anchor="start">0.889</text>
+<path d="M300.0,157.0 H768.7 Q772.7,157.0 772.7,161.0 V165.0 Q772.7,169.0 768.7,169.0 H300.0 Z" fill="var(--muted)"/>
+<text x="777.7" y="167.0" class="t1 sm num" text-anchor="start">0.887</text>
+<path d="M300.0,179.0 H767.9 Q771.9,179.0 771.9,183.0 V187.0 Q771.9,191.0 767.9,191.0 H300.0 Z" fill="var(--muted)"/>
+<text x="776.9" y="189.0" class="t1 sm num" text-anchor="start">0.886</text>
+<path d="M300.0,201.0 H767.4 Q771.4,201.0 771.4,205.0 V209.0 Q771.4,213.0 767.4,213.0 H300.0 Z" fill="var(--muted)"/>
+<text x="776.4" y="211.0" class="t1 sm num" text-anchor="start">0.885</text>
+<path d="M300.0,223.0 H767.0 Q771.0,223.0 771.0,227.0 V231.0 Q771.0,235.0 767.0,235.0 H300.0 Z" fill="var(--muted)"/>
+<text x="776.0" y="233.0" class="t1 sm num" text-anchor="start">0.884</text>
+<path d="M300.0,245.0 H766.9 Q770.9,245.0 770.9,249.0 V253.0 Q770.9,257.0 766.9,257.0 H300.0 Z" fill="var(--muted)"/>
+<text x="775.9" y="255.0" class="t1 sm num" text-anchor="start">0.884</text>
+<path d="M300.0,267.0 H763.8 Q767.8,267.0 767.8,271.0 V275.0 Q767.8,279.0 763.8,279.0 H300.0 Z" fill="var(--muted)"/>
+<text x="772.8" y="277.0" class="t1 sm num" text-anchor="start">0.878</text>
+<path d="M300.0,289.0 H763.6 Q767.6,289.0 767.6,293.0 V297.0 Q767.6,301.0 763.6,301.0 H300.0 Z" fill="var(--muted)"/>
+<text x="772.6" y="299.0" class="t1 sm num" text-anchor="start">0.878</text>
+<path d="M300.0,311.0 H762.3 Q766.3,311.0 766.3,315.0 V319.0 Q766.3,323.0 762.3,323.0 H300.0 Z" fill="var(--muted)"/>
+<text x="771.3" y="321.0" class="t1 sm num" text-anchor="start">0.875</text>
+<path d="M300.0,333.0 H762.0 Q766.0,333.0 766.0,337.0 V341.0 Q766.0,345.0 762.0,345.0 H300.0 Z" fill="var(--muted)"/>
+<text x="771.0" y="343.0" class="t1 sm num" text-anchor="start">0.875</text>
+<path d="M300.0,355.0 H761.5 Q765.5,355.0 765.5,359.0 V363.0 Q765.5,367.0 761.5,367.0 H300.0 Z" fill="var(--muted)"/>
+<text x="770.5" y="365.0" class="t1 sm num" text-anchor="start">0.874</text>
+<path d="M300.0,377.0 H759.3 Q763.3,377.0 763.3,381.0 V385.0 Q763.3,389.0 759.3,389.0 H300.0 Z" fill="var(--muted)"/>
+<text x="768.3" y="387.0" class="t1 sm num" text-anchor="start">0.870</text>
+<path d="M300.0,399.0 H757.9 Q761.9,399.0 761.9,403.0 V407.0 Q761.9,411.0 757.9,411.0 H300.0 Z" fill="var(--muted)"/>
+<text x="766.9" y="409.0" class="t1 sm num" text-anchor="start">0.867</text>
+<path d="M300.0,421.0 H756.6 Q760.6,421.0 760.6,425.0 V429.0 Q760.6,433.0 756.6,433.0 H300.0 Z" fill="var(--muted)"/>
+<text x="765.6" y="431.0" class="t1 sm num" text-anchor="start">0.865</text>
+<path d="M300.0,443.0 H756.1 Q760.1,443.0 760.1,447.0 V451.0 Q760.1,455.0 756.1,455.0 H300.0 Z" fill="var(--muted)"/>
+<text x="765.1" y="453.0" class="t1 sm num" text-anchor="start">0.864</text>
+<path d="M300.0,465.0 H755.7 Q759.7,465.0 759.7,469.0 V473.0 Q759.7,477.0 755.7,477.0 H300.0 Z" fill="var(--muted)"/>
+<text x="764.7" y="475.0" class="t1 sm num" text-anchor="start">0.863</text>
+<path d="M300.0,487.0 H755.2 Q759.2,487.0 759.2,491.0 V495.0 Q759.2,499.0 755.2,499.0 H300.0 Z" fill="var(--muted)"/>
+<text x="764.2" y="497.0" class="t1 sm num" text-anchor="start">0.862</text>
+<path d="M300.0,509.0 H750.3 Q754.3,509.0 754.3,513.0 V517.0 Q754.3,521.0 750.3,521.0 H300.0 Z" fill="var(--muted)"/>
+<text x="759.3" y="519.0" class="t1 sm num" text-anchor="start">0.853</text>
+<path d="M300.0,531.0 H749.4 Q753.4,531.0 753.4,535.0 V539.0 Q753.4,543.0 749.4,543.0 H300.0 Z" fill="var(--muted)"/>
+<text x="758.4" y="541.0" class="t1 sm num" text-anchor="start">0.851</text>
+<path d="M300.0,553.0 H749.3 Q753.3,553.0 753.3,557.0 V561.0 Q753.3,565.0 749.3,565.0 H300.0 Z" fill="var(--muted)"/>
+<text x="758.3" y="563.0" class="t1 sm num" text-anchor="start">0.851</text>
+<path d="M300.0,575.0 H745.4 Q749.4,575.0 749.4,579.0 V583.0 Q749.4,587.0 745.4,587.0 H300.0 Z" fill="var(--muted)"/>
+<text x="754.4" y="585.0" class="t1 sm num" text-anchor="start">0.844</text>
+<path d="M300.0,597.0 H738.8 Q742.8,597.0 742.8,601.0 V605.0 Q742.8,609.0 738.8,609.0 H300.0 Z" fill="var(--muted)"/>
+<text x="747.8" y="607.0" class="t1 sm num" text-anchor="start">0.831</text>
+<path d="M300.0,619.0 H730.7 Q734.7,619.0 734.7,623.0 V627.0 Q734.7,631.0 730.7,631.0 H300.0 Z" fill="var(--muted)"/>
+<text x="739.7" y="629.0" class="t1 sm num" text-anchor="start">0.816</text>
+<path d="M300.0,641.0 H729.3 Q733.3,641.0 733.3,645.0 V649.0 Q733.3,653.0 729.3,653.0 H300.0 Z" fill="var(--muted)"/>
+<text x="738.3" y="651.0" class="t1 sm num" text-anchor="start">0.813</text>
+<path d="M300.0,663.0 H721.7 Q725.7,663.0 725.7,667.0 V671.0 Q725.7,675.0 721.7,675.0 H300.0 Z" fill="var(--muted)"/>
+<text x="730.7" y="673.0" class="t1 sm num" text-anchor="start">0.799</text>
+<path d="M300.0,685.0 H721.1 Q725.1,685.0 725.1,689.0 V693.0 Q725.1,697.0 721.1,697.0 H300.0 Z" fill="var(--muted)"/>
+<text x="730.1" y="695.0" class="t1 sm num" text-anchor="start">0.798</text>
+<path d="M300.0,707.0 H699.7 Q703.7,707.0 703.7,711.0 V715.0 Q703.7,719.0 699.7,719.0 H300.0 Z" fill="var(--muted)"/>
+<text x="708.7" y="717.0" class="t1 sm num" text-anchor="start">0.758</text>
+<path d="M300.0,729.0 H525.2 Q529.2,729.0 529.2,733.0 V737.0 Q529.2,741.0 525.2,741.0 H300.0 Z" fill="var(--muted)"/>
+<text x="534.2" y="739.0" class="t1 sm num" text-anchor="start">0.430</text>
+<path d="M300.0,751.0 H362.0 Q366.0,751.0 366.0,755.0 V759.0 Q366.0,763.0 362.0,763.0 H300.0 Z" fill="var(--muted)"/>
+<text x="371.0" y="761.0" class="t1 sm num" text-anchor="start">0.124</text>
+</svg>

@@ -16,6 +16,8 @@ Protocol: [`PREREGISTRATION.md`](PREREGISTRATION.md), committed (3df2548) before
 
 The interval lies below the minimum effect of interest (0.05) and is not above 0, so the rule says drop. The Wilcoxon test alone is significant at 0.05: the winner is probably a little better, but by less than the effect the design calls worth having. The screen's +0.058 at this budget was inflated by choosing the winner on the screen's own graphs.
 
+![All contrasts: the pre-registered test and the exploratory secondaries, with the 0.05 minimum effect](fig/contrasts.svg)
+
 ## Secondary results (exploratory)
 
 | Contrast | d | 95 % interval | W/T/L |
@@ -42,4 +44,4 @@ The interval lies below the minimum effect of interest (0.05) and is not above 0
 
 ## Rerun
 
-`sh run.sh build graphs primary s1 s2 s3 analyse` one command at a time (see `run.sh`); about 22 minutes on 8 threads.
+`sh run.sh build graphs primary s1 s2 s3 analyse` one command at a time (see `run.sh`); about 22 minutes on 8 threads. Figure: `python figures.py` (`fig/contrasts.svg`).

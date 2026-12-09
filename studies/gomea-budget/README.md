@@ -15,6 +15,8 @@ In the pilot (E5, E7) and the permutation screen, GOMEA completed too few genera
 
 ## Results
 
+![Paired contrasts per budget: linkage vs random groups, tree vs single-op groups, GOMEA vs GA](fig/contrasts.svg)
+
 Mean H by budget:
 
 | Config | 1000/op | 3000/op | 10000/op | Generations at 10000/op |
@@ -52,4 +54,4 @@ What this says:
 
 ## Rerun
 
-`sh run.sh build`, `sh run.sh selftest`, `sh run.sh run` (17 min on 8 threads), `sh run.sh analyse`.
+`sh run.sh build`, `sh run.sh selftest`, `sh run.sh run` (17 min on 8 threads), `sh run.sh analyse`. Figure: `python figures.py` (`fig/contrasts.svg`).

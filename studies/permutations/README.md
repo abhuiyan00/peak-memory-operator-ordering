@@ -22,6 +22,8 @@ Config name = `engine.fitness.window.seed`, e.g. `gakeys.sum.wr.s6`. 303 configs
 
 ## Results
 
+![Stage 2 ranking: mean H of 30 configs at 1000 evaluations per op](fig/ranking.svg)
+
 Stage 2 (1000 evaluations per op), from [`res/confirm_1000_summary.txt`](res/confirm_1000_summary.txt). Base = `gakeys.peak.wr.s0`, the E8 winner.
 
 | # | Config | Mean H | Gap to bound | W/T/L vs base | Difference vs base, 95 % interval |
@@ -40,6 +42,8 @@ Stage 2 (1000 evaluations per op), from [`res/confirm_1000_summary.txt`](res/con
 | 29–30 | `ref.random`, `ref.greedyms` | 0.43, 0.12 | | | |
 
 Main effects in stage 1 (mean H over every config at that level, [`res/screen_100_summary.txt`](res/screen_100_summary.txt)):
+
+![Stage 1 main effects: mean H per level of engine, fitness, window and seed](fig/main_effects.svg)
 
 - **Engine:** gakeys 0.835 > brkga 0.795 > GOMEA 0.71–0.74 > lns 0.68 > ls 0.66 > gapx 0.66 > gappx 0.63.
 - **Fitness:** sum 0.744 ≈ lexi 0.743 > peak 0.670. A tie-break of any kind is what helps; the profile sum is as good as leximax.
@@ -71,4 +75,4 @@ sh studies/permutations/run.sh screen     # stage 1 + analysis + pick
 sh studies/permutations/run.sh confirm    # stage 2 + analysis
 ```
 
-`res/pilot.csv` is the timing pilot (9 configs, 1 seed).
+`res/pilot.csv` is the timing pilot (9 configs, 1 seed). Figures: `python studies/permutations/figures.py` (`fig/`, from the ranking CSVs).

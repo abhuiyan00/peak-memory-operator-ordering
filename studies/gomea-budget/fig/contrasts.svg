@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -18 928 956" width="928" height="956" role="img" aria-labelledby="t d">
+<title id="t">More budget does not make GOMEA's linkage useful, and the GA still wins</title>
+<desc id="d">1000 evals/op 15 generations: +0.018 [−0.035, +0.065]; 3000 evals/op 35 generations: +0.018 [−0.035, +0.065]; 10000 evals/op 103 generations: +0.018 [−0.035, +0.065]; 1000 evals/op 15 generations: −0.014 [−0.094, +0.058]; 3000 evals/op 43 generations: −0.014 [−0.094, +0.058]; 10000 evals/op 144 generations: −0.014 [−0.094, +0.058]; 1000 evals/op 15 generations: +0.020 [−0.025, +0.072]; 3000 evals/op 45 generations: +0.017 [−0.029, +0.068]; 10000 evals/op 150 generations: +0.013 [−0.029, +0.052]; 1000 evals/op 15 generations: −0.102 [−0.176, −0.034]; 3000 evals/op 43 generations: −0.122 [−0.187, −0.063]; 10000 evals/op 144 generations: −0.144 [−0.204, −0.087]; 1000 evals/op 15 generations: −0.162 [−0.241, −0.082]; 3000 evals/op 43 generations: −0.172 [−0.259, −0.087]; 10000 evals/op 144 generations: −0.175 [−0.261, −0.088]; 1000 evals/op 15 generations: −0.101 [−0.182, −0.028]; 3000 evals/op 45 generations: −0.091 [−0.165, −0.021]; 10000 evals/op 150 generations: −0.069 [−0.127, −0.011]</desc>
+<style>
+  svg { --text-1:#191919; --text-2:#666666; --grid:#e3e3e3; --axis:#bdbdbd; --surface:#ffffff; --muted:#a3a3a3; --accent:#257de0;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    svg { --text-1:#efefef; --text-2:#9c9c9c; --grid:#2c2f36; --axis:#4a4f58; --surface:#0d1117; --muted:#6b6f78; --accent:#338ced; }
+  }
+  .t1 { fill: var(--text-1); } .t2 { fill: var(--text-2); } .ttl { font-size: 15px; font-weight: 600; } .lab { font-size: 12.5px; }
+  .sm { font-size: 11.5px; } .num { font-variant-numeric: tabular-nums; } .b { font-weight: 600; }
+  .grid { stroke: var(--grid); stroke-width: 1; } .axis { stroke: var(--axis); stroke-width: 1; }
+</style>
+<rect x="-24" y="-18" width="928" height="956" rx="10" fill="var(--surface)" stroke="var(--grid)"/>
+<text x="0" y="22" class="t1 ttl">More budget does not make GOMEA's linkage useful, and the GA still wins</text>
+<text x="0" y="42" class="t2 lab">Linkage groups do not beat size-matched random groups at any budget; GOMEA trails the GA at every budget.</text>
+<text x="0" y="58" class="t2 lab">6 graphs (n = 100 and 200) × 3 seeds; generations = mean for the first config of each pair.</text>
+<text x="0" y="94" class="t2 sm">Dot: mean paired difference over graphs. Line: 95 % two-level bootstrap interval. Blue: interval excludes 0.</text>
+<line x1="331.9" y1="104" x2="331.9" y2="876" class="grid"/>
+<text x="331.9" y="892" class="t2 sm num" text-anchor="middle">−0.25</text>
+<line x1="382.7" y1="104" x2="382.7" y2="876" class="grid"/>
+<text x="382.7" y="892" class="t2 sm num" text-anchor="middle">−0.20</text>
+<line x1="433.6" y1="104" x2="433.6" y2="876" class="grid"/>
+<text x="433.6" y="892" class="t2 sm num" text-anchor="middle">−0.15</text>
+<line x1="484.4" y1="104" x2="484.4" y2="876" class="grid"/>
+<text x="484.4" y="892" class="t2 sm num" text-anchor="middle">−0.10</text>
+<line x1="535.3" y1="104" x2="535.3" y2="876" class="grid"/>
+<text x="535.3" y="892" class="t2 sm num" text-anchor="middle">−0.05</text>
+<line x1="586.1" y1="104" x2="586.1" y2="876" class="axis"/>
+<text x="586.1" y="892" class="t2 sm num" text-anchor="middle">0</text>
+<line x1="636.9" y1="104" x2="636.9" y2="876" class="grid"/>
+<text x="636.9" y="892" class="t2 sm num" text-anchor="middle">+0.05</text>
+<text x="490.0" y="910" class="t2 sm" text-anchor="middle">difference in mean H (headroom closed)</text>
+<text x="880" y="94" class="t2 sm" text-anchor="end">difference [interval]  W/T/L</text>
+<text x="0" y="125" class="t1 lab b">Graph-distance groups − same groups, labels permuted</text>
+<text x="0" y="147" class="t1 lab">1000 evals/op</text>
+<text x="0" y="162" class="t2 sm">15 generations</text>
+<line x1="550.8" y1="151.0" x2="652.4" y2="151.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="604.6" cy="151.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="155.0" class="t1 sm num" text-anchor="end">+0.018 [−0.035, +0.065]</text>
+<text x="880" y="155.0" class="t2 sm num" text-anchor="end">5/0/1</text>
+<text x="0" y="181" class="t1 lab">3000 evals/op</text>
+<text x="0" y="196" class="t2 sm">35 generations</text>
+<line x1="550.8" y1="185.0" x2="652.4" y2="185.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="604.6" cy="185.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="189.0" class="t1 sm num" text-anchor="end">+0.018 [−0.035, +0.065]</text>
+<text x="880" y="189.0" class="t2 sm num" text-anchor="end">5/0/1</text>
+<text x="0" y="215" class="t1 lab">10000 evals/op</text>
+<text x="0" y="230" class="t2 sm">103 generations</text>
+<line x1="550.8" y1="219.0" x2="652.4" y2="219.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="604.6" cy="219.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="223.0" class="t1 sm num" text-anchor="end">+0.018 [−0.035, +0.065]</text>
+<text x="880" y="223.0" class="t2 sm num" text-anchor="end">5/0/1</text>
+<text x="0" y="253" class="t1 lab b">Learned groups − same groups, labels permuted</text>
+<text x="0" y="275" class="t1 lab">1000 evals/op</text>
+<text x="0" y="290" class="t2 sm">15 generations</text>
+<line x1="490.5" y1="279.0" x2="644.6" y2="279.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="572.4" cy="279.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="283.0" class="t1 sm num" text-anchor="end">−0.014 [−0.094, +0.058]</text>
+<text x="880" y="283.0" class="t2 sm num" text-anchor="end">3/0/3</text>
+<text x="0" y="309" class="t1 lab">3000 evals/op</text>
+<text x="0" y="324" class="t2 sm">43 generations</text>
+<line x1="490.5" y1="313.0" x2="644.6" y2="313.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="572.4" cy="313.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="317.0" class="t1 sm num" text-anchor="end">−0.014 [−0.094, +0.058]</text>
+<text x="880" y="317.0" class="t2 sm num" text-anchor="end">3/0/3</text>
+<text x="0" y="343" class="t1 lab">10000 evals/op</text>
+<text x="0" y="358" class="t2 sm">144 generations</text>
+<line x1="490.5" y1="347.0" x2="644.6" y2="347.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="572.4" cy="347.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="351.0" class="t1 sm num" text-anchor="end">−0.014 [−0.094, +0.058]</text>
+<text x="880" y="351.0" class="t2 sm num" text-anchor="end">3/0/3</text>
+<text x="0" y="381" class="t1 lab b">Learned − random, with window and seed</text>
+<text x="0" y="403" class="t1 lab">1000 evals/op</text>
+<text x="0" y="418" class="t2 sm">15 generations</text>
+<line x1="560.9" y1="407.0" x2="659.6" y2="407.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="606.2" cy="407.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="411.0" class="t1 sm num" text-anchor="end">+0.020 [−0.025, +0.072]</text>
+<text x="880" y="411.0" class="t2 sm num" text-anchor="end">3/0/3</text>
+<text x="0" y="437" class="t1 lab">3000 evals/op</text>
+<text x="0" y="452" class="t2 sm">45 generations</text>
+<line x1="556.8" y1="441.0" x2="655.5" y2="441.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="603.8" cy="441.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="445.0" class="t1 sm num" text-anchor="end">+0.017 [−0.029, +0.068]</text>
+<text x="880" y="445.0" class="t2 sm num" text-anchor="end">3/1/2</text>
+<text x="0" y="471" class="t1 lab">10000 evals/op</text>
+<text x="0" y="486" class="t2 sm">150 generations</text>
+<line x1="556.7" y1="475.0" x2="639.0" y2="475.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="599.0" cy="475.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="479.0" class="t1 sm num" text-anchor="end">+0.013 [−0.029, +0.052]</text>
+<text x="880" y="479.0" class="t2 sm num" text-anchor="end">4/0/2</text>
+<text x="0" y="509" class="t1 lab b">Learned linkage tree − single-op groups</text>
+<text x="0" y="531" class="t1 lab">1000 evals/op</text>
+<text x="0" y="546" class="t2 sm">15 generations</text>
+<line x1="406.8" y1="535.0" x2="551.4" y2="535.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="482.1" cy="535.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="539.0" class="t1 sm num" text-anchor="end">−0.102 [−0.176, −0.034]</text>
+<text x="880" y="539.0" class="t2 sm num" text-anchor="end">0/0/6</text>
+<text x="0" y="565" class="t1 lab">3000 evals/op</text>
+<text x="0" y="580" class="t2 sm">43 generations</text>
+<line x1="396.3" y1="569.0" x2="522.0" y2="569.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="462.5" cy="569.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="573.0" class="t1 sm num" text-anchor="end">−0.122 [−0.187, −0.063]</text>
+<text x="880" y="573.0" class="t2 sm num" text-anchor="end">0/0/6</text>
+<text x="0" y="599" class="t1 lab">10000 evals/op</text>
+<text x="0" y="614" class="t2 sm">144 generations</text>
+<line x1="378.4" y1="603.0" x2="497.5" y2="603.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="439.6" cy="603.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="607.0" class="t1 sm num" text-anchor="end">−0.144 [−0.204, −0.087]</text>
+<text x="880" y="607.0" class="t2 sm num" text-anchor="end">0/0/6</text>
+<text x="0" y="637" class="t1 lab b">GOMEA − GA, both bare</text>
+<text x="0" y="659" class="t1 lab">1000 evals/op</text>
+<text x="0" y="674" class="t2 sm">15 generations</text>
+<line x1="341.4" y1="663.0" x2="502.7" y2="663.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="421.3" cy="663.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="667.0" class="t1 sm num" text-anchor="end">−0.162 [−0.241, −0.082]</text>
+<text x="880" y="667.0" class="t2 sm num" text-anchor="end">0/0/6</text>
+<text x="0" y="693" class="t1 lab">3000 evals/op</text>
+<text x="0" y="708" class="t2 sm">43 generations</text>
+<line x1="322.8" y1="697.0" x2="498.0" y2="697.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="410.8" cy="697.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="701.0" class="t1 sm num" text-anchor="end">−0.172 [−0.259, −0.087]</text>
+<text x="880" y="701.0" class="t2 sm num" text-anchor="end">0/0/6</text>
+<text x="0" y="727" class="t1 lab">10000 evals/op</text>
+<text x="0" y="742" class="t2 sm">144 generations</text>
+<line x1="320.4" y1="731.0" x2="496.6" y2="731.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="408.0" cy="731.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="735.0" class="t1 sm num" text-anchor="end">−0.175 [−0.261, −0.088]</text>
+<text x="880" y="735.0" class="t2 sm num" text-anchor="end">0/0/6</text>
+<text x="0" y="765" class="t1 lab b">GOMEA − GA, both with window and seed</text>
+<text x="0" y="787" class="t1 lab">1000 evals/op</text>
+<text x="0" y="802" class="t2 sm">15 generations</text>
+<line x1="401.5" y1="791.0" x2="558.1" y2="791.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="483.3" cy="791.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="795.0" class="t1 sm num" text-anchor="end">−0.101 [−0.182, −0.028]</text>
+<text x="880" y="795.0" class="t2 sm num" text-anchor="end">0/0/6</text>
+<text x="0" y="821" class="t1 lab">3000 evals/op</text>
+<text x="0" y="836" class="t2 sm">45 generations</text>
+<line x1="418.7" y1="825.0" x2="564.3" y2="825.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="494.0" cy="825.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="829.0" class="t1 sm num" text-anchor="end">−0.091 [−0.165, −0.021]</text>
+<text x="880" y="829.0" class="t2 sm num" text-anchor="end">0/0/6</text>
+<text x="0" y="855" class="t1 lab">10000 evals/op</text>
+<text x="0" y="870" class="t2 sm">150 generations</text>
+<line x1="457.4" y1="859.0" x2="575.0" y2="859.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="516.2" cy="859.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="863.0" class="t1 sm num" text-anchor="end">−0.069 [−0.127, −0.011]</text>
+<text x="880" y="863.0" class="t2 sm num" text-anchor="end">0/0/6</text>
+</svg>

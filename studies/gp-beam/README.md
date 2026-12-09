@@ -23,6 +23,8 @@ In the permutation screen, on 200-op graphs the best order came from beam search
 
 ## Results
 
+![Paired contrasts at 1000 and 100 evaluations per op: beam variants and combinations against the GA winner](fig/contrasts.svg)
+
 From [`res/summary.txt`](res/summary.txt):
 
 | Config | Mean H, 100/op | Mean H, 1000/op | vs GA winner at 1000/op (95 % interval, W/T/L) |
@@ -46,4 +48,4 @@ What this says:
 
 ## Rerun
 
-`sh run.sh build`, `sh run.sh selftest`, `sh run.sh run` (7 min on 8 threads), `sh run.sh analyse`.
+`sh run.sh build`, `sh run.sh selftest`, `sh run.sh run` (7 min on 8 threads), `sh run.sh analyse`. Figure: `python figures.py` (`fig/contrasts.svg`).
