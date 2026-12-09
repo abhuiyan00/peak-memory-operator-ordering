@@ -70,3 +70,9 @@ evolve: wall 1939 s
 GP = gp07 val 0.950030811 train 0.942744841 size 113: (min(min(max(min(FREE, NSUCC), min(CUR, 0.192)) / min(IN * UNLOCK / TLEVEL, min(CUR, NSUCC) / max(IN * UNLOCK, (NSUCC + IN))), OUT * NSUCC / min(IN * UNLOCK / TLEVEL, max(min(CUR, NSUCC), min(CUR, 0.192)) / (UNLOCK - (-0.221 - BLEVEL)))), (IN - UNLOCK)) + max((PEAK - max((IN - UNLOCK), min(-0.0472, CREDIT))) / (-0.184 - -0.681) / max((CREDIT + BLEVEL), min(CUR, 0.192)) / max((FREE / OUT / OUT + (BLEVEL + UNLOCK)) / (SUCCOUT + OUT * NSUCC * NSUCC), (FREE / OUT + (BLEVEL + UNLOCK)) / max(IN * UNLOCK, (NSUCC + IN))), OUT * -0.552))
 RS = rs04 val 0.983093793 train 0.986526504 size 15: min(BLEVEL / SUCCOUT * (TLEVEL - CREDIT), min(-0.632, TLEVEL) * (FREE + BLEVEL))
 select: wall 0 s
+test: 242 graphs prepared in 10.9 s
+test: done in 12.4 s
+test: wall 12 s
+anchor: wall 29 s
+analyse: wall 5 s
+analyse: wall 5 s

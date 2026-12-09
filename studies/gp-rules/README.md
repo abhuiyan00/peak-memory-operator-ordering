@@ -6,6 +6,10 @@ Genetic programming evolves the priority rule of a list scheduler on training gr
 - Background research on PWr and the novelty check: `RESEARCH.md`.
 - Results: `RESULTS.md`. Raw numbers: `res/summary.txt`.
 
+**Result.** On 180 fresh graphs, one frozen rule beats the best of five production heuristics:
+- headroom closed +0.249 (95 % interval +0.115 to +0.371), mean peak −5.7 %, at 50–210 µs per graph → **keep**;
+- against random search over the same rules with the same budget → **inconclusive**.
+
 ## Files
 
 | File | What |

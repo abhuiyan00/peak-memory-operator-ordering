@@ -251,6 +251,14 @@ def main():
     used = [t for t in TERMS if re.search(r"\b" + t + r"\b", gp_rule)]
     L.append("E9. terminals in the selected GP rule: " + " ".join(used))
     L.append("    terminals across the 30 GP run-bests (runs using each): " + ", ".join(f"{t} {use[t]}" for t in TERMS))
+    # post hoc (added after the test run, not pre-registered): H divides by ref - low, which is tiny on some graphs,
+    # so its mean is heavy-tailed. peak / ref has no such denominator. rs10 = 0.879 - (FREE + BLEVEL), the rule most RS runs find.
+    L.append("E10 (post hoc). peak / ref on the selected test graphs (below 1 = better than the best of five):")
+    for m in ["GP", "RS", "rs10", "greedy_delta"]:
+        q = [peaks[i][m] / int(graphs[i]["ref"]) for i in sel]
+        L.append(f"  {m:13s} mean {st.mean(q):.4f}  median {st.median(q):.4f}  min {min(q):.3f}  max {max(q):.3f}  mean H {st.mean(H[m]):+.3f}")
+    q6 = [min(peaks[i]["GP"], int(graphs[i]["ref"])) / int(graphs[i]["ref"]) for i in sel]
+    L.append(f"  best of six    mean {st.mean(q6):.4f}  median {st.median(q6):.4f}  min {min(q6):.3f}")
     text = "\n".join(L)
     print(text)
     open(os.path.join(RES, "summary.txt"), "w", newline="\n").write(text + "\n")
