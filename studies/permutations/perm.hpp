@@ -6,7 +6,7 @@
 #include <omp.h>
 #include <set>
 
-static double secs_since(std::chrono::steady_clock::time_point t0) { return std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count(); }
+inline double secs_since(std::chrono::steady_clock::time_point t0) { return std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count(); }
 
 // ---------------------------------------------------------------- the GP rule (branch gp-rules)
 // Frozen rule GPP of studies/gp-rules/res/parsimony/rules.txt (2026-12-09): priority (OUT - FREE) / BLEVEL / max(BLEVEL, OUT),
@@ -15,7 +15,7 @@ static double secs_since(std::chrono::steady_clock::time_point t0) { return std:
 // the lower id. Selftest: OUT - FREE and OUT reproduce greedy_delta and greedy_small, as in gp.cpp.
 struct RuleFeat { double out, fr, blevel; };
 template <class Prio>
-static std::vector<int> rule_order(const Graph& g, Prio prio) {
+inline std::vector<int> rule_order(const Graph& g, Prio prio) {
     double sum = 0;
     for (int s : g.size) sum += s;
     const double sm = sum > 0 ? sum / g.n : 1.0;
@@ -51,14 +51,14 @@ static std::vector<int> rule_order(const Graph& g, Prio prio) {
     }
     return order;
 }
-static double pdiv(double a, double b) { return std::fabs(b) < 1e-9 ? 1.0 : a / b; }
-static std::vector<int> gpp_order(const Graph& g) {
+inline double pdiv(double a, double b) { return std::fabs(b) < 1e-9 ? 1.0 : a / b; }
+inline std::vector<int> gpp_order(const Graph& g) {
     return rule_order(g, [](const RuleFeat& f) { return pdiv(pdiv(f.out - f.fr, f.blevel), std::max(f.blevel, f.out)); });
 }
 
 // ---------------------------------------------------------------- graphs
 struct GInst { Instance in; std::vector<int> gpp, best6; int gpp_peak = 0, best6_peak = 0; };
-static GInst make_one(const std::string& id, uint64_t master) {
+inline GInst make_one(const std::string& id, uint64_t master) {
     GInst G;
     Instance& in = G.in;
     in.id = id;
@@ -95,7 +95,7 @@ static GInst make_one(const std::string& id, uint64_t master) {
 
 // ---------------------------------------------------------------- engines that the project has without seeding / window switches
 // BRKGA as in ea.hpp, plus the exact window on the best individual once per generation (as the GA skeleton does).
-static void brkga_x(Eval& e, Rng& rng, const Instance& in, int pop, bool seeded, int k, bool peak_win) {
+inline void brkga_x(Eval& e, Rng& rng, const Instance& in, int pop, bool seeded, int k, bool peak_win) {
     const Graph& g = in.g;
     auto make = [&](std::vector<double> keys, Ind& out) {
         out.keys = std::move(keys);
@@ -138,7 +138,7 @@ static void brkga_x(Eval& e, Rng& rng, const Instance& in, int pop, bool seeded,
     if (k > 0) { report("lns_calls", double(st.calls)); report("lns_gains", double(st.gains)); }
 }
 // local_search() of ea.hpp (insertion moves, restarts after 10 n stale proposals) whose first start is the seed if given.
-static void ls_x(Eval& e, Rng& rng, const Instance& in, bool seeded, bool accept_equal) {
+inline void ls_x(Eval& e, Rng& rng, const Instance& in, bool seeded, bool accept_equal) {
     const Graph& g = in.g;
     bool first = true;
     while (!e.done()) {
@@ -169,7 +169,7 @@ struct Cfg {
     FitMode mode = FitMode::Peak;
     std::function<void(Eval&, Rng&, const Instance&)> run;  // empty for the zero-search references
 };
-static std::vector<Cfg> all_configs(bool charge_dups = false) {  // charge_dups: GA duplicate children cost n (section 6)
+inline std::vector<Cfg> all_configs(bool charge_dups = false) {  // charge_dups: GA duplicate children cost n (section 6)
     std::vector<Cfg> out;
     const struct { const char* name; FitMode m; } fits[] = {{"peak", FitMode::Peak}, {"lexi", FitMode::Lexi}, {"sum", FitMode::PeakSum}};
     const struct { const char* name; int k; bool peak; } wins[] = {{"w0", 0, false}, {"wr", 10, false}, {"wp", 10, true}};
@@ -214,7 +214,7 @@ static std::vector<Cfg> all_configs(bool charge_dups = false) {  // charge_dups:
 }
 
 // ---------------------------------------------------------------- one run
-static std::string one_run(const Cfg& c, const GInst& G, i64 evals_per_op, int seed, uint64_t master) {
+inline std::string one_run(const Cfg& c, const GInst& G, i64 evals_per_op, int seed, uint64_t master) {
     const Instance& in = G.in;
     Instance s = in;  // the seed order travels in ref_order
     if (c.seed == "s6") s.ref_order = G.best6;
@@ -244,14 +244,14 @@ static std::string one_run(const Cfg& c, const GInst& G, i64 evals_per_op, int s
 }
 
 // Every graph id prepared in parallel (make_one runs the bounds, the slow part).
-static std::vector<GInst> load_graphs(const std::vector<std::string>& ids, uint64_t master) {
+inline std::vector<GInst> load_graphs(const std::vector<std::string>& ids, uint64_t master) {
     std::vector<GInst> gs(ids.size());
 #pragma omp parallel for schedule(dynamic)
     for (int i = 0; i < int(gs.size()); ++i) gs[size_t(i)] = make_one(ids[size_t(i)], master);
     return gs;
 }
 // Configs picked by name (unknown names are an error).
-static std::vector<Cfg> pick(const std::vector<Cfg>& all, const std::vector<std::string>& names) {
+inline std::vector<Cfg> pick(const std::vector<Cfg>& all, const std::vector<std::string>& names) {
     std::vector<Cfg> keep;
     for (const auto& w : names) {
         auto it = std::find_if(all.begin(), all.end(), [&](const Cfg& c) { return c.name == w; });
@@ -261,7 +261,7 @@ static std::vector<Cfg> pick(const std::vector<Cfg>& all, const std::vector<std:
     return keep;
 }
 // Every (config, graph, seed) run, spread over the OpenMP threads; rows in task order (deterministic file).
-static void run_grid(const std::vector<Cfg>& cfgs, const std::vector<GInst>& gs, i64 evals_per_op, int seeds, uint64_t master, const std::string& out) {
+inline void run_grid(const std::vector<Cfg>& cfgs, const std::vector<GInst>& gs, i64 evals_per_op, int seeds, uint64_t master, const std::string& out) {
     auto t0 = std::chrono::steady_clock::now();
     std::fprintf(stderr, "%zu configs x %zu graphs x %d seeds at %lld evals/op\n", cfgs.size(), gs.size(), seeds, evals_per_op);
     struct Task { size_t c, g; int seed; };
