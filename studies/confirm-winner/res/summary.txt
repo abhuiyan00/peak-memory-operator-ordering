@@ -1,0 +1,85 @@
+fresh graphs: 20; graph_hash found in results/instances.csv: 0 []
+  kept per cell: randwire-n100-skewed f00 f01 f02 f03 f04; randwire-n100-uniform f00 f01 f02 f03 f04; randwire-n200-skewed f00 f01 f02 f03 f04; randwire-n200-uniform f00 f01 f02 f03 f04
+
+=== PRIMARY: gakeys.sum.wr.s6 vs gakeys.peak.wr.s0, 1000 evals/op, duplicates charged ===
+graphs 20, runs/graph 10 vs 10; evals/op cand 1000..1000, ctrl 1000..1000
+mean H: candidate 0.8291, control 0.8084
+paired d = H(cand) - H(ctrl): mean +0.0208, Hodges-Lehmann +0.0187, 95% two-level bootstrap [-0.0048, +0.0460]
+win/tie/loss 11/1/8; median A12 0.560; min generations 2349
+Wilcoxon signed-rank (Pratt, one-sided greater): W+ = 152, exact p = 0.0395 (normal approx p = 0.0381)
+  n100: median H cand 0.871 ctrl 0.877; median gap to bound cand 4.9% ctrl 4.6%; W/T/L 5/1/4; s/run cand 2.10 ctrl 2.46 (ratio 0.86); gens/run cand 2835 ctrl 2563
+  n200: median H cand 0.754 ctrl 0.746; median gap to bound cand 14.7% ctrl 15.8%; W/T/L 6/0/4; s/run cand 10.42 ctrl 11.27 (ratio 0.92); gens/run cand 5815 ctrl 5287
+  per graph d: -0.003 -0.022 +0.014 +0.000 +0.049 +0.025 +0.022 -0.019 +0.055 -0.109 +0.126 -0.012 +0.022 -0.012 -0.012 +0.078 -0.009 +0.099 +0.030 +0.094
+VERDICT (pre-registered rule): drop
+
+=== S1 (exploratory): gakeys.sum.wr.s6 vs gakeys.peak.wr.s0, 100 evals/op, duplicates charged ===
+graphs 20, runs/graph 10 vs 10; evals/op cand 100..100, ctrl 100..100
+mean H: candidate 0.8095, control 0.7627
+paired d = H(cand) - H(ctrl): mean +0.0468, Hodges-Lehmann +0.0458, 95% two-level bootstrap [+0.0222, +0.0723]
+win/tie/loss 16/0/4; median A12 0.690; min generations 224
+  n100: median H cand 0.862 ctrl 0.826; median gap to bound cand 5.7% ctrl 5.5%; W/T/L 7/0/3; s/run cand 0.23 ctrl 0.23 (ratio 0.99); gens/run cand 273 ctrl 251
+  n200: median H cand 0.732 ctrl 0.680; median gap to bound cand 17.8% ctrl 19.1%; W/T/L 9/0/1; s/run cand 0.99 ctrl 0.95 (ratio 1.04); gens/run cand 560 ctrl 526
+  per graph d: -0.006 +0.018 +0.048 -0.006 +0.097 +0.051 +0.075 +0.007 +0.067 -0.047 +0.146 -0.028 +0.020 +0.023 +0.057 +0.104 +0.029 +0.145 +0.037 +0.099
+
+=== S2 (exploratory): gakeys.sum.wr.s6 vs gakeys.peak.wr.s0, 1000 evals/op, duplicates FREE (pilot accounting) ===
+graphs 20, runs/graph 10 vs 10; evals/op cand 1000..1000, ctrl 1000..1000
+mean H: candidate 0.8310, control 0.8084
+paired d = H(cand) - H(ctrl): mean +0.0226, Hodges-Lehmann +0.0202, 95% two-level bootstrap [-0.0032, +0.0482]
+win/tie/loss 11/1/8; median A12 0.560; min generations 2383
+  n100: median H cand 0.871 ctrl 0.877; median gap to bound cand 4.9% ctrl 4.6%; W/T/L 5/1/4; s/run cand 3.24 ctrl 2.24 (ratio 1.45); gens/run cand 4828 ctrl 2606
+  n200: median H cand 0.759 ctrl 0.746; median gap to bound cand 13.8% ctrl 15.8%; W/T/L 6/0/4; s/run cand 13.12 ctrl 9.86 (ratio 1.33); gens/run cand 8168 ctrl 5371
+  per graph d: -0.003 -0.022 +0.014 +0.000 +0.049 +0.025 +0.022 -0.019 +0.055 -0.109 +0.126 -0.004 +0.028 -0.008 -0.012 +0.097 -0.009 +0.100 +0.030 +0.094
+
+=== S2 (exploratory): gakeys.sum.wr.s6 free duplicates vs charged ===
+graphs 20, runs/graph 10 vs 10; evals/op cand 1000..1000, ctrl 1000..1000
+mean H: candidate 0.8310, control 0.8291
+paired d = H(cand) - H(ctrl): mean +0.0019, Hodges-Lehmann +0.0000, 95% two-level bootstrap [-0.0086, +0.0122]
+win/tie/loss 5/15/0; median A12 0.500; min generations 2725
+  n100: median H cand 0.871 ctrl 0.871; median gap to bound cand 4.9% ctrl 4.9%; W/T/L 0/10/0; s/run cand 3.24 ctrl 2.10 (ratio 1.54); gens/run cand 4828 ctrl 2835
+  n200: median H cand 0.759 ctrl 0.754; median gap to bound cand 13.8% ctrl 14.7%; W/T/L 5/5/0; s/run cand 13.12 ctrl 10.42 (ratio 1.26); gens/run cand 8168 ctrl 5815
+  per graph d: +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.008 +0.006 +0.004 +0.000 +0.019 +0.000 +0.001 +0.000 +0.000
+
+=== S2 (exploratory): gakeys.peak.wr.s0 free duplicates vs charged ===
+graphs 20, runs/graph 10 vs 10; evals/op cand 1000..1000, ctrl 1000..1000
+mean H: candidate 0.8084, control 0.8084
+paired d = H(cand) - H(ctrl): mean +0.0000, Hodges-Lehmann +0.0000, 95% two-level bootstrap [-0.0119, +0.0120]
+win/tie/loss 0/20/0; median A12 0.500; min generations 2349
+  n100: median H cand 0.877 ctrl 0.877; median gap to bound cand 4.6% ctrl 4.6%; W/T/L 0/10/0; s/run cand 2.24 ctrl 2.46 (ratio 0.91); gens/run cand 2606 ctrl 2563
+  n200: median H cand 0.746 ctrl 0.746; median gap to bound cand 15.8% ctrl 15.8%; W/T/L 0/10/0; s/run cand 9.86 ctrl 11.27 (ratio 0.88); gens/run cand 5371 ctrl 5287
+  per graph d: +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000 +0.000
+
+=== S3 (exploratory): winner vs gakeys.sum.wr.s5 (GP rule removed from the seed), 1000 evals/op, charged ===
+graphs 20, runs/graph 10 vs 10; evals/op cand 1000..1000, ctrl 1000..1000
+mean H: candidate 0.8291, control 0.8104
+paired d = H(cand) - H(ctrl): mean +0.0187, Hodges-Lehmann +0.0167, 95% two-level bootstrap [-0.0036, +0.0400]
+win/tie/loss 13/2/5; median A12 0.573; min generations 2707
+  n100: median H cand 0.871 ctrl 0.875; median gap to bound cand 4.9% ctrl 5.3%; W/T/L 5/2/3; s/run cand 2.10 ctrl 2.10 (ratio 1.00); gens/run cand 2835 ctrl 2830
+  n200: median H cand 0.754 ctrl 0.740; median gap to bound cand 14.7% ctrl 15.3%; W/T/L 8/0/2; s/run cand 10.42 ctrl 9.30 (ratio 1.12); gens/run cand 5815 ctrl 5788
+  per graph d: +0.000 +0.000 -0.001 -0.008 +0.051 +0.001 +0.025 +0.026 +0.063 -0.100 +0.116 -0.029 +0.021 +0.006 -0.018 +0.041 +0.004 +0.081 +0.028 +0.068
+
+=== S3 (exploratory): winner vs gakeys.sum.wr.s0 (no seed), 1000 evals/op, charged ===
+graphs 20, runs/graph 10 vs 10; evals/op cand 1000..1000, ctrl 1000..1000
+mean H: candidate 0.8291, control 0.8140
+paired d = H(cand) - H(ctrl): mean +0.0151, Hodges-Lehmann +0.0127, 95% two-level bootstrap [-0.0086, +0.0385]
+win/tie/loss 9/0/11; median A12 0.498; min generations 2719
+  n100: median H cand 0.871 ctrl 0.876; median gap to bound cand 4.9% ctrl 4.6%; W/T/L 4/0/6; s/run cand 2.10 ctrl 2.07 (ratio 1.01); gens/run cand 2835 ctrl 2828
+  n200: median H cand 0.754 ctrl 0.757; median gap to bound cand 14.7% ctrl 14.9%; W/T/L 5/0/5; s/run cand 10.42 ctrl 9.63 (ratio 1.08); gens/run cand 5815 ctrl 5787
+  per graph d: -0.003 -0.037 -0.001 -0.008 +0.066 +0.036 +0.028 -0.002 +0.055 -0.095 +0.141 -0.010 -0.002 -0.018 -0.006 +0.030 -0.016 +0.042 +0.016 +0.088
+
+=== S3 (exploratory): winner vs gakeys.peak.wr.s6 (sum tie-break removed), 1000 evals/op, charged ===
+graphs 20, runs/graph 10 vs 10; evals/op cand 1000..1000, ctrl 1000..1000
+mean H: candidate 0.8291, control 0.8180
+paired d = H(cand) - H(ctrl): mean +0.0111, Hodges-Lehmann +0.0104, 95% two-level bootstrap [-0.0046, +0.0262]
+win/tie/loss 16/1/3; median A12 0.568; min generations 2378
+  n100: median H cand 0.871 ctrl 0.893; median gap to bound cand 4.9% ctrl 5.2%; W/T/L 7/1/2; s/run cand 2.10 ctrl 2.40 (ratio 0.88); gens/run cand 2835 ctrl 2569
+  n200: median H cand 0.754 ctrl 0.749; median gap to bound cand 14.7% ctrl 15.7%; W/T/L 9/0/1; s/run cand 10.42 ctrl 10.50 (ratio 0.99); gens/run cand 5815 ctrl 5330
+  per graph d: -0.003 -0.067 +0.018 +0.001 +0.008 +0.044 +0.000 +0.007 +0.018 +0.006 +0.003 +0.024 +0.008 +0.033 -0.003 +0.006 +0.004 +0.013 +0.075 +0.029
+
+=== S3 (exploratory): winner vs gakeys.sum.w0.s6 (window removed), 1000 evals/op, charged ===
+graphs 20, runs/graph 10 vs 10; evals/op cand 1000..1000, ctrl 1000..1000
+mean H: candidate 0.8291, control 0.8250
+paired d = H(cand) - H(ctrl): mean +0.0042, Hodges-Lehmann +0.0050, 95% two-level bootstrap [-0.0133, +0.0205]
+win/tie/loss 11/0/9; median A12 0.530; min generations 2725
+  n100: median H cand 0.871 ctrl 0.871; median gap to bound cand 4.9% ctrl 6.1%; W/T/L 8/0/2; s/run cand 2.10 ctrl 1.91 (ratio 1.10); gens/run cand 2835 ctrl 3124
+  n200: median H cand 0.754 ctrl 0.776; median gap to bound cand 14.7% ctrl 13.9%; W/T/L 3/0/7; s/run cand 10.42 ctrl 9.64 (ratio 1.08); gens/run cand 5815 ctrl 6249
+  per graph d: -0.003 -0.034 +0.019 +0.033 +0.037 +0.044 +0.014 +0.014 +0.045 +0.016 +0.053 -0.026 +0.032 -0.026 -0.039 -0.006 -0.019 -0.020 +0.001 -0.053
