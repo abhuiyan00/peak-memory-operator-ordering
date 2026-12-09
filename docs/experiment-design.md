@@ -267,6 +267,12 @@ Done 2026-12-09:
   - Every evolved rule uses the longest remaining path to an output (BLEVEL), which the production heuristics lack. The three-terminal rule "largest FREE + BLEVEL first", found by random search, already cuts the peak 4.4 % at greedy_delta's cost.
   - RandWire-WS: 3,824 → 3,585 KiB in one pass (optimum 3,346). GoogLeNet and DARTS stay optimal.
   - Caveats: GP alone is worse than the best of five on 17 % of the graphs where the best of five is optimal, so it belongs in a best-of set, not in place of one. The selected rule has 113 nodes. Families were not held out.
+- `studies/gp-rules/`, Part 2 (pre-registered addendum; second fresh test set, master seed 20261210). Parsimony pressure: each node costs 0.001 of fitness, and each run-best is simplified without losing training fitness. 30 runs; the rule is chosen by validation and frozen.
+  - The chosen rule has 9 nodes: priority = (OUT − FREE) / BLEVEL / max(BLEVEL, OUT). In words: the relative memory change, divided by the path length still ahead.
+  - On 180 new fresh graphs it closes H = +0.184 (+0.064 to +0.299), 112 / 27 / 41, Holm p = 6.3 × 10⁻⁷ → **keep**. Mean peak 4.7 % below the best of five, at 13–51 µs per graph.
+  - Within 1 % of the 113-node rule's peak: −0.36 points (−1.70 to +0.94) → **inconclusive**. The 113-node rule replicates on the new set (H +0.198).
+  - Simplification alone takes the 113-node rule only to 65 nodes. A size sweep (α = 0 to 0.003) cuts the median rule from 70 to 9 nodes for about 0.9 points of peak.
+  - Caveats: alone, the rule is worse than the best of five on 32 % of the no-headroom graphs. It loses the RandWire-WS gain (it stays at 3,824 KiB).
 
 ## 12. References and verification status
 

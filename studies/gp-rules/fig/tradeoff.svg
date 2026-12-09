@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -18 928 466" width="928" height="466" role="img" aria-labelledby="t d">
+<title id="t">Rule size against test peak for every run-best, by parsimony price alpha</title>
+<desc id="d">90 run-bests on test set 2. Lower mean peak / ref is better; 1 = the best of five. Ringed: GPP and GP.</desc>
+<style>
+  svg { --text-1:#191919; --text-2:#666666; --grid:#e3e3e3; --axis:#bdbdbd; --surface:#ffffff; --muted:#a3a3a3; --accent:#257de0;
+        --a0:#84b9f3; --a1:#519ced; --a2:#257de0; --a3:#1b64be; --a4:#0f4a96; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    svg { --text-1:#efefef; --text-2:#9c9c9c; --grid:#2c2f36; --axis:#4a4f58; --surface:#0d1117; --muted:#6b6f78; --accent:#338ced;
+          --a0:#1757ac; --a1:#2370cd; --a2:#338ced; --a3:#6aabf1; --a4:#9dc8f7; }
+  }
+  .t1 { fill: var(--text-1); } .t2 { fill: var(--text-2); } .ttl { font-size: 15px; font-weight: 600; } .lab { font-size: 12.5px; } .sm { font-size: 11.5px; }
+  .grid { stroke: var(--grid); stroke-width: 1; } .axis { stroke: var(--axis); stroke-width: 1; }
+</style>
+<rect x="-24" y="-18" width="928" height="466" rx="10" fill="var(--surface)" stroke="var(--grid)"/>
+<text x="0" y="22" class="t1 ttl">Rule size against test peak: every GP run-best, by size price α</text>
+<text x="0" y="42" class="t2 lab">Each dot is the best rule of one run, scored on test set 2 (lower is better). Ringed: the two rules chosen on validation.</text>
+<text x="0" y="68" class="t2 sm">size price α</text>
+<circle cx="82" cy="64" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"/>
+<text x="92" y="68" class="t1 sm">0 (plain GP)</text>
+<circle cx="204.4" cy="64" r="5" fill="var(--a1)" stroke="var(--surface)" stroke-width="2"/>
+<text x="214.4" y="68" class="t1 sm">0.0001</text>
+<circle cx="283.6" cy="64" r="5" fill="var(--a2)" stroke="var(--surface)" stroke-width="2"/>
+<text x="293.6" y="68" class="t1 sm">0.0003</text>
+<circle cx="362.8" cy="64" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"/>
+<text x="372.8" y="68" class="t1 sm">0.001</text>
+<circle cx="434.8" cy="64" r="5" fill="var(--a4)" stroke="var(--surface)" stroke-width="2"/>
+<text x="444.8" y="68" class="t1 sm">0.003</text>
+<line x1="64" y1="378.0" x2="856" y2="378.0" class="grid"/>
+<text x="56" y="382.0" class="t2 sm" text-anchor="end">0.93</text>
+<line x1="64" y1="346.2" x2="856" y2="346.2" class="grid"/>
+<text x="56" y="350.2" class="t2 sm" text-anchor="end">0.94</text>
+<line x1="64" y1="314.4" x2="856" y2="314.4" class="grid"/>
+<text x="56" y="318.4" class="t2 sm" text-anchor="end">0.95</text>
+<line x1="64" y1="282.7" x2="856" y2="282.7" class="grid"/>
+<text x="56" y="286.7" class="t2 sm" text-anchor="end">0.96</text>
+<line x1="64" y1="250.9" x2="856" y2="250.9" class="grid"/>
+<text x="56" y="254.9" class="t2 sm" text-anchor="end">0.97</text>
+<line x1="64" y1="219.1" x2="856" y2="219.1" class="grid"/>
+<text x="56" y="223.1" class="t2 sm" text-anchor="end">0.98</text>
+<line x1="64" y1="187.3" x2="856" y2="187.3" class="grid"/>
+<text x="56" y="191.3" class="t2 sm" text-anchor="end">0.99</text>
+<line x1="64" y1="155.6" x2="856" y2="155.6" class="axis"/>
+<text x="56" y="159.6" class="t2 sm" text-anchor="end">1.00</text>
+<line x1="64" y1="123.8" x2="856" y2="123.8" class="grid"/>
+<text x="56" y="127.8" class="t2 sm" text-anchor="end">1.01</text>
+<line x1="64" y1="92.0" x2="856" y2="92.0" class="grid"/>
+<text x="56" y="96.0" class="t2 sm" text-anchor="end">1.02</text>
+<text x="856" y="149.6" class="t2 sm" text-anchor="end">best of five = 1.00</text>
+<line x1="64.0" y1="378" x2="64.0" y2="383" class="axis"/>
+<text x="64.0" y="396" class="t2 sm" text-anchor="middle">1</text>
+<line x1="220.9" y1="378" x2="220.9" y2="383" class="axis"/>
+<text x="220.9" y="396" class="t2 sm" text-anchor="middle">3</text>
+<line x1="293.9" y1="378" x2="293.9" y2="383" class="axis"/>
+<text x="293.9" y="396" class="t2 sm" text-anchor="middle">5</text>
+<line x1="392.9" y1="378" x2="392.9" y2="383" class="axis"/>
+<text x="392.9" y="396" class="t2 sm" text-anchor="middle">10</text>
+<line x1="491.9" y1="378" x2="491.9" y2="383" class="axis"/>
+<text x="491.9" y="396" class="t2 sm" text-anchor="middle">20</text>
+<line x1="622.7" y1="378" x2="622.7" y2="383" class="axis"/>
+<text x="622.7" y="396" class="t2 sm" text-anchor="middle">50</text>
+<line x1="721.7" y1="378" x2="721.7" y2="383" class="axis"/>
+<text x="721.7" y="396" class="t2 sm" text-anchor="middle">100</text>
+<line x1="820.7" y1="378" x2="820.7" y2="383" class="axis"/>
+<text x="820.7" y="396" class="t2 sm" text-anchor="middle">200</text>
+<text x="460" y="420" class="t2 sm" text-anchor="middle">rule size, nodes (log scale)</text>
+<text x="14" y="235" class="t2 sm" text-anchor="middle" transform="rotate(-90 14 235)">mean peak / best of five</text>
+<line x1="64" y1="224.9" x2="856" y2="224.9" stroke="var(--muted)" stroke-dasharray="4 4"/>
+<text x="70" y="218.9" class="t2 sm">rs10 (random search) 0.978</text>
+<circle cx="664.5" cy="254.5" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp00: 67 nodes, mean peak / ref 0.9689</title></circle>
+<circle cx="753.6" cy="236.4" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp01: 125 nodes, mean peak / ref 0.9746</title></circle>
+<circle cx="625.6" cy="354.7" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp02: 51 nodes, mean peak / ref 0.9373</title></circle>
+<circle cx="619.9" cy="313.0" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp03: 49 nodes, mean peak / ref 0.9505</title></circle>
+<circle cx="655.8" cy="262.3" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp04: 63 nodes, mean peak / ref 0.9664</title></circle>
+<circle cx="717.4" cy="206.6" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp05: 97 nodes, mean peak / ref 0.9839</title></circle>
+<circle cx="619.9" cy="226.7" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp06: 49 nodes, mean peak / ref 0.9776</title></circle>
+<circle cx="739.2" cy="315.7" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp07: 113 nodes, mean peak / ref 0.9496</title></circle>
+<circle cx="708.3" cy="314.7" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp08: 91 nodes, mean peak / ref 0.9499</title></circle>
+<circle cx="641.5" cy="221.4" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp09: 57 nodes, mean peak / ref 0.9793</title></circle>
+<circle cx="534.7" cy="179.3" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp10: 27 nodes, mean peak / ref 0.9925</title></circle>
+<circle cx="646.4" cy="287.2" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp11: 59 nodes, mean peak / ref 0.9586</title></circle>
+<circle cx="523.7" cy="284.0" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp12: 25 nodes, mean peak / ref 0.9596</title></circle>
+<circle cx="684.4" cy="291.8" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp13: 77 nodes, mean peak / ref 0.9571</title></circle>
+<circle cx="723.2" cy="236.9" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp14: 101 nodes, mean peak / ref 0.9744</title></circle>
+<circle cx="739.2" cy="258.3" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp15: 113 nodes, mean peak / ref 0.9677</title></circle>
+<circle cx="705.1" cy="313.5" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp16: 89 nodes, mean peak / ref 0.9503</title></circle>
+<circle cx="554.5" cy="277.3" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp17: 31 nodes, mean peak / ref 0.9617</title></circle>
+<circle cx="651.1" cy="244.8" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp18: 61 nodes, mean peak / ref 0.9719</title></circle>
+<circle cx="731.4" cy="250.2" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp19: 107 nodes, mean peak / ref 0.9702</title></circle>
+<circle cx="784.3" cy="216.8" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp20: 155 nodes, mean peak / ref 0.9807</title></circle>
+<circle cx="544.9" cy="248.5" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp21: 29 nodes, mean peak / ref 0.9708</title></circle>
+<circle cx="523.7" cy="293.6" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp22: 25 nodes, mean peak / ref 0.9566</title></circle>
+<circle cx="691.6" cy="296.3" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp23: 81 nodes, mean peak / ref 0.9557</title></circle>
+<circle cx="607.7" cy="344.0" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp24: 45 nodes, mean peak / ref 0.9407</title></circle>
+<circle cx="705.1" cy="275.1" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp25: 89 nodes, mean peak / ref 0.9624</title></circle>
+<circle cx="684.4" cy="218.3" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp26: 77 nodes, mean peak / ref 0.9803</title></circle>
+<circle cx="619.9" cy="290.2" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp27: 49 nodes, mean peak / ref 0.9576</title></circle>
+<circle cx="676.8" cy="288.7" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp28: 73 nodes, mean peak / ref 0.9581</title></circle>
+<circle cx="680.7" cy="290.1" r="5" fill="var(--a0)" stroke="var(--surface)" stroke-width="2"><title>gp29: 75 nodes, mean peak / ref 0.9577</title></circle>
+<circle cx="607.7" cy="277.2" r="5" fill="var(--a1)" stroke="var(--surface)" stroke-width="2"><title>a0.0001r00: 45 nodes, mean peak / ref 0.9617</title></circle>
+<circle cx="511.8" cy="251.2" r="5" fill="var(--a1)" stroke="var(--surface)" stroke-width="2"><title>a0.0001r01: 23 nodes, mean peak / ref 0.9699</title></circle>
+<circle cx="544.9" cy="157.1" r="5" fill="var(--a1)" stroke="var(--surface)" stroke-width="2"><title>a0.0001r02: 29 nodes, mean peak / ref 0.9995</title></circle>
+<circle cx="607.7" cy="230.0" r="5" fill="var(--a1)" stroke="var(--surface)" stroke-width="2"><title>a0.0001r03: 45 nodes, mean peak / ref 0.9766</title></circle>
+<circle cx="544.9" cy="225.0" r="5" fill="var(--a1)" stroke="var(--surface)" stroke-width="2"><title>a0.0001r04: 29 nodes, mean peak / ref 0.9781</title></circle>
+<circle cx="523.7" cy="329.9" r="5" fill="var(--a1)" stroke="var(--surface)" stroke-width="2"><title>a0.0001r05: 25 nodes, mean peak / ref 0.9451</title></circle>
+<circle cx="544.9" cy="253.4" r="5" fill="var(--a1)" stroke="var(--surface)" stroke-width="2"><title>a0.0001r06: 29 nodes, mean peak / ref 0.9692</title></circle>
+<circle cx="594.4" cy="268.6" r="5" fill="var(--a1)" stroke="var(--surface)" stroke-width="2"><title>a0.0001r07: 41 nodes, mean peak / ref 0.9644</title></circle>
+<circle cx="534.7" cy="240.7" r="5" fill="var(--a1)" stroke="var(--surface)" stroke-width="2"><title>a0.0001r08: 27 nodes, mean peak / ref 0.9732</title></circle>
+<circle cx="544.9" cy="221.6" r="5" fill="var(--a1)" stroke="var(--surface)" stroke-width="2"><title>a0.0001r09: 29 nodes, mean peak / ref 0.9792</title></circle>
+<circle cx="377.8" cy="226.7" r="5" fill="var(--a2)" stroke="var(--surface)" stroke-width="2"><title>a0.0003r00: 9 nodes, mean peak / ref 0.9776</title></circle>
+<circle cx="523.7" cy="252.2" r="5" fill="var(--a2)" stroke="var(--surface)" stroke-width="2"><title>a0.0003r01: 25 nodes, mean peak / ref 0.9696</title></circle>
+<circle cx="468.7" cy="145.3" r="5" fill="var(--a2)" stroke="var(--surface)" stroke-width="2"><title>a0.0003r02: 17 nodes, mean peak / ref 1.0032</title></circle>
+<circle cx="544.9" cy="251.3" r="5" fill="var(--a2)" stroke="var(--surface)" stroke-width="2"><title>a0.0003r03: 29 nodes, mean peak / ref 0.9699</title></circle>
+<circle cx="511.8" cy="316.4" r="5" fill="var(--a2)" stroke="var(--surface)" stroke-width="2"><title>a0.0003r04: 23 nodes, mean peak / ref 0.9494</title></circle>
+<circle cx="430.3" cy="216.0" r="5" fill="var(--a2)" stroke="var(--surface)" stroke-width="2"><title>a0.0003r05: 13 nodes, mean peak / ref 0.9810</title></circle>
+<circle cx="511.8" cy="324.1" r="5" fill="var(--a2)" stroke="var(--surface)" stroke-width="2"><title>a0.0003r06: 23 nodes, mean peak / ref 0.9470</title></circle>
+<circle cx="498.8" cy="233.8" r="5" fill="var(--a2)" stroke="var(--surface)" stroke-width="2"><title>a0.0003r07: 21 nodes, mean peak / ref 0.9754</title></circle>
+<circle cx="484.5" cy="260.5" r="5" fill="var(--a2)" stroke="var(--surface)" stroke-width="2"><title>a0.0003r08: 19 nodes, mean peak / ref 0.9670</title></circle>
+<circle cx="511.8" cy="265.9" r="5" fill="var(--a2)" stroke="var(--surface)" stroke-width="2"><title>a0.0003r09: 23 nodes, mean peak / ref 0.9653</title></circle>
+<circle cx="377.8" cy="253.4" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r00: 9 nodes, mean peak / ref 0.9692</title></circle>
+<circle cx="293.9" cy="224.9" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r01: 5 nodes, mean peak / ref 0.9782</title></circle>
+<circle cx="468.7" cy="211.4" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r02: 17 nodes, mean peak / ref 0.9824</title></circle>
+<circle cx="430.3" cy="309.1" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r03: 13 nodes, mean peak / ref 0.9517</title></circle>
+<circle cx="293.9" cy="216.7" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r04: 5 nodes, mean peak / ref 0.9808</title></circle>
+<circle cx="430.3" cy="314.4" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r05: 13 nodes, mean peak / ref 0.9500</title></circle>
+<circle cx="430.3" cy="259.0" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r06: 13 nodes, mean peak / ref 0.9674</title></circle>
+<circle cx="450.8" cy="170.6" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r07: 15 nodes, mean peak / ref 0.9953</title></circle>
+<circle cx="377.8" cy="304.2" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r08: 9 nodes, mean peak / ref 0.9532</title></circle>
+<circle cx="341.9" cy="256.2" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r09: 7 nodes, mean peak / ref 0.9683</title></circle>
+<circle cx="293.9" cy="224.9" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r10: 5 nodes, mean peak / ref 0.9782</title></circle>
+<circle cx="293.9" cy="224.9" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r11: 5 nodes, mean peak / ref 0.9782</title></circle>
+<circle cx="377.8" cy="264.6" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r12: 9 nodes, mean peak / ref 0.9657</title></circle>
+<circle cx="293.9" cy="217.1" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r13: 5 nodes, mean peak / ref 0.9806</title></circle>
+<circle cx="341.9" cy="255.0" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r14: 7 nodes, mean peak / ref 0.9687</title></circle>
+<circle cx="293.9" cy="224.9" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r15: 5 nodes, mean peak / ref 0.9782</title></circle>
+<circle cx="341.9" cy="243.5" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r16: 7 nodes, mean peak / ref 0.9723</title></circle>
+<circle cx="377.8" cy="189.2" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r17: 9 nodes, mean peak / ref 0.9894</title></circle>
+<circle cx="377.8" cy="304.2" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r18: 9 nodes, mean peak / ref 0.9532</title></circle>
+<circle cx="377.8" cy="248.8" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r19: 9 nodes, mean peak / ref 0.9706</title></circle>
+<circle cx="341.9" cy="255.0" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r20: 7 nodes, mean peak / ref 0.9687</title></circle>
+<circle cx="450.8" cy="217.6" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r21: 15 nodes, mean peak / ref 0.9805</title></circle>
+<circle cx="341.9" cy="249.8" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r22: 7 nodes, mean peak / ref 0.9704</title></circle>
+<circle cx="341.9" cy="209.0" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r23: 7 nodes, mean peak / ref 0.9832</title></circle>
+<circle cx="377.8" cy="253.4" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r24: 9 nodes, mean peak / ref 0.9692</title></circle>
+<circle cx="468.7" cy="276.0" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r25: 17 nodes, mean peak / ref 0.9621</title></circle>
+<circle cx="341.9" cy="255.0" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r26: 7 nodes, mean peak / ref 0.9687</title></circle>
+<circle cx="430.3" cy="247.9" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r27: 13 nodes, mean peak / ref 0.9709</title></circle>
+<circle cx="293.9" cy="224.9" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r28: 5 nodes, mean peak / ref 0.9782</title></circle>
+<circle cx="406.5" cy="192.5" r="5" fill="var(--a3)" stroke="var(--surface)" stroke-width="2"><title>a0.001r29: 11 nodes, mean peak / ref 0.9884</title></circle>
+<circle cx="220.9" cy="109.4" r="5" fill="var(--a4)" stroke="var(--surface)" stroke-width="2"><title>a0.003r00: 3 nodes, mean peak / ref 1.0145</title></circle>
+<circle cx="293.9" cy="224.9" r="5" fill="var(--a4)" stroke="var(--surface)" stroke-width="2"><title>a0.003r01: 5 nodes, mean peak / ref 0.9782</title></circle>
+<circle cx="293.9" cy="222.9" r="5" fill="var(--a4)" stroke="var(--surface)" stroke-width="2"><title>a0.003r02: 5 nodes, mean peak / ref 0.9788</title></circle>
+<circle cx="377.8" cy="288.4" r="5" fill="var(--a4)" stroke="var(--surface)" stroke-width="2"><title>a0.003r03: 9 nodes, mean peak / ref 0.9582</title></circle>
+<circle cx="293.9" cy="224.9" r="5" fill="var(--a4)" stroke="var(--surface)" stroke-width="2"><title>a0.003r04: 5 nodes, mean peak / ref 0.9782</title></circle>
+<circle cx="293.9" cy="224.9" r="5" fill="var(--a4)" stroke="var(--surface)" stroke-width="2"><title>a0.003r05: 5 nodes, mean peak / ref 0.9782</title></circle>
+<circle cx="220.9" cy="109.4" r="5" fill="var(--a4)" stroke="var(--surface)" stroke-width="2"><title>a0.003r06: 3 nodes, mean peak / ref 1.0145</title></circle>
+<circle cx="293.9" cy="216.8" r="5" fill="var(--a4)" stroke="var(--surface)" stroke-width="2"><title>a0.003r07: 5 nodes, mean peak / ref 0.9807</title></circle>
+<circle cx="293.9" cy="219.3" r="5" fill="var(--a4)" stroke="var(--surface)" stroke-width="2"><title>a0.003r08: 5 nodes, mean peak / ref 0.9799</title></circle>
+<circle cx="293.9" cy="151.4" r="5" fill="var(--a4)" stroke="var(--surface)" stroke-width="2"><title>a0.003r09: 5 nodes, mean peak / ref 1.0013</title></circle>
+<circle cx="377.8" cy="304.2" r="8.5" fill="none" stroke="var(--text-1)" stroke-width="1.5"/>
+<text x="390.8" y="308.2" class="t1 sm" font-weight="600">GPP 0.953</text>
+<circle cx="739.2" cy="315.7" r="8.5" fill="none" stroke="var(--text-1)" stroke-width="1.5"/>
+<text x="752.2" y="319.7" class="t1 sm" font-weight="600">GP 0.950</text>
+</svg>

@@ -145,3 +145,9 @@ simplify GP: size 113 -> 65, train 0.94274 -> 0.94274 (6.5 s)  (min(min(max(FREE
 par-simplify: wall 8 s
 GPP = a0.001r08 val 0.952462544 train 0.962663942 size 9 (raw 9): (OUT - FREE) / BLEVEL / max(BLEVEL, OUT)
 par-select: wall 0 s
+test: 221 graphs prepared in 13.7 s
+test: done in 15.8 s
+test: 242 graphs prepared in 12.8 s
+test: done in 14.9 s
+par-test: wall 31 s
+par-analyse: wall 7 s
