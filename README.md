@@ -104,7 +104,7 @@ All runs are deterministic: seeds come from names, and every study prints the ma
 | `main` | The thesis code, experiments E0–E8 and the earlier follow-up studies |
 | `feat/evidence-viewer` | A rebuilt Evidence view in the lab |
 | `gp-rules` | The GP-rules study (merged here) |
-| `permutations` | The screen alone (merged here) |
+| `permutations` | The screen alone (local only, not pushed; merged here) |
 | **`followup-studies`** | **This branch: `main` + `gp-rules` + `permutations` + three follow-up studies** |
 
 ## Status and limits
