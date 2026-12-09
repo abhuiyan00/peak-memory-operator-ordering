@@ -15,15 +15,41 @@ pa = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(pa)
 
 
+class Data:
+    """One results CSV: by[config][graph] = rows; H[config][graph] = [closed per seed]; pk = seed-mean peak."""
+
+    def __init__(self, path):
+        self.rows = list(csv.DictReader(open(path, newline="")))
+        self.by = defaultdict(lambda: defaultdict(list))
+        for r in self.rows:
+            self.by[r["config"]][r["instance_id"]].append(r)
+        self.configs = list(dict.fromkeys(r["config"] for r in self.rows))
+        self.graphs = sorted({r["instance_id"] for r in self.rows})
+        self.H = {c: {g: [float(r["closed"]) for r in self.by[c][g]] for g in self.graphs} for c in self.configs}
+        self.pk = {c: {g: mean(float(r["best_peak"]) for r in self.by[c][g]) for g in self.graphs} for c in self.configs}
+
+    def mean_h(self, c):
+        return mean(mean(self.H[c][g]) for g in self.graphs)
+
+    def stat(self, c, key):
+        v = [float(r[key]) for g in self.graphs for r in self.by[c][g] if r.get(key, "-1") not in ("", "-1")]
+        return mean(v) if v else float("nan")
+
+    def contrast(self, a, b):
+        """(d, lo, hi, wins, ties, losses) for mean H(a) - H(b); W/T/L by seed-mean peak over graphs."""
+        lo, hi = pa.boot_diff(self.H[a], self.H[b], self.graphs)
+        w = sum(self.pk[a][g] < self.pk[b][g] for g in self.graphs)
+        t = sum(self.pk[a][g] == self.pk[b][g] for g in self.graphs)
+        return self.mean_h(a) - self.mean_h(b), lo, hi, w, t, len(self.graphs) - w - t
+
+    def contrast_line(self, a, b, width=22):
+        d, lo, hi, w, t, l = self.contrast(a, b)
+        return f"  {a:{width}} vs {b:{width}} {d:+.3f} [{lo:+.3f}, {hi:+.3f}]  {w}/{t}/{l}"
+
+
 def report(path, contrasts, title):
-    rows = list(csv.DictReader(open(path, newline="")))
-    by = defaultdict(lambda: defaultdict(list))
-    for r in rows:
-        by[r["config"]][r["instance_id"]].append(r)
-    configs = list(dict.fromkeys(r["config"] for r in rows))
-    graphs = sorted({r["instance_id"] for r in rows})
-    H = {c: {g: [float(r["closed"]) for r in by[c][g]] for g in graphs} for c in configs}
-    pk = {c: {g: mean(float(r["best_peak"]) for r in by[c][g]) for g in graphs} for c in configs}
+    D = Data(path)
+    rows, by, configs, graphs, H, pk = D.rows, D.by, D.configs, D.graphs, D.H, D.pk
 
     def m(c, key):
         v = [float(r[key]) for g in graphs for r in by[c][g] if r.get(key, "-1") not in ("", "-1")]

@@ -15,14 +15,17 @@
 // ---------------------------------------------------------------- linkage sources
 // U single ops; S graph distance; L learned (pGOMEA); O size product over unordered pairs (static);
 // Op share of sampled random orders in which both tensors are live at the peak step; Opu the same over unordered
-// pairs only; Od the same as Opu, measured in the current population each generation. R* = the same tree with op
-// labels permuted (size-matched random control).
-enum class Link { U, S, RS, L, R, O, RO, Op, ROp, Opu, ROpu, Od, ROd };
+// pairs only; Od the same as Opu, measured in the current population each generation. Added after the mechanism check
+// (studies/overlap-linkage, res/mech.csv): Su graph distance over unordered pairs only; Un 1 for every unordered pair
+// (the mask alone, ties broken at random by UPGMA). R* = the same tree with op labels permuted (size-matched random control).
+enum class Link { U, S, RS, L, R, O, RO, Op, ROp, Opu, ROpu, Od, ROd, Su, RSu, Un, RUn };
 inline const char* link_name(Link k) {
-    static const char* n[] = {"U", "S", "RS", "L", "R", "O", "RO", "Op", "ROp", "Opu", "ROpu", "Od", "ROd"};
+    static const char* n[] = {"U", "S", "RS", "L", "R", "O", "RO", "Op", "ROp", "Opu", "ROpu", "Od", "ROd", "Su", "RSu", "Un", "RUn"};
     return n[int(k)];
 }
-inline bool link_random(Link k) { return k == Link::RS || k == Link::R || k == Link::RO || k == Link::ROp || k == Link::ROpu || k == Link::ROd; }
+inline bool link_random(Link k) {
+    return k == Link::RS || k == Link::R || k == Link::RO || k == Link::ROp || k == Link::ROpu || k == Link::ROd || k == Link::RSu || k == Link::RUn;
+}
 inline bool link_dynamic(Link k) { return k == Link::L || k == Link::R || k == Link::Od || k == Link::ROd; }
 
 using CharMat = std::vector<std::vector<char>>;
@@ -42,6 +45,13 @@ inline Matrix sim_overlap_static(const Graph& g, const CharMat& cmp) {
         for (size_t j = 0; j < n; ++j)
             if (i != j && !cmp[i][j]) { s[i][j] = double(g.size[i]) * double(g.size[j]); mx = std::max(mx, s[i][j]); }
     if (mx > 0) for (auto& r : s) for (double& x : r) x /= mx;
+    return s;
+}
+// Su (structural = true): graph-distance similarity with comparable pairs set to 0; Un: 1 for every unordered pair.
+inline Matrix sim_unordered(const Graph& g, const CharMat& cmp, bool structural) {
+    Matrix s = structural ? dependency_structural(g) : Matrix(size_t(g.n), std::vector<double>(size_t(g.n), 1.0));
+    for (size_t i = 0; i < s.size(); ++i)
+        for (size_t j = 0; j < s.size(); ++j) if (i == j || cmp[i][j]) s[i][j] = 0;
     return s;
 }
 // Tensors live during step t of `order` (as in simulate: produced at or before t, and freed after a step >= t,
@@ -98,11 +108,14 @@ inline void link_build_static(LinkCtx& lk, Eval& e, Rng& rng, const Graph& g) {
     if (lk.built) return;
     lk.built = true;
     const Link k = lk.cfg.kind;
-    if (k == Link::O || k == Link::RO || k == Link::Opu || k == Link::ROpu || k == Link::Od || k == Link::ROd) lk.cmp = comparable_pairs(g);
+    if (k == Link::O || k == Link::RO || k == Link::Opu || k == Link::ROpu || k == Link::Od || k == Link::ROd || k == Link::Su || k == Link::RSu ||
+        k == Link::Un || k == Link::RUn)
+        lk.cmp = comparable_pairs(g);
     if (k == Link::U) { for (int v = 0; v < g.n; ++v) lk.fixed.push_back({v}); return; }
     Matrix sim;
     if (k == Link::S || k == Link::RS) sim = dependency_structural(g);
     else if (k == Link::O || k == Link::RO) sim = sim_overlap_static(g, lk.cmp);
+    else if (k == Link::Su || k == Link::RSu || k == Link::Un || k == Link::RUn) sim = sim_unordered(g, lk.cmp, k == Link::Su || k == Link::RSu);
     else if (k == Link::Op || k == Link::ROp || k == Link::Opu || k == Link::ROpu) {
         std::vector<std::vector<int>> sample;
         for (int s = 0; s < lk.cfg.samples && !e.done(); ++s) { sample.push_back(random_order(g, rng)); e.ev(sample.back()); }
