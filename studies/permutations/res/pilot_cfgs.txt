@@ -1,0 +1,9 @@
+gakeys.peak.wr.s0
+gappx.peak.w0.s0
+gapx.peak.w0.s0
+brkga.peak.w0.s0
+gomL+px.lexi.wr.s0
+gomS.peak.w0.s0
+lns.peak.wr.s5
+ls.lexi.w0.s0
+ref.beam

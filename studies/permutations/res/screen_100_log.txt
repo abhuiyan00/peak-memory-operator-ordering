@@ -1,0 +1,16 @@
+graphs ready in 1.0 s; 303 configs x 8 graphs x 3 seeds at 100 evals/op
+  500 / 7224 runs, 47 s
+  1000 / 7224 runs, 97 s
+  1500 / 7224 runs, 146 s
+  2000 / 7224 runs, 184 s
+  2500 / 7224 runs, 216 s
+  3000 / 7224 runs, 241 s
+  3500 / 7224 runs, 272 s
+  4000 / 7224 runs, 287 s
+  4500 / 7224 runs, 297 s
+  5000 / 7224 runs, 309 s
+  5500 / 7224 runs, 319 s
+  6000 / 7224 runs, 331 s
+  6500 / 7224 runs, 341 s
+  7000 / 7224 runs, 352 s
+done: 7224 runs in 356.9 s

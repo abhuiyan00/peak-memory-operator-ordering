@@ -1,0 +1,144 @@
+30 configs, 8 graphs, 720 runs, evals/op ['1000']. Base = gakeys.peak.wr.s0.
+H = headroom closed against the certified bound (1 = proved optimal, 0 = best of five). W/T/L = graphs where the config's seed-mean peak is lower / equal / higher than the base's.
+
+=== Top 30 ===
+  # config                    mean H  med H  min H   gap%   rank   W/T/L   gens arena/pk
+  1 gakeys.sum.wr.s6           0.923  0.963  0.742   4.25    8.2   4/2/2   6772    1.084
+  2 gakeys.sum.wp.s0           0.889  0.973  0.481   6.38    9.9   2/3/3   7257    1.075
+  3 brkga.sum.wp.s0            0.887  0.958  0.515   6.51   10.9   4/3/1   5622    1.090
+  4 brkga.lexi.wr.s6           0.886  0.882  0.770   5.98   13.9   2/2/4   5472    1.076
+  5 gakeys.lexi.wr.s5          0.885  0.963  0.476   6.61   10.9   2/3/3   8200    1.080
+  6 gakeys.lexi.w0.s0          0.884  0.963  0.526   6.43   12.3   4/2/2  10457    1.091
+  7 gakeys.sum.w0.s6           0.884  0.925  0.589   6.45   11.4   4/3/1   7671    1.081
+  8 gakeys.sum.wr.s0           0.878  0.947  0.469   7.03   13.0   2/3/3   6618    1.081
+  9 gakeys.lexi.w0.s6          0.878  0.932  0.607   6.87   13.8   3/2/3  10469    1.078
+ 10 gakeys.lexi.w0.s5          0.875  0.951  0.474   7.06   12.9   3/3/2  10246    1.084
+ 11 gakeys.lexi.wr.s0          0.875  0.946  0.476   7.19   14.1   2/3/3   7918    1.091
+ 12 gomS.sum.wp.s6             0.874  0.887  0.668   6.82   12.2   3/2/3     14    1.075
+ 13 gakeys.sum.wp.s6           0.870  0.896  0.672   6.58   12.1   2/3/3   7201    1.074
+ 14 brkga.lexi.wr.s5           0.867  0.901  0.493   7.84   13.2   3/2/3   5425    1.079
+ 15 gakeys.peak.wr.s0          0.865  0.904  0.512   7.53   12.1   0/8/0   4521    1.105
+ 16 lns.peak.wr.s6             0.864  0.849  0.751   7.13   15.4   1/2/5     -1    1.087
+ 17 brkga.lexi.wr.s0           0.863  0.931  0.469   8.23   12.6   3/3/2   5396    1.089
+ 18 gakeys.lexi.wp.s0          0.862  0.942  0.469   7.69   14.6   2/3/3   9541    1.091
+ 19 gomL+px.lexi.wp.s6         0.853  0.864  0.600   8.12   15.9   1/2/5     15    1.076
+ 20 gomL.lexi.w0.s6            0.851  0.859  0.663   7.96   16.9   1/2/5     15    1.070
+ 21 gomS+px.sum.wp.s6          0.851  0.877  0.579   8.26   15.4   3/2/3     13    1.076
+ 22 ref.beam                   0.843  0.919  0.454   8.32   16.9   2/2/4     -1    1.056
+ 23 gomR.sum.wr.s6             0.831  0.815  0.679   9.01   17.9   1/2/5     14    1.080
+ 24 gomR+px.lexi.wp.s6         0.816  0.798  0.591  10.00   19.5   1/2/5     14    1.081
+ 25 ls.lexi.w0.s6              0.813  0.821  0.540  10.15   20.8   2/1/5     -1    1.075
+ 26 gapx.sum.wr.s6             0.799  0.799  0.508   8.72   17.8   1/1/6  12833    1.074
+ 27 gappx.lexi.wr.s6           0.798  0.818  0.429   9.23   18.0   1/1/6   7456    1.085
+ 28 brkga.peak.w0.s0           0.758  0.835  0.395  12.29   25.3   0/0/8   5768    1.115
+ 29 ref.random                 0.430  0.297  0.153  29.86   27.2   0/1/7     -1    1.091
+ 30 ref.greedyms               0.124  0.114 -0.288  40.69   29.9   0/0/8     -1    1.044
+
+=== Bottom 10 ===
+  # config                    mean H  med H  min H   gap%   rank   W/T/L   gens arena/pk
+ 21 gomS+px.sum.wp.s6          0.851  0.877  0.579   8.26   15.4   3/2/3     13    1.076
+ 22 ref.beam                   0.843  0.919  0.454   8.32   16.9   2/2/4     -1    1.056
+ 23 gomR.sum.wr.s6             0.831  0.815  0.679   9.01   17.9   1/2/5     14    1.080
+ 24 gomR+px.lexi.wp.s6         0.816  0.798  0.591  10.00   19.5   1/2/5     14    1.081
+ 25 ls.lexi.w0.s6              0.813  0.821  0.540  10.15   20.8   2/1/5     -1    1.075
+ 26 gapx.sum.wr.s6             0.799  0.799  0.508   8.72   17.8   1/1/6  12833    1.074
+ 27 gappx.lexi.wr.s6           0.798  0.818  0.429   9.23   18.0   1/1/6   7456    1.085
+ 28 brkga.peak.w0.s0           0.758  0.835  0.395  12.29   25.3   0/0/8   5768    1.115
+ 29 ref.random                 0.430  0.297  0.153  29.86   27.2   0/1/7     -1    1.091
+ 30 ref.greedyms               0.124  0.114 -0.288  40.69   29.9   0/0/8     -1    1.044
+
+=== Best config per engine ===
+  # config                    mean H  med H  min H   gap%   rank   W/T/L   gens arena/pk
+  1 gakeys.sum.wr.s6           0.923  0.963  0.742   4.25    8.2   4/2/2   6772    1.084
+  3 brkga.sum.wp.s0            0.887  0.958  0.515   6.51   10.9   4/3/1   5622    1.090
+ 12 gomS.sum.wp.s6             0.874  0.887  0.668   6.82   12.2   3/2/3     14    1.075
+ 16 lns.peak.wr.s6             0.864  0.849  0.751   7.13   15.4   1/2/5     -1    1.087
+ 19 gomL+px.lexi.wp.s6         0.853  0.864  0.600   8.12   15.9   1/2/5     15    1.076
+ 20 gomL.lexi.w0.s6            0.851  0.859  0.663   7.96   16.9   1/2/5     15    1.070
+ 21 gomS+px.sum.wp.s6          0.851  0.877  0.579   8.26   15.4   3/2/3     13    1.076
+ 22 ref.beam                   0.843  0.919  0.454   8.32   16.9   2/2/4     -1    1.056
+ 23 gomR.sum.wr.s6             0.831  0.815  0.679   9.01   17.9   1/2/5     14    1.080
+ 24 gomR+px.lexi.wp.s6         0.816  0.798  0.591  10.00   19.5   1/2/5     14    1.081
+ 25 ls.lexi.w0.s6              0.813  0.821  0.540  10.15   20.8   2/1/5     -1    1.075
+ 26 gapx.sum.wr.s6             0.799  0.799  0.508   8.72   17.8   1/1/6  12833    1.074
+ 27 gappx.lexi.wr.s6           0.798  0.818  0.429   9.23   18.0   1/1/6   7456    1.085
+ 29 ref.random                 0.430  0.297  0.153  29.86   27.2   0/1/7     -1    1.091
+ 30 ref.greedyms               0.124  0.114 -0.288  40.69   29.9   0/0/8     -1    1.044
+
+=== Main effects (mean H over all configs with that level; the factorial engines only) ===
+  engine   gakeys 0.881 (best 0.923, n=12)  gomS 0.874 (best 0.874, n=1)  lns 0.864 (best 0.864, n=1)  gomL+px 0.853 (best 0.853, n=1)  brkga 0.852 (best 0.887, n=5)  gomL 0.851 (best 0.851, n=1)  gomS+px 0.851 (best 0.851, n=1)  gomR 0.831 (best 0.831, n=1)  gomR+px 0.816 (best 0.816, n=1)  ls 0.813 (best 0.813, n=1)  gapx 0.799 (best 0.799, n=1)  gappx 0.798 (best 0.798, n=1)
+  fitness  sum 0.868 (best 0.923, n=10)  lexi 0.858 (best 0.886, n=14)  peak 0.829 (best 0.865, n=3)
+  window   wp 0.863 (best 0.889, n=8)  wr 0.861 (best 0.923, n=12)  w0 0.849 (best 0.884, n=7)
+  seed     s5 0.876 (best 0.885, n=3)  s0 0.862 (best 0.889, n=9)  s6 0.853 (best 0.923, n=15)
+
+=== Two-way: engine x window (mean H) ===
+  engine          w0      wr      wp
+  gakeys       0.880   0.885   0.873
+  gomS             -       -   0.874
+  lns              -   0.864       -
+  gomL+px          -       -   0.853
+  brkga        0.758   0.872   0.887
+  gomL         0.851       -       -
+  gomS+px          -       -   0.851
+  gomR             -   0.831       -
+  gomR+px          -       -   0.816
+  ls           0.813       -       -
+  gapx             -   0.799       -
+  gappx            -   0.798       -
+
+=== Two-way: engine x seed (mean H) ===
+  engine          s0      s5      s6
+  gakeys       0.875   0.880   0.888
+  gomS             -       -   0.874
+  lns              -       -   0.864
+  gomL+px          -       -   0.853
+  brkga        0.836   0.867   0.886
+  gomL             -       -   0.851
+  gomS+px          -       -   0.851
+  gomR             -       -   0.831
+  gomR+px          -       -   0.816
+  ls               -       -   0.813
+  gapx             -       -   0.799
+  gappx            -       -   0.798
+
+=== Two-way: engine x fitness (mean H) ===
+  engine        peak    lexi     sum
+  gakeys       0.865   0.876   0.889
+  gomS             -       -   0.874
+  lns          0.864       -       -
+  gomL+px          -   0.853       -
+  brkga        0.758   0.872   0.887
+  gomL             -   0.851       -
+  gomS+px          -       -   0.851
+  gomR             -       -   0.831
+  gomR+px          -   0.816       -
+  ls               -   0.813       -
+  gapx             -       -   0.799
+  gappx            -   0.798       -
+
+
+=== Top 15 against the base: mean H difference, 95 % two-level bootstrap interval (8 graphs; exploratory) ===
+  gakeys.sum.wr.s6         +0.058 [+0.008, +0.127]  W/T/L 4/2/2
+  gakeys.sum.wp.s0         +0.024 [-0.017, +0.073]  W/T/L 2/3/3
+  brkga.sum.wp.s0          +0.023 [-0.019, +0.071]  W/T/L 4/3/1
+  brkga.lexi.wr.s6         +0.021 [-0.073, +0.128]  W/T/L 2/2/4
+  gakeys.lexi.wr.s5        +0.020 [-0.016, +0.064]  W/T/L 2/3/3
+  gakeys.lexi.w0.s0        +0.019 [-0.028, +0.068]  W/T/L 4/2/2
+  gakeys.sum.w0.s6         +0.019 [-0.012, +0.065]  W/T/L 4/3/1
+  gakeys.sum.wr.s0         +0.013 [-0.027, +0.060]  W/T/L 2/3/3
+  gakeys.lexi.w0.s6        +0.013 [-0.048, +0.079]  W/T/L 3/2/3
+  gakeys.lexi.w0.s5        +0.011 [-0.034, +0.059]  W/T/L 3/3/2
+  gakeys.lexi.wr.s0        +0.010 [-0.029, +0.058]  W/T/L 2/3/3
+  gomS.sum.wp.s6           +0.009 [-0.045, +0.065]  W/T/L 3/2/3
+  gakeys.sum.wp.s6         +0.005 [-0.080, +0.089]  W/T/L 2/3/3
+  brkga.lexi.wr.s5         +0.002 [-0.051, +0.058]  W/T/L 3/2/3
+
+=== Per graph: best config and its seed-mean peak (ref / GPP / lb_trap) ===
+  pumpkin-n200-skewed-p00      ref   138 gpp   139 lb   131  best    131.0 by gakeys.lexi.w0.s5  (base 131.0)
+  pumpkin-n200-uniform-p00     ref    30 gpp    26 lb    24  best     24.0 by gakeys.lexi.w0.s5  (base 24.0)
+  randwire-n100-skewed-p00     ref   797 gpp   609 lb   480  best    492.0 by gakeys.lexi.w0.s5  (base 492.0)
+  randwire-n100-skewed-p01     ref   782 gpp   663 lb   518  best    527.0 by gakeys.sum.wr.s6  (base 536.7)
+  randwire-n100-uniform-p00    ref   218 gpp   202 lb   159  best    159.0 by gakeys.sum.wp.s0  (base 167.3)
+  randwire-n100-uniform-p01    ref   222 gpp   187 lb   161  best    173.0 by brkga.sum.wp.s0  (base 174.7)
+  randwire-n200-skewed-p00     ref  1448 gpp  1377 lb   867  best    876.0 by gakeys.sum.wp.s0  (base 937.3)
+  randwire-n200-uniform-p00    ref   487 gpp   426 lb   293  best    318.7 by lns.peak.wr.s6  (base 387.7)
