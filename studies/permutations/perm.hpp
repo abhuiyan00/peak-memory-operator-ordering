@@ -237,9 +237,9 @@ inline std::string one_run(const Cfg& c, const GInst& G, i64 evals_per_op, int s
     double closed = in.ref > in.lb_trap ? double(in.ref - e.best) / double(in.ref - in.lb_trap) : 1.0;
     int arena = arena_plan(in.g, e.best_order).size;
     char buf[512];
-    std::snprintf(buf, sizeof buf, "%s,%s,%s,%s,%s,%lld,%s,%s,%d,%d,%d,%d,%d,%d,%.3f,%.4f,%.4f,%.3f,%.0f,%.0f,%.0f,%d,%.0f", c.name.c_str(), c.engine.c_str(),
+    std::snprintf(buf, sizeof buf, "%s,%s,%s,%s,%s,%lld,%s,%s,%d,%d,%d,%d,%d,%d,%.3f,%.4f,%.4f,%.3f,%.0f,%.0f,%.0f,%d,%.0f,%.0f,%.0f", c.name.c_str(), c.engine.c_str(),
                   c.fit.c_str(), c.win.c_str(), c.seed.c_str(), evals_per_op, in.id.c_str(), in.family.c_str(), in.n, seed, in.ref, G.gpp_peak, in.lb_trap,
-                  e.best, gap, closed, budget ? double(e.steps_at_best) / double(budget) : 0.0, dt, stat("generations"), stat("lns_calls"), stat("lns_gains"), arena, stat("proved_opt"));
+                  e.best, gap, closed, budget ? double(e.steps_at_best) / double(budget) : 0.0, dt, stat("generations"), stat("lns_calls"), stat("lns_gains"), arena, stat("proved_opt"), stat("pops"), stat("max_pop"));
     return buf;
 }
 
@@ -282,7 +282,7 @@ inline void run_grid(const std::vector<Cfg>& cfgs, const std::vector<GInst>& gs,
         if (f % 500 == 0) std::fprintf(stderr, "  %d / %zu runs, %.0f s\n", f, tasks.size(), secs_since(t0));
     }
     Csv csv(out, "config,engine,fit,win,seed_mode,evals_per_op,instance_id,family,n,seed,ref,gpp,lb_trap,best_peak,gap_pct,closed,best_at_share,time_s,"
-                 "generations,lns_calls,lns_gains,arena,proved_opt");
+                 "generations,lns_calls,lns_gains,arena,proved_opt,pops,max_pop");
     for (const auto& r : rows) csv.row("%s", r.c_str());
     std::fprintf(stderr, "done: %zu runs in %.1f s\n", rows.size(), secs_since(t0));
 }
