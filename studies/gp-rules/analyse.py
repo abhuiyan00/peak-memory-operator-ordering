@@ -1,6 +1,8 @@
 # GP rules study: rule selection, confirmatory contrasts P1 / P2 and the exploratory tables. Stdlib only.
 # usage (from anywhere): python analyse.py select    -> res/rules.txt from the 30 + 30 run-bests (validation fitness)
 #                        python analyse.py           -> prints the analysis and writes res/summary.txt
+#                        python analyse.py select-parsimony -> res/parsimony/rules.txt (PREREGISTRATION-parsimony.md)
+#                        python analyse.py parsimony -> parsimony follow-up: res/parsimony/summary.txt, tradeoff.csv
 #                        python analyse.py selftest  -> checks the statistics helpers
 # Statistics follow PREREGISTRATION.md; Wilcoxon / Hodges-Lehmann / quantile are copied from studies/leximax-confirm/analyse.py.
 import collections, csv, glob, itertools, math, os, random, re, statistics as st, sys
@@ -22,10 +24,10 @@ def runs(kind):
     return sorted(out, key=lambda r: int(r["run"]))
 
 
-def pick(rs):  # smallest validation fitness; ties within 1e-12: smaller tree, then lower run
+def pick(rs, alpha=0.0):  # smallest validation fitness + alpha * size; ties within 1e-12: smaller tree, then lower run
     best = None
     for r in rs:
-        k = (float(r["val_fit"]), int(r["size"]), int(r["run"]))
+        k = (float(r["val_fit"]) + alpha * int(r["size"]), int(r["size"]), int(r["run"]))
         if best is None or k[0] < best[0][0] - 1e-12 or (abs(k[0] - best[0][0]) <= 1e-12 and k[1:] < best[0][1:]):
             best = (k, r)
     return best[1]
@@ -128,9 +130,7 @@ def h(peak, g):
     return (ref - peak) / (ref - low)
 
 
-def main():
-    L = []
-    T = os.path.join(RES, "test")
+def load_test(T):
     graphs = {r["instance_id"]: r for r in rows(os.path.join(T, "test_graphs.csv"))}
     peaks = collections.defaultdict(dict)
     us = collections.defaultdict(dict)
@@ -140,13 +140,21 @@ def main():
     sel = sorted(i for i, g in graphs.items() if g["selected"] == "1")
     rej = sorted(i for i, g in graphs.items() if g["selected"] == "0" and g["family"] != "real")
     real = sorted(i for i, g in graphs.items() if g["family"] == "real")
-
-    # integrity: delta rule == greedy_delta; ref = best of five; freshness
+    # integrity: delta rule == greedy_delta; ref = best of five; no peak below the lower reference
     for i, g in graphs.items():
         p = peaks[i]
         assert p["delta"] == p["greedy_delta"], i
         assert int(g["ref"]) == min(p[x] for x in HEUR[:5]), i
         assert int(g["low"]) <= min(p.values()), i
+    return graphs, peaks, us, sel, rej, real
+
+
+def main():
+    L = []
+    T = os.path.join(RES, "test")
+    graphs, peaks, us, sel, rej, real = load_test(T)
+
+    # freshness
     old = {r["graph_hash"] for r in rows(os.path.join(PROJECT, "results", "instances.csv"))}
     lex = {r["graph_hash"] for r in rows(os.path.join(PROJECT, "studies", "leximax-confirm", "res", "fresh_graphs.csv"))}
     trv = {r["graph_hash"] for f in ("train_graphs.csv", "val_graphs.csv") for r in rows(os.path.join(RES, "evolve", f))}
@@ -264,6 +272,168 @@ def main():
     open(os.path.join(RES, "summary.txt"), "w", newline="\n").write(text + "\n")
 
 
+# ---------------------------------------------------------------- parsimony follow-up (PREREGISTRATION-parsimony.md)
+PAR = os.path.join(RES, "parsimony")
+ALPHA, MARGIN, READABLE = 0.001, 0.01, 15
+SWEEP = ["0.0001", "0.0003", "0.001", "0.003"]  # file tags (%g); 0.001 is the confirmatory arm with 30 runs
+
+
+def pruns(a):
+    out = [r for f in sorted(glob.glob(os.path.join(PAR, "evolve", f"runs_gpp_a{a}_*.csv"))) for r in rows(f)]
+    n = 30 if a == "0.001" else 10
+    assert sorted(int(r["run"]) for r in out) == list(range(n)), (a, n)
+    return sorted(out, key=lambda r: int(r["run"]))
+
+
+def old_rules():
+    return dict(x.split(" ", 1) for x in open(os.path.join(RES, "rules.txt")).read().splitlines() if x and not x.startswith("#"))
+
+
+def select_parsimony():
+    g, old = pick(pruns("0.001"), ALPHA), old_rules()
+    gps = next(x for x in open(os.path.join(PAR, "gp_simplified.txt")).read().splitlines() if x.startswith("GPs "))
+    with open(os.path.join(PAR, "rules.txt"), "w", newline="\n") as f:
+        f.write("# label prefix-rule. GPP: GP with parsimony pressure (alpha 0.001), chosen by validation fitness + alpha * size\n")
+        f.write(f"# GPP = a0.001r{int(g['run']):02d} (val {g['val_fit']}, size {g['size']}); GP, RS, rs10, gpNN: frozen in res/rules.txt; "
+                "GPs = GP simplified; aXrNN: every parsimony run-best; delta = greedy_delta (check)\n")
+        f.write(f"GPP {g['rule']}\nGP {old['GP']}\n{gps}\nRS {old['RS']}\nrs10 {old['rs10']}\ndelta SUB OUT FREE\n")
+        for a in SWEEP:
+            for x in pruns(a):
+                f.write(f"a{a}r{int(x['run']):02d} {x['rule']}\n")
+        for r in range(30):
+            f.write(f"gp{r:02d} {old[f'gp{r:02d}']}\n")
+    print(f"GPP = a0.001r{int(g['run']):02d} val {g['val_fit']} train {g['train_fit']} size {g['size']} (raw {g['raw_size']}): {g['infix']}")
+
+
+def noninferior(lo, hi, p_holm):  # d = (peak(GP) - peak(GPP)) / ref; GPP may lose at most MARGIN
+    if lo > -MARGIN and p_holm < 0.05:
+        return "non-inferior"
+    if hi < -MARGIN:
+        return "inferior"
+    return "inconclusive"
+
+
+def parsimony():
+    L = []
+    graphs, peaks, us, sel, rej, real = load_test(os.path.join(PAR, "test2"))
+    seen = {r["graph_hash"] for r in rows(os.path.join(PROJECT, "results", "instances.csv"))}
+    seen |= {r["graph_hash"] for r in rows(os.path.join(PROJECT, "studies", "leximax-confirm", "res", "fresh_graphs.csv"))}
+    seen |= {r["graph_hash"] for f in ("train_graphs.csv", "val_graphs.csv") for r in rows(os.path.join(RES, "evolve", f))}
+    seen |= {r["graph_hash"] for r in rows(os.path.join(RES, "test", "test_graphs.csv")) if r["family"] != "real"}
+    clash = [i for i, g in graphs.items() if g["family"] != "real" and g["graph_hash"] in seen]
+    assert not clash
+    cells = collections.Counter(graphs[i]["cell"] for i in sel)
+    short = sorted(c for c in {g["cell"] for g in graphs.values() if g["family"] != "real"} if cells[c] < 4)
+    L.append(f"test set 2 (master 20261210): {len(sel) + len(rej)} candidates, {len(sel)} selected, {len(rej)} rejected (no headroom), {len(real)} real networks")
+    L.append(f"freshness: hash clashes with results/instances.csv, leximax fresh graphs, training, validation or test set 1: {len(clash)}")
+    L.append(f"cells with fewer than 4 selected graphs: {', '.join(f'{c} ({cells[c]})' for c in short) or 'none'}")
+    L.append(f"lower reference: exact optimum on {sum(graphs[i]['low_exact'] == '1' for i in sel)} of {len(sel)} selected graphs, lb_trap on the rest")
+    H = {m: [h(peaks[i][m], graphs[i]) for i in sel] for m in peaks[sel[0]]}
+    Q = {m: [peaks[i][m] / int(graphs[i]["ref"]) for i in sel] for m in peaks[sel[0]]}
+    rules = open(os.path.join(PAR, "rules.txt")).read()
+    L.append("\n" + "\n".join(x for x in rules.splitlines() if x.startswith("#")))
+    runs1 = pruns("0.001")
+    g = pick(runs1, ALPHA)
+    L.append(f"\nGPP: {g['infix']}")
+    L.append(f"  size {g['size']} after simplification (raw {g['raw_size']}), depth {g['depth']}; training fitness {float(g['train_fit']):.5f}, "
+             f"validation {float(g['val_fit']):.5f}; readability target (at most {READABLE} nodes): {'met' if int(g['size']) <= READABLE else 'MISSED'}")
+
+    # ---- confirmatory (Holm over two)
+    d1 = [round(x, 9) for x in H["GPP"]]
+    d2 = [round(a - b, 9) for a, b in zip(Q["GP"], Q["GPP"])]
+    lo1, hi1 = bootstrap_mean(d1)
+    lo2, hi2 = bootstrap_mean(d2)
+    w1, p1, pn1 = wilcoxon_greater(d1)
+    w2, p2, pn2 = wilcoxon_greater([round(x + MARGIN, 9) for x in d2])
+    ph = holm([p1, p2])
+    for label, d, lo, hi, w, p, pn, q, v in (
+            ("Q1: H(GPP) > 0 (the readable rule beats the best of five)", d1, lo1, hi1, w1, p1, pn1, ph[0], verdict(lo1, hi1, ph[0])),
+            (f"Q2: (peak(GP) - peak(GPP)) / ref > -{MARGIN} (readable rule non-inferior to the 113-node GP rule)", d2, lo2, hi2, w2, p2, pn2, ph[1],
+             noninferior(lo2, hi2, ph[1]))):
+        L.append(f"\n=== {label} ===")
+        L.append(f"graphs {len(d)}; mean d {st.mean(d):+.4f}, median {st.median(d):+.4f}, Hodges-Lehmann {hodges_lehmann(d):+.4f}, "
+                 f"95% bootstrap [{lo:+.4f}, {hi:+.4f}]")
+        L.append(f"win/tie/loss {sum(x > 0 for x in d)}/{sum(x == 0 for x in d)}/{sum(x < 0 for x in d)}; "
+                 f"Wilcoxon W+ = {w:g}, exact p = {p:.3g} (normal approx {pn:.3g}), Holm p = {q:.3g}")
+        L.append(f"VERDICT: {v}")
+
+    # ---- exploratory
+    L.append("\n=== Exploratory ===")
+    L.append("X1. by method on test set 2 (selected graphs): mean / median peak / ref, mean H, share H > 0, nodes")
+    size = {"greedy_delta": 3}
+    for x in rules.splitlines():
+        if x and not x.startswith("#"):
+            lab, pre = x.split(" ", 1)
+            size[lab] = len(pre.split())
+    for m in ["GPP", "GP", "GPs", "RS", "rs10", "greedy_delta"]:
+        L.append(f"  {m:13s} peak/ref mean {st.mean(Q[m]):.4f} median {st.median(Q[m]):.4f}  H mean {st.mean(H[m]):+.3f} median {st.median(H[m]):+.3f}  "
+                 f"H>0 {sum(x > 0 for x in H[m]) / len(sel):.2f}  nodes {size.get(m, '-')}")
+    q6 = [min(peaks[i]["GPP"], int(graphs[i]["ref"])) / int(graphs[i]["ref"]) for i in sel]
+    L.append(f"  best of six (five + GPP) peak/ref mean {st.mean(q6):.4f}; graphs improved {sum(x < 1 for x in q6)} of {len(sel)}")
+    for a, b in (("GPP", "rs10"), ("GPP", "GPs"), ("GPP", "greedy_delta")):
+        dh = [round(x - y, 9) for x, y in zip(H[a], H[b])]
+        dq = [round(y - x, 9) for x, y in zip(Q[a], Q[b])]
+        lo, hi = bootstrap_mean(dq)
+        L.append(f"X2. {a} - {b}: (peak {b} - peak {a}) / ref mean {st.mean(dq):+.4f} [{lo:+.4f}, {hi:+.4f}]; H diff mean {st.mean(dh):+.3f}; "
+                 f"W/T/L {sum(x > 0 for x in dq)}/{sum(x == 0 for x in dq)}/{sum(x < 0 for x in dq)}")
+    lo, hi = bootstrap_mean([round(x, 9) for x in H["GP"]])
+    L.append(f"X3. replication of P1 (GP, frozen 2026-12-09) on test set 2: mean H {st.mean(H['GP']):+.3f} [{lo:+.3f}, {hi:+.3f}], "
+             f"W/T/L {sum(x > 0 for x in H['GP'])}/{sum(x == 0 for x in H['GP'])}/{sum(x < 0 for x in H['GP'])}, mean peak/ref {st.mean(Q['GP']):.4f}")
+    L.append(f"X4. simplification alone: GP {size['GP']} nodes -> GPs {size['GPs']} nodes (training fitness kept); "
+             f"test peak/ref {st.mean(Q['GP']):.4f} -> {st.mean(Q['GPs']):.4f}")
+    L.append("X5. GPP by size and family: mean H [95% bootstrap] | mean peak/ref | share below / above ref")
+    for key in ("n", "family"):
+        for v in sorted({graphs[i][key] for i in sel}, key=lambda x: (len(x), x)):
+            k = [j for j, i in enumerate(sel) if graphs[i][key] == v]
+            hg = [H["GPP"][j] for j in k]
+            lo, hi = bootstrap_mean(hg)
+            L.append(f"  {key}={v:9s} graphs {len(k):3d}  H {st.mean(hg):+.3f} [{lo:+.3f}, {hi:+.3f}]  peak/ref {st.mean(Q['GPP'][j] for j in k):.4f}  "
+                     f"below {sum(x > 0 for x in hg) / len(k):.2f} above {sum(x < 0 for x in hg) / len(k):.2f}")
+    worse = [i for i in rej if peaks[i]["GPP"] > int(graphs[i]["ref"])]
+    wgp = [i for i in rej if peaks[i]["GP"] > int(graphs[i]["ref"])]
+    ratio = [peaks[i]["GPP"] / int(graphs[i]["ref"]) for i in rej]
+    L.append(f"X6. do-no-harm on {len(rej)} rejected candidates: GPP worse on {len(worse)} ({100 * len(worse) / len(rej):.0f} %), mean peak/ref "
+             f"{st.mean(ratio):.4f}, max {max(ratio):.3f}; GP worse on {len(wgp)} ({100 * len(wgp) / len(rej):.0f} %)")
+    for i in real:
+        gg, p = graphs[i], peaks[i]
+        L.append(f"X7. {i}: ref {gg['ref']}, low {gg['low']} ({'opt' if gg['low_exact'] == '1' else 'lb_trap'}), GPP {p['GPP']}, GP {p['GP']}, "
+                 f"rs10 {p['rs10']}, greedy_delta {p['greedy_delta']}")
+    for n in sorted({graphs[i]["n"] for i in sel}, key=int):
+        k = [i for i in sel if graphs[i]["n"] == n]
+        L.append(f"X8. n={n}: median us per order GPP {st.median(us[i]['GPP'] for i in k):.0f}, GP {st.median(us[i]['GP'] for i in k):.0f}, "
+                 f"greedy_delta {st.median(us[i]['greedy_delta'] for i in k):.0f}")
+    used = [t for t in TERMS if re.search(r"\b" + t + r"\b", g["rule"])]
+    use = collections.Counter(t for r in runs1 for t in set(re.findall(r"[A-Z]+", r["rule"])) & set(TERMS))
+    L.append("X9. terminals in GPP: " + " ".join(used) + "; across the 30 alpha = 0.001 run-bests: " + ", ".join(f"{t} {use[t]}" for t in TERMS if use[t]))
+
+    # X10: the accuracy-readability trade-off over alpha (every run-best on test set 2); alpha 0 = the plain GP runs
+    T = [("0", int(r["run"]), int(r["size"]), float(r["val_fit"]), f"gp{int(r['run']):02d}") for r in runs("gp")]
+    T += [(a, int(r["run"]), int(r["size"]), float(r["val_fit"]), f"a{a}r{int(r['run']):02d}") for a in SWEEP for r in pruns(a)]
+    with open(os.path.join(PAR, "tradeoff.csv"), "w", newline="\n") as f:
+        f.write("alpha,run,label,size,val_fit,test_peak_ratio,test_H\n")
+        for a, r, sz, vf, lab in T:
+            f.write(f"{a},{r},{lab},{sz},{vf:.9f},{st.mean(Q[lab]):.6f},{st.mean(H[lab]):.6f}\n")
+    L.append("X10. trade-off over alpha (run-bests on test set 2): runs | nodes median [min, max] | test peak/ref median [best, worst] | mean H median")
+    for a in ["0"] + SWEEP:
+        k = [t for t in T if t[0] == a]
+        sz, qq, hh = [t[2] for t in k], [st.mean(Q[t[4]]) for t in k], [st.mean(H[t[4]]) for t in k]
+        L.append(f"  alpha {a:7s} {len(k):2d} | {st.median(sz):5.1f} [{min(sz)}, {max(sz)}] | {st.median(qq):.4f} [{min(qq):.4f}, {max(qq):.4f}] | {st.median(hh):+.3f}")
+
+    # X11: test set 1 (the graphs of RESULTS.md), regenerated: same graphs and the same peaks for the old rules
+    t1 = os.path.join(PAR, "test1")
+    if os.path.exists(os.path.join(t1, "test_peaks.csv")):
+        g1, p1_, _, s1, _, _ = load_test(t1)
+        g0, p0, _, _, _, _ = load_test(os.path.join(RES, "test"))
+        assert {i: x["graph_hash"] for i, x in g1.items()} == {i: x["graph_hash"] for i, x in g0.items()}
+        assert all(p1_[i][m] == p0[i][m] for i in g0 for m in ("GP", "RS", "rs10", "greedy_delta"))
+        L.append("X11. test set 1 (same graphs and same GP / RS / rs10 peaks as RESULTS.md): mean peak/ref | mean H")
+        for m in ["GPP", "GP", "GPs", "rs10"]:
+            L.append(f"  {m:5s} {st.mean(p1_[i][m] / int(g1[i]['ref']) for i in s1):.4f} | {st.mean(h(p1_[i][m], g1[i]) for i in s1):+.3f}")
+    text = "\n".join(L)
+    print(text)
+    open(os.path.join(PAR, "summary.txt"), "w", newline="\n").write(text + "\n")
+
+
 def spearman(a, b):
     def rk(v):
         idx = sorted(range(len(v)), key=lambda i: v[i])
@@ -297,8 +467,11 @@ def selftest():
     assert holm([0.01, 0.04]) == [0.02, 0.04] and holm([0.04, 0.01]) == [0.04, 0.02] and holm([0.03, 0.02]) == [0.04, 0.04]
     assert abs(spearman([1, 2, 3], [3, 2, 1]) + 1) < 1e-12
     assert verdict(0.01, 0.2, 0.01) == "keep" and verdict(-0.01, 0.04, 0.5) == "drop" and verdict(-0.01, 0.2, 0.5) == "inconclusive"
+    assert noninferior(-0.005, 0.02, 0.01) == "non-inferior" and noninferior(-0.03, -0.02, 0.5) == "inferior"
+    assert noninferior(-0.02, 0.01, 0.01) == "inconclusive" and noninferior(-0.005, 0.02, 0.2) == "inconclusive"
+    assert pick([dict(val_fit="0.95", size="40", run="0"), dict(val_fit="0.96", size="5", run="1")], 0.001)["run"] == "1"
     print("selftest ok")
 
 
 if __name__ == "__main__":
-    {"select": select, "selftest": selftest}.get(sys.argv[1] if len(sys.argv) > 1 else "", main)()
+    {"select": select, "selftest": selftest, "select-parsimony": select_parsimony, "parsimony": parsimony}.get(sys.argv[1] if len(sys.argv) > 1 else "", main)()

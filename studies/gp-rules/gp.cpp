@@ -5,7 +5,9 @@
 //   gp selftest
 //   gp sets <out_dir>                                  manifests of the training and validation graphs
 //   gp evolve <gp|rs> <run0> <count> <out_dir> [pop] [gens]   independent runs; best-of-run rule of each
-//   gp test <rules.txt> <out_dir>                      fresh test graphs and real networks: heuristics and every rule
+//   gp evolve gpp <run0> <count> <out_dir> <pop> <gens> <alpha>  GP with parsimony pressure (size penalty alpha), simplified
+//   gp simplify <rules.txt> <label> <out.txt>          simplify one rule on the training set (never worse there)
+//   gp test <rules.txt> <out_dir> [master] [tag]       fresh test graphs and real networks: heuristics and every rule
 //   gp anchor <out_dir> <evals_per_op> <seeds>         GA keys + random window on the selected test graphs (context)
 #include "../../src/solve.hpp"
 #include <array>
@@ -114,7 +116,10 @@ static std::string infix_at(const Tree& t, size_t& i) {
     char buf[40];
     if (nd.op == OP_CONST) { std::snprintf(buf, sizeof buf, "%.3g", nd.c); return buf; }
     if (nd.op >= OP_TERM0) return TERM_NAME[nd.op - OP_TERM0];
-    std::string a = infix_at(t, i), b = infix_at(t, i);
+    std::string a = infix_at(t, i);
+    bool md = t[i].op == F_MUL || t[i].op == F_DIV;  // a right-hand product or quotient needs brackets: a / (b * c)
+    std::string b = infix_at(t, i);
+    if (md) b = "(" + b + ")";
     switch (nd.op) {
         case F_ADD: return "(" + a + " + " + b + ")";
         case F_SUB: return "(" + a + " - " + b + ")";
@@ -278,8 +283,9 @@ static double fitness(const GSet& s, const Tree& t) {
 struct GpParams {
     int pop = 200, gens = 50, tour = 7, init_min = 2, init_max = 6, max_depth = 8, mut_depth = 4;
     double p_cross = 0.85, p_mut = 0.10;  // reproduction: the rest (0.05)
+    double alpha = 0;  // parsimony pressure: selection minimises training fitness + alpha * tree size
 };
-struct RuleInd { Tree t; double fit = 1e300; };
+struct RuleInd { Tree t; double fit = 1e300, raw = 1e300; };  // fit: what selection minimises; raw: training fitness
 static bool better_rule(const RuleInd& a, const RuleInd& b) {  // lower fitness; then the smaller tree
     if (a.fit < b.fit - 1e-12) return true;
     if (b.fit < a.fit - 1e-12) return false;
@@ -333,18 +339,22 @@ struct Gp {
         return pop[b];
     }
 };
-static void eval_all(const GSet& s, std::vector<RuleInd>& pop, size_t from) {
+static void eval_all(const GSet& s, std::vector<RuleInd>& pop, size_t from, double alpha) {
 #pragma omp parallel for schedule(dynamic)
-    for (int i = int(from); i < int(pop.size()); ++i) pop[size_t(i)].fit = fitness(s, pop[size_t(i)].t);
+    for (int i = int(from); i < int(pop.size()); ++i) {
+        RuleInd& x = pop[size_t(i)];
+        x.raw = fitness(s, x.t);
+        x.fit = x.raw + alpha * double(x.t.size());  // alpha = 0: fit == raw exactly
+    }
 }
-struct RunOut { RuleInd best; i64 evals = 0; std::vector<std::pair<double, double>> curve; };  // curve: (best fit, mean size) per generation
+struct RunOut { RuleInd best; i64 evals = 0; std::vector<std::pair<double, double>> curve; };  // curve: (training fitness of the best, mean size) per generation
 // Generational GP with one elite. evals = rules evaluated on the training set.
 static RunOut run_gp(const GSet& tr, const GpParams& P, uint64_t seed) {
     Rng r(seed);
     Gp gp{r, P};
     std::vector<RuleInd> pop(size_t(P.pop));
     for (int i = 0; i < P.pop; ++i) pop[size_t(i)].t = gp.ramped(i);
-    eval_all(tr, pop, 0);
+    eval_all(tr, pop, 0, P.alpha);
     RunOut out;
     out.evals = P.pop;
     for (int g = 0;; ++g) {
@@ -352,7 +362,7 @@ static RunOut run_gp(const GSet& tr, const GpParams& P, uint64_t seed) {
         if (better_rule(pop[0], out.best)) out.best = pop[0];
         double ms = 0;
         for (const auto& x : pop) ms += double(x.t.size());
-        out.curve.emplace_back(out.best.fit, ms / P.pop);
+        out.curve.emplace_back(out.best.raw, ms / P.pop);
         if (g + 1 >= P.gens) break;
         std::vector<RuleInd> next{pop[0]};
         while (int(next.size()) < P.pop) {
@@ -363,7 +373,7 @@ static RunOut run_gp(const GSet& tr, const GpParams& P, uint64_t seed) {
             else c.t = gp.tournament(pop).t;
             next.push_back(std::move(c));
         }
-        eval_all(tr, next, 1);
+        eval_all(tr, next, 1, P.alpha);
         out.evals += P.pop - 1;
         pop = std::move(next);
     }
@@ -380,13 +390,51 @@ static RunOut run_rs(const GSet& tr, const GpParams& P, uint64_t seed) {
         int m = int(std::min<i64>(chunk, total - done));
         std::vector<RuleInd> batch(static_cast<size_t>(m));
         for (int i = 0; i < m; ++i) batch[size_t(i)].t = gp.ramped(int(done + i));
-        eval_all(tr, batch, 0);
+        eval_all(tr, batch, 0, P.alpha);
         for (const auto& x : batch) if (better_rule(x, out.best)) out.best = x;
         done += m;
-        out.curve.emplace_back(out.best.fit, 0.0);
+        out.curve.emplace_back(out.best.raw, 0.0);
     }
     out.evals = total;
     return out;
+}
+
+// Post-hoc simplification (editing). One step replaces a function node by one of its two subtrees or by the constant
+// 0 or 1, or folds a subtree without terminals into its value. Take the first step, in prefix order of the node, that
+// leaves the training fitness no worse; repeat until no step qualifies. Every step shrinks the tree, so it ends, and the
+// result is never larger and never worse on training. It can change the rule on unseen graphs.
+static Tree simplify(const GSet& tr, Tree t) {
+    double cur = fitness(tr, t);
+    for (;;) {
+        std::vector<Tree> cand;
+        for (size_t i = 0; i < t.size(); ++i) {
+            if (!arity(t[i].op)) continue;
+            size_t e = subtree_end(t, i), m = subtree_end(t, i + 1);
+            std::vector<Tree> subs;
+            if (std::all_of(t.begin() + std::ptrdiff_t(i), t.begin() + std::ptrdiff_t(e), [](const Node& nd) { return nd.op < OP_TERM0 || nd.op == OP_CONST; })) {
+                double f[NTERM] = {};
+                subs.push_back(Tree{Node{OP_CONST, eval_tree(Tree(t.begin() + std::ptrdiff_t(i), t.begin() + std::ptrdiff_t(e)), f)}});
+            }
+            subs.emplace_back(t.begin() + std::ptrdiff_t(i + 1), t.begin() + std::ptrdiff_t(m));
+            subs.emplace_back(t.begin() + std::ptrdiff_t(m), t.begin() + std::ptrdiff_t(e));
+            subs.push_back(Tree{Node{OP_CONST, 0.0}});
+            subs.push_back(Tree{Node{OP_CONST, 1.0}});
+            for (const Tree& s : subs) {
+                Tree u(t.begin(), t.begin() + std::ptrdiff_t(i));
+                u.insert(u.end(), s.begin(), s.end());
+                u.insert(u.end(), t.begin() + std::ptrdiff_t(e), t.end());
+                cand.push_back(std::move(u));
+            }
+        }
+        std::vector<double> fit(cand.size());
+#pragma omp parallel for schedule(dynamic)
+        for (int k = 0; k < int(cand.size()); ++k) fit[size_t(k)] = fitness(tr, cand[size_t(k)]);
+        size_t k = 0;
+        while (k < cand.size() && fit[k] > cur + 1e-12) ++k;
+        if (k == cand.size()) return t;
+        t = std::move(cand[k]);
+        cur = std::min(cur, fit[k]);
+    }
 }
 
 // ---------------------------------------------------------------- commands
@@ -405,6 +453,7 @@ static int cmd_sets(const std::string& dir) {
     return 0;
 }
 
+static int cmd_evolve_gpp(int run0, int count, const std::string& dir, int pop, int gens, double alpha);
 static int cmd_evolve(const std::string& kind, int run0, int count, const std::string& dir, int pop, int gens) {
     CHECK(kind == "gp" || kind == "rs");
     std::filesystem::create_directories(dir);
@@ -435,12 +484,46 @@ static int cmd_evolve(const std::string& kind, int run0, int count, const std::s
     return 0;
 }
 
+// GP with parsimony pressure (PREREGISTRATION-parsimony.md): selection minimises training fitness + alpha * size, and
+// each run-best is simplified on the training set before validation. Run seeds do not depend on alpha, so the runs of
+// different alphas start from the same populations (common random numbers).
+static int cmd_evolve_gpp(int run0, int count, const std::string& dir, int pop, int gens, double alpha) {
+    CHECK(pop > 0 && gens > 0 && alpha > 0);
+    std::filesystem::create_directories(dir);
+    GpParams P;
+    P.pop = pop; P.gens = gens; P.alpha = alpha;
+    auto t0 = std::chrono::steady_clock::now();
+    GSet tr = train_set(), va = val_set();
+    std::printf("gpp alpha %g: sets ready in %.1f s\n", alpha, secs_since(t0));
+    char name[96];
+    std::snprintf(name, sizeof name, "/runs_gpp_a%g_%02d_%02d.csv", alpha, run0, run0 + count - 1);
+    Csv csv(dir + name, "kind,run,seed,pop,gens,alpha,evals,train_fit,val_fit,size,depth,raw_train_fit,raw_size,time_s,rule,infix,raw_rule");
+    std::snprintf(name, sizeof name, "/curve_gpp_a%g_%02d_%02d.csv", alpha, run0, run0 + count - 1);
+    Csv cur(dir + name, "kind,run,step,best_train_fit,mean_size");
+    for (int run = run0; run < run0 + count; ++run) {
+        auto t1 = std::chrono::steady_clock::now();
+        uint64_t seed = hash_mix(hash_mix(0x6770, hash_str("gpp")), uint64_t(run));
+        RunOut o = run_gp(tr, P, seed);
+        Tree s = simplify(tr, o.best.t);
+        double tf = fitness(tr, s), vf = fitness(va, s), dt = secs_since(t1);
+        CHECK(tf <= o.best.raw + 1e-9 && s.size() <= o.best.t.size());
+        csv.row("gpp,%d,%llu,%d,%d,%g,%lld,%.9f,%.9f,%zu,%d,%.9f,%zu,%.2f,%s,\"%s\",%s", run, static_cast<unsigned long long>(seed), P.pop, P.gens, alpha,
+                o.evals, tf, vf, s.size(), depth_of(s), o.best.raw, o.best.t.size(), dt, to_prefix(s).c_str(), to_infix(s).c_str(), to_prefix(o.best.t).c_str());
+        std::fflush(csv.f);
+        for (size_t k = 0; k < o.curve.size(); ++k) cur.row("gpp,%d,%zu,%.9f,%.2f", run, k, o.curve[k].first, o.curve[k].second);
+        std::printf("gpp a%g run %d: train %.5f val %.5f size %zu (raw %zu) (%.1f s)  %s\n", alpha, run, tf, vf, s.size(), o.best.t.size(), dt, to_infix(s).c_str());
+        std::fflush(stdout);
+    }
+    return 0;
+}
+
 // Test graphs (pre-registered, PREREGISTRATION.md): master seed 20261209, tags gNN; the five families at n = 50, 100,
 // 200, three size distributions. Per cell candidates g00, g01, ... in order; the first 4 with headroom (ref > low)
 // are selected, at most 30 candidates per cell. Exact DP capped at 500,000 done sets (the E1 cap).
 static const i64 TEST_DP_CAP = 500000;
 static const int TEST_PER_CELL = 4, TEST_MAX_CAND = 30;
-static std::vector<std::pair<GInst, bool>> test_candidates() {
+// The parsimony follow-up draws a second fresh set the same way: master seed 20261210, tags hNN.
+static std::vector<std::pair<GInst, bool>> test_candidates(uint64_t master = TEST_MASTER, char tag0 = 'g') {
     std::vector<std::string> cells;
     for (const auto& fam : FAMILIES) for (int n : {50, 100, 200}) for (int d = 0; d < 3; ++d) cells.push_back(cell_name(fam, n, d));
     std::vector<std::vector<std::pair<GInst, bool>>> per(cells.size());
@@ -449,8 +532,8 @@ static std::vector<std::pair<GInst, bool>> test_candidates() {
         int got = 0;
         for (int k = 0; k < TEST_MAX_CAND && got < TEST_PER_CELL; ++k) {
             char tag[8];
-            std::snprintf(tag, sizeof tag, "g%02d", k);
-            GInst x = make_inst(cells[size_t(c)], tag, TEST_MASTER, TEST_DP_CAP);
+            std::snprintf(tag, sizeof tag, "%c%02d", tag0, k);
+            GInst x = make_inst(cells[size_t(c)], tag, master, TEST_DP_CAP);
             bool sel = x.in.ref > x.low;
             got += sel;
             per[size_t(c)].emplace_back(std::move(x), sel);
@@ -481,11 +564,11 @@ static std::vector<Rule> read_rules(const std::string& path) {
     return rules;
 }
 
-static int cmd_test(const std::string& rules_path, const std::string& dir) {
+static int cmd_test(const std::string& rules_path, const std::string& dir, uint64_t master, char tag0) {
     std::filesystem::create_directories(dir);
     std::vector<Rule> rules = read_rules(rules_path);
     auto t0 = std::chrono::steady_clock::now();
-    std::vector<std::pair<GInst, bool>> cand = test_candidates();
+    std::vector<std::pair<GInst, bool>> cand = test_candidates(master, tag0);
     // real networks: no selection rule, reported apart
     for (const char* file : {"googlenet", "darts_imagenet", "randwire_ws_small"}) {
         GInst x;
@@ -530,6 +613,26 @@ static int cmd_test(const std::string& rules_path, const std::string& dir) {
     }
     std::printf("test: done in %.1f s\n", secs_since(t0));
     return 0;
+}
+
+static int cmd_simplify(const std::string& rules_path, const std::string& label, const std::string& out) {
+    GSet tr = train_set();
+    for (const Rule& r : read_rules(rules_path)) {
+        if (r.label != label) continue;
+        auto t0 = std::chrono::steady_clock::now();
+        Tree s = simplify(tr, r.t);
+        double f0 = fitness(tr, r.t), f1 = fitness(tr, s);
+        CHECK(f1 <= f0 + 1e-9 && s.size() <= r.t.size());
+        FILE* f = std::fopen(out.c_str(), "wb");
+        CHECK(f);
+        std::fprintf(f, "# %s simplified on the training set: size %zu -> %zu, training fitness %.9f -> %.9f\n%ss %s\n", label.c_str(), r.t.size(), s.size(), f0, f1,
+                     label.c_str(), to_prefix(s).c_str());
+        std::fclose(f);
+        std::printf("simplify %s: size %zu -> %zu, train %.5f -> %.5f (%.1f s)  %s\n", label.c_str(), r.t.size(), s.size(), f0, f1, secs_since(t0), to_infix(s).c_str());
+        return 0;
+    }
+    std::fprintf(stderr, "no rule %s in %s\n", label.c_str(), rules_path.c_str());
+    return 1;
 }
 
 static int cmd_anchor(const std::string& dir, i64 evals_per_op, int seeds) {
@@ -612,7 +715,29 @@ static int cmd_selftest() {
     CHECK(to_prefix(a.best.t) == to_prefix(b.best.t) && a.best.fit == b.best.fit && a.evals == 30 + 4 * 29);
     RunOut c = run_rs(tiny, Q, 11);
     CHECK(c.evals == a.evals && c.best.fit >= 0);
-    // 5. the training graphs are the pilot's tuning graphs (hash from results/instances.csv)
+    // 5. parsimony: alpha = 0 is the plain GP; alpha > 0 still deterministic and smaller; simplification is never worse,
+    //    never larger, removes redundancy and folds constants; infix brackets a right-hand quotient
+    GpParams Z = Q;
+    Z.alpha = 0;
+    RunOut z = run_gp(tiny, Z, 11);
+    CHECK(to_prefix(z.best.t) == to_prefix(a.best.t) && z.best.fit == a.best.fit && z.best.raw == a.best.fit);
+    Z.alpha = 0.01;
+    RunOut y1 = run_gp(tiny, Z, 11), y2 = run_gp(tiny, Z, 11);
+    CHECK(to_prefix(y1.best.t) == to_prefix(y2.best.t) && std::fabs(y1.best.fit - y1.best.raw - 0.01 * double(y1.best.t.size())) < 1e-12);
+    for (const char* s : {"MAX OUT OUT", "MIN OUT ADD OUT 5", "ADD OUT MUL 0 SUB 0.5 0.25"}) {
+        CHECK(from_prefix(s, t));
+        Tree u = simplify(tiny, t);
+        CHECK(to_prefix(u) == "OUT" && fitness(tiny, u) <= fitness(tiny, t) + 1e-12);
+    }
+    CHECK(from_prefix("ADD OUT MUL 2 0.5", t) && to_prefix(simplify(tiny, t)).find("MUL") == std::string::npos);
+    for (int i = 0; i < 20; ++i) {
+        const Tree& x = pool[size_t(i)];
+        Tree u = simplify(tiny, x);
+        CHECK(well_formed(u) && u.size() <= x.size() && fitness(tiny, u) <= fitness(tiny, x) + 1e-12);
+    }
+    CHECK(from_prefix("DIV OUT MUL FREE IN", t) && to_infix(t) == "OUT / (FREE * IN)");
+    CHECK(from_prefix("MUL DIV OUT FREE IN", t) && to_infix(t) == "OUT / FREE * IN");
+    // 6. the training graphs are the pilot's tuning graphs (hash from results/instances.csv)
     GInst u = make_inst("layered-n50-skewed", "u00", 1, 0);
     std::printf("selftest: layered-n50-skewed-u00 hash %llu (compare results/instances.csv)\n", static_cast<unsigned long long>(u.in.g.hash()));
     std::printf("selftest: ok (%zu graphs)\n", gs.size());
@@ -623,10 +748,15 @@ int main(int argc, char** argv) {
     std::string cmd = argc >= 2 ? argv[1] : "";
     if (cmd == "selftest") return cmd_selftest();
     if (cmd == "sets" && argc == 3) return cmd_sets(argv[2]);
+    if (cmd == "evolve" && argc == 9 && std::string(argv[2]) == "gpp")
+        return cmd_evolve_gpp(std::atoi(argv[3]), std::atoi(argv[4]), argv[5], std::atoi(argv[6]), std::atoi(argv[7]), std::atof(argv[8]));
     if (cmd == "evolve" && argc >= 6)
         return cmd_evolve(argv[2], std::atoi(argv[3]), std::atoi(argv[4]), argv[5], argc > 6 ? std::atoi(argv[6]) : 0, argc > 7 ? std::atoi(argv[7]) : 0);
-    if (cmd == "test" && argc == 4) return cmd_test(argv[2], argv[3]);
+    if (cmd == "test" && (argc == 4 || argc == 6))
+        return cmd_test(argv[2], argv[3], argc == 6 ? std::strtoull(argv[4], nullptr, 10) : TEST_MASTER, argc == 6 ? argv[5][0] : 'g');
+    if (cmd == "simplify" && argc == 5) return cmd_simplify(argv[2], argv[3], argv[4]);
     if (cmd == "anchor" && argc == 5) return cmd_anchor(argv[2], std::atoll(argv[3]), std::atoi(argv[4]));
-    std::fprintf(stderr, "usage: gp selftest | sets <dir> | evolve <gp|rs> <run0> <count> <dir> [pop] [gens] | test <rules.txt> <dir> | anchor <dir> <evals_per_op> <seeds>\n");
+    std::fprintf(stderr, "usage: gp selftest | sets <dir> | evolve <gp|rs> <run0> <count> <dir> [pop] [gens] | evolve gpp <run0> <count> <dir> <pop> <gens> <alpha>\n"
+                         "       | simplify <rules.txt> <label> <out.txt> | test <rules.txt> <dir> [master tag] | anchor <dir> <evals_per_op> <seeds>\n");
     return 2;
 }
