@@ -184,6 +184,7 @@ struct GaConfig {
     bool lns_peak = true;  // false = random window (control for C3)
     bool px_free = false;  // sensitivity accounting: an unmutated PX child is scored without charge
     bool seeded = false;   // put the best heuristic order into the first population
+    bool charge_dups = false;  // a child equal to an order already present costs n, like a GOMEA no-op (section 6); off = the pilot's accounting
 };
 // Same initial sampler, binary tournament, mutation rate and (mu + lambda) truncation for every variant.
 // Children equal to an order already present are dropped; on ties children outrank parents (neutral drift).
@@ -234,7 +235,10 @@ inline std::vector<Ind> ga(Eval& e, Rng& rng, const Instance& in, const GaConfig
             }
             if (!keys && mutated) mutated = random_insertion(g, x.order, rng);
             auto same = [&](const Ind& y) { return y.order == x.order; };
-            if (std::any_of(P.begin(), P.end(), same) || std::any_of(kids.begin(), kids.end(), same)) continue;
+            if (std::any_of(P.begin(), P.end(), same) || std::any_of(kids.begin(), kids.end(), same)) {
+                if (cfg.charge_dups) e.charge(g.n);
+                continue;
+            }
             int before = e.best;
             x.fit = e.ev(x.order, &x.prof, !(cfg.px_free && cfg.variant == Variant::OrderPX && !mutated));
             if (x.fit.peak == INT_MAX) break;
