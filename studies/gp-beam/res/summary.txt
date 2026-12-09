@@ -1,0 +1,64 @@
+=== 100 evals/op: 9 configs, 8 graphs, 216 runs, evals/op ['100'] ===
+config                  mean H   gap%    gens min gens  s/run  proved
+gakeys.sum.wr.s6         0.790  13.93     560      543   1.14   0/24
+beam.ub>lns              0.752  16.62     nan      nan   2.80   0/24
+beam.ub>ga               0.750  16.60     283      275   2.43   0/24
+port3                    0.740  17.60     181      171   1.78   0/24
+lns.peak.wr.s6           0.701  19.77     nan      nan   0.94   0/24
+beam.gppops              0.638  24.07     nan      nan   5.03   0/24
+beam.ub.gppops           0.638  24.07     nan      nan   4.27   0/24
+beam                     0.627  24.64     nan      nan   4.85   0/24
+beam.ub                  0.627  24.64     nan      nan   4.14   0/24
+paired contrasts, mean H(a) - H(b) [95 % two-level bootstrap], W/T/L over graphs by seed-mean peak:
+  beam.gppops            vs beam                   +0.012 [+0.000, +0.032]  2/6/0
+  beam.ub                vs beam                   +0.000 [+0.000, +0.000]  0/8/0
+  beam.ub.gppops         vs beam                   +0.012 [+0.000, +0.032]  2/6/0
+  beam.ub.gppops         vs beam.ub                +0.012 [+0.000, +0.032]  2/6/0
+  beam.ub>lns            vs gakeys.sum.wr.s6       -0.038 [-0.071, -0.004]  3/0/5
+  beam.ub>ga             vs gakeys.sum.wr.s6       -0.040 [-0.086, +0.009]  3/0/5
+  port3                  vs gakeys.sum.wr.s6       -0.050 [-0.086, -0.017]  2/0/6
+  beam.ub.gppops         vs gakeys.sum.wr.s6       -0.152 [-0.204, -0.098]  0/0/8
+  lns.peak.wr.s6         vs gakeys.sum.wr.s6       -0.089 [-0.159, -0.027]  2/0/6
+  beam                   vs gakeys.sum.wr.s6       -0.164 [-0.222, -0.103]  0/0/8
+per graph seed-mean peak (lb_trap):
+  randwire-n200-skewed-b00     lb   873 gakeys.sum.wr.s6=939.7 beam.ub>lns=935.0 beam.ub>ga=912.3 port3=1004.0 lns.peak.wr.s6=974.3 beam.gppops=1099.0
+  randwire-n200-skewed-b01     lb   703 gakeys.sum.wr.s6=848.3 beam.ub>lns=916.0 beam.ub>ga=929.3 port3=893.7 lns.peak.wr.s6=852.7 beam.gppops=976.0
+  randwire-n200-skewed-b02     lb   886 gakeys.sum.wr.s6=926.0 beam.ub>lns=920.0 beam.ub>ga=907.3 port3=925.7 lns.peak.wr.s6=920.3 beam.gppops=971.0
+  randwire-n200-skewed-b03     lb   829 gakeys.sum.wr.s6=989.3 beam.ub>lns=1011.0 beam.ub>ga=999.0 port3=1051.3 lns.peak.wr.s6=1137.3 beam.gppops=1055.0
+  randwire-n200-uniform-b00    lb   330 gakeys.sum.wr.s6=367.3 beam.ub>lns=379.3 beam.ub>ga=385.3 port3=379.3 lns.peak.wr.s6=406.0 beam.gppops=399.0
+  randwire-n200-uniform-b01    lb   258 gakeys.sum.wr.s6=308.7 beam.ub>lns=316.0 beam.ub>ga=315.0 port3=315.3 lns.peak.wr.s6=331.0 beam.gppops=335.0
+  randwire-n200-uniform-b02    lb   315 gakeys.sum.wr.s6=351.7 beam.ub>lns=366.3 beam.ub>ga=372.3 port3=349.7 lns.peak.wr.s6=350.0 beam.gppops=384.0
+  randwire-n200-uniform-b03    lb   262 gakeys.sum.wr.s6=305.7 beam.ub>lns=304.0 beam.ub>ga=304.3 port3=312.3 lns.peak.wr.s6=319.0 beam.gppops=310.0
+
+=== 1000 evals/op: 9 configs, 8 graphs, 216 runs, evals/op ['1000'] ===
+config                  mean H   gap%    gens min gens  s/run  proved
+beam.ub>ga               0.839  10.40    3612     3299  17.05   0/24
+gakeys.sum.wr.s6         0.836  10.91    5810     5675  10.34   0/24
+beam.ub>lns              0.822  11.48     nan      nan  17.30   0/24
+port3                    0.810  12.39    1917     1866  15.53   0/24
+lns.peak.wr.s6           0.759  15.92     nan      nan   7.99   0/24
+beam                     0.696  19.92     nan      nan  11.73   0/24
+beam.gppops              0.696  19.92     nan      nan  12.31   0/24
+beam.ub                  0.696  19.92     nan      nan  12.44   0/24
+beam.ub.gppops           0.696  19.92     nan      nan  11.49   0/24
+paired contrasts, mean H(a) - H(b) [95 % two-level bootstrap], W/T/L over graphs by seed-mean peak:
+  beam.gppops            vs beam                   +0.000 [+0.000, +0.000]  0/8/0
+  beam.ub                vs beam                   +0.000 [+0.000, +0.000]  0/8/0
+  beam.ub.gppops         vs beam                   +0.000 [+0.000, +0.000]  0/8/0
+  beam.ub.gppops         vs beam.ub                +0.000 [+0.000, +0.000]  0/8/0
+  beam.ub>lns            vs gakeys.sum.wr.s6       -0.014 [-0.047, +0.024]  3/0/5
+  beam.ub>ga             vs gakeys.sum.wr.s6       +0.003 [-0.025, +0.036]  3/1/4
+  port3                  vs gakeys.sum.wr.s6       -0.025 [-0.064, +0.007]  3/0/5
+  beam.ub.gppops         vs gakeys.sum.wr.s6       -0.139 [-0.190, -0.089]  0/0/8
+  lns.peak.wr.s6         vs gakeys.sum.wr.s6       -0.076 [-0.136, -0.022]  1/0/7
+  beam                   vs gakeys.sum.wr.s6       -0.139 [-0.190, -0.089]  0/0/8
+per graph seed-mean peak (lb_trap):
+  randwire-n200-skewed-b00     lb   873 beam.ub>ga=906.0 gakeys.sum.wr.s6=907.0 beam.ub>lns=906.0 port3=890.3 lns.peak.wr.s6=890.0 beam=1036.0
+  randwire-n200-skewed-b01     lb   703 beam.ub>ga=777.7 gakeys.sum.wr.s6=815.0 beam.ub>lns=798.0 port3=808.7 lns.peak.wr.s6=817.0 beam=926.0
+  randwire-n200-skewed-b02     lb   886 beam.ub>ga=894.0 gakeys.sum.wr.s6=894.0 beam.ub>lns=914.7 port3=898.7 lns.peak.wr.s6=908.0 beam=962.0
+  randwire-n200-skewed-b03     lb   829 beam.ub>ga=999.0 gakeys.sum.wr.s6=974.7 beam.ub>lns=999.0 port3=1004.7 lns.peak.wr.s6=1103.3 beam=1016.0
+  randwire-n200-uniform-b00    lb   330 beam.ub>ga=365.7 gakeys.sum.wr.s6=361.3 beam.ub>lns=373.0 port3=376.7 lns.peak.wr.s6=378.7 beam=395.0
+  randwire-n200-uniform-b01    lb   258 beam.ub>ga=282.0 gakeys.sum.wr.s6=295.7 beam.ub>lns=282.7 port3=309.0 lns.peak.wr.s6=326.7 beam=309.0
+  randwire-n200-uniform-b02    lb   315 beam.ub>ga=354.0 gakeys.sum.wr.s6=347.0 beam.ub>lns=357.0 port3=345.0 lns.peak.wr.s6=350.0 beam=383.0
+  randwire-n200-uniform-b03    lb   262 beam.ub>ga=301.0 gakeys.sum.wr.s6=300.7 beam.ub>lns=301.0 port3=304.0 lns.peak.wr.s6=317.3 beam=306.0
+
