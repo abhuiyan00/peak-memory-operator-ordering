@@ -1,0 +1,6 @@
+build: wall 13 s
+selftest: layered-n50-skewed-u00 hash 8330433270749542668 (compare results/instances.csv)
+selftest: ok (186 graphs)
+selftest ok
+selftest: wall 1 s
+sets: wall 3 s
