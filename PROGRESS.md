@@ -8,7 +8,7 @@ Follow-ups to the permutation screen (`studies/permutations/`). Each step is com
 | A | Pre-registered confirmation on fresh graphs: winner `gakeys.sum.wr.s6` against the E8 winner `gakeys.peak.wr.s0`, duplicate children charged | done: **drop** (d +0.021 [−0.005, +0.046], p 0.040) | `studies/confirm-winner/RESULTS.md` |
 | B | GOMEA at budgets that give it enough generations: is linkage worth it? | done: linkage content does not matter; trees converge early; GA wins at every budget | `studies/gomea-budget/README.md` |
 | C | GP rule and beam search combined on 200-op graphs | done: no GP + beam combination beats the GA winner; drop | `studies/gp-beam/README.md` |
-| — | Root README for this branch, `docs/experiment-design.md` section 11 | to do | |
+| — | Root README for this branch, `docs/experiment-design.md` section 11 | done 2026-12-09 | `README.md`, `docs/experiment-design.md` |
 
 ## Log
 
@@ -20,3 +20,4 @@ Follow-ups to the permutation screen (`studies/permutations/`). Each step is com
 - 2026-12-09 — A done. Pre-registered verdict **drop**: d = +0.021 [−0.005, +0.046], Wilcoxon p = 0.040, 11/1/8 on 20 fresh graphs at 1000/op. The interval is below the 0.05 minimum effect. Exploratory: at 100/op +0.047 [+0.022, +0.072], 16/0/4; charging duplicates changes almost nothing (+0.002); each ingredient adds 0.004–0.019 alone.
 - 2026-12-09 — B done (486 runs). With 85+ generations, learned and graph-distance groups still do not separate from size-matched random groups (intervals contain 0). Linkage trees converge early (identical peaks at 1000, 3000 and 10000/op); single-op groups beat every tree; the GA beats GOMEA at every budget (−0.069 at 10000/op with window and seed). Next fix for GOMEA: population sizing (interleaved multistart).
 - 2026-12-09 — C done (432 runs, 8 fresh 200-op graphs). The incumbent bound and the GP op order leave the beam unchanged; beam is weak (H 0.696 vs 0.836); beam → GA ties the GA winner at 1000/op (+0.003 [−0.025, +0.036]) and loses at 100/op; the three-way portfolio loses. Drop.
+- 2026-12-09 — Root README written for this branch (branch-specific, as on the other branches); the four new studies added to `docs/experiment-design.md` section 11. All steps done.

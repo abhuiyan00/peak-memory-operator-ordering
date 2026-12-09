@@ -274,6 +274,15 @@ Done 2026-12-09:
   - Simplification alone takes the 113-node rule only to 65 nodes. A size sweep (α = 0 to 0.003) cuts the median rule from 70 to 9 nodes for about 0.9 points of peak.
   - Caveats: alone, the rule is worse than the best of five on 32 % of the no-headroom graphs. It loses the RandWire-WS gain (it stays at 3,824 KiB).
 
+Done 2026-12-09, branch `followup-studies` (progress log: `PROGRESS.md`):
+- `studies/permutations/` (exploratory). Every combination of engine (GA keys, GA PPX, GA PX-peak, BRKGA, GOMEA with three linkage sources each with and without PX-peak, window alone, local search) × fitness (peak, leximax, sum tie-break) × window (off, random, at the peak) × seed (none, best of five, best of five + the GP rule): 303 configs on 8 fresh graphs beyond the wall (master 20261212), 100 evaluations per op; the top 30 again at 1000.
+  - Winner: GA keys + sum tie-break + random window + seed with the GP rule, H 0.923 against 0.865 for the E8 winner at 1000/op (+0.058, interval +0.008 to +0.127), chosen on the same graphs.
+  - Main effects: a tie-break (sum ≈ leximax) +0.07; the GP-rule seed +0.06–0.08 for every engine; random window > peak window > none; GA keys > BRKGA > GOMEA > window alone > local search > GA on orders.
+  - Every final order needs a 1.07–1.12 × larger arena than its live peak.
+- `studies/confirm-winner/` (pre-registered; 20 fresh randwire graphs, master 20261213, 10 seeds; GA duplicate children charged, a new option `GaConfig.charge_dups`). Winner against the E8 winner at 1000/op: d = +0.021 (−0.005 to +0.046), exact Wilcoxon p = 0.040, 11 / 1 / 8 → **drop** (interval below the minimum effect of 0.05). Exploratory: +0.047 (+0.022 to +0.072) at 100/op, 16 / 0 / 4. Charging duplicates changes almost nothing (+0.002), which settles the accounting caveat of section 6 for these configs. Ablation: each ingredient adds 0.004–0.019 alone, none with an interval above 0.
+- `studies/gomea-budget/` (exploratory; the screen's 6 randwire graphs; 1000, 3000 and 10000/op, at least 12, 29 and 85 generations). E5's linkage contrasts, now scored: graph-distance against random groups +0.018 (−0.035 to +0.065); learned against random −0.014 (−0.094 to +0.058). The linkage trees converge early (the same peaks at all three budgets), single-op groups beat every tree, and the GA beats GOMEA at every budget (−0.069 at 10000/op with window and seed). The bottleneck is population sizing (interleaved multistart, above), not the generation count.
+- `studies/gp-beam/` (exploratory; 8 fresh 200-op randwire graphs, master 20261214). Beam search pruned by the GP-seed incumbent, and with the GP rule's op order, is identical to plain beam search; beam is weak there (H 0.696 against 0.836 for the GA winner). Beam then GA ties the GA winner at 1000/op (+0.003, −0.025 to +0.036) and loses at 100/op; a three-way portfolio loses. Dropped.
+
 ## 12. References and verification status
 
 Confirmed by a second, independent lookup unless marked.
