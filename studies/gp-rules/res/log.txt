@@ -76,3 +76,72 @@ test: wall 12 s
 anchor: wall 29 s
 analyse: wall 5 s
 analyse: wall 5 s
+gpp alpha 0.001: sets ready in 2.5 s
+gpp a0.001 run 0: train 0.97390 val 0.97307 size 9 (raw 9) (12.0 s)  (((OUT - FREE) / BLEVEL - OUT) - FREE)
+gpp a0.001 run 1: train 0.98816 val 0.99093 size 5 (raw 5) (10.8 s)  ((CUR - BLEVEL) - FREE)
+gpp a0.001 run 2: train 0.96528 val 0.97480 size 17 (raw 17) (15.2 s)  min(UNLOCK, SUCCOUT) / UNLOCK / BLEVEL / (max(BLEVEL, CREDIT) + FREE) / (BLEVEL + FREE)
+gpp a0.001 run 3: train 0.96161 val 0.95527 size 13 (raw 13) (16.0 s)  ((min((NSUCC - UNLOCK), OUT) + (0.758 * OUT)) - FREE) / BLEVEL
+gpp a0.001 run 4: train 0.98510 val 0.99895 size 5 (raw 5) (10.7 s)  (FREE / -0.366 - BLEVEL)
+gpp a0.001 run 5: train 0.96650 val 0.96742 size 13 (raw 13) (13.7 s)  (min((FREE - BLEVEL), (((OUT - BLEVEL) - BLEVEL) - FREE)) - FREE)
+gpp a0.001 run 6: train 0.96535 val 0.96937 size 13 (raw 13) (14.1 s)  (((0.0636 - FREE) - BLEVEL) - (CREDIT / min(CREDIT, max(BLEVEL, OUT))))
+gpp a0.001 run 7: train 0.97796 val 1.00012 size 15 (raw 15) (17.0 s)  (NSUCC / max(IN, UNLOCK) - (BLEVEL * READY + (PEAK * FREE * FREE)))
+gpp a0.001 run 8: train 0.96266 val 0.95246 size 9 (raw 9) (14.1 s)  (OUT - FREE) / BLEVEL / max(BLEVEL, OUT)
+gpp a0.001 run 9: train 0.97128 val 0.97378 size 7 (raw 7) (12.7 s)  ((-0.183 - FREE) / OUT - BLEVEL)
+gpp a0.001 run 10: train 0.98816 val 0.99093 size 5 (raw 5) (11.1 s)  ((READY - FREE) - BLEVEL)
+gpp a0.001 run 11: train 0.98816 val 0.99093 size 5 (raw 5) (10.5 s)  ((PEAK - BLEVEL) - FREE)
+gpp a0.001 run 12: train 0.96863 val 0.97902 size 9 (raw 9) (14.4 s)  ((-0.869 - max(BLEVEL, (CREDIT - OUT))) - FREE)
+gpp a0.001 run 13: train 0.98537 val 0.99895 size 5 (raw 5) (11.5 s)  (FREE / -0.421 - BLEVEL)
+gpp a0.001 run 14: train 0.97559 val 0.98102 size 7 (raw 7) (11.5 s)  ((READY - BLEVEL) - (FREE / OUT))
+gpp a0.001 run 15: train 0.98816 val 0.99093 size 5 (raw 5) (10.0 s)  (PEAK - (FREE + BLEVEL))
+gpp a0.001 run 16: train 0.98035 val 0.98442 size 7 (raw 7) (11.7 s)  min(((0.924 - FREE) - BLEVEL), OUT)
+gpp a0.001 run 17: train 0.97546 val 0.99082 size 9 (raw 9) (13.8 s)  (min(PEAK / CREDIT, (CUR - BLEVEL)) - FREE)
+gpp a0.001 run 18: train 0.96266 val 0.95246 size 9 (raw 9) (13.8 s)  (OUT - FREE) / BLEVEL / max(BLEVEL, OUT)
+gpp a0.001 run 19: train 0.98242 val 0.97800 size 9 (raw 9) (12.7 s)  ((BLEVEL / -0.768 - FREE) + min(0.519, OUT))
+gpp a0.001 run 20: train 0.97559 val 0.98102 size 7 (raw 7) (12.1 s)  ((CUR - (FREE / OUT)) - BLEVEL)
+gpp a0.001 run 21: train 0.97287 val 0.99132 size 15 (raw 15) (13.6 s)  max(0.608, ((max(UNLOCK, ((PEAK - BLEVEL) - FREE)) - (FREE * IN)) - FREE))
+gpp a0.001 run 22: train 0.97607 val 0.99006 size 7 (raw 7) (12.0 s)  (min(OUT, 0.299) - FREE) / BLEVEL
+gpp a0.001 run 23: train 0.98544 val 0.99895 size 7 (raw 7) (10.5 s)  ((PEAK - FREE) - (BLEVEL * 0.313))
+gpp a0.001 run 24: train 0.97390 val 0.97307 size 9 (raw 9) (12.0 s)  (((OUT - FREE) / BLEVEL - OUT) - FREE)
+gpp a0.001 run 25: train 0.95372 val 0.95428 size 17 (raw 17) (14.6 s)  (((((NSUCC - CREDIT) - UNLOCK) + ((OUT - FREE) / BLEVEL - OUT)) - FREE) - FREE)
+gpp a0.001 run 26: train 0.97559 val 0.98102 size 7 (raw 7) (11.1 s)  ((READY - BLEVEL) - (FREE / OUT))
+gpp a0.001 run 27: train 0.96057 val 0.96656 size 13 (raw 13) (12.0 s)  READY / (BLEVEL / (OUT / (0.961 + (UNLOCK / SUCCOUT)) - FREE))
+gpp a0.001 run 28: train 0.98816 val 0.99093 size 5 (raw 5) (10.4 s)  ((READY - BLEVEL) - FREE)
+gpp a0.001 run 29: train 0.97172 val 0.99404 size 11 (raw 11) (13.2 s)  ((0.333 - FREE) / BLEVEL - (max(CREDIT, BLEVEL) / PEAK))
+gpp alpha 0.0001: sets ready in 2.4 s
+gpp a0.0001 run 0: train 0.95442 val 0.96237 size 45 (raw 47) (30.4 s)  ((TLEVEL / max(FREE, UNLOCK) * (OUT / BLEVEL) + ((((((READY - FREE) - CREDIT) - CREDIT) - FREE) - UNLOCK) + (((OUT + BLEVEL) + (READY / (FREE + BLEVEL) + (-0.986 / SUCCOUT * UNLOCK))) - (FREE - NSUCC)))) - (FREE - NSUCC))
+gpp a0.0001 run 1: train 0.94837 val 0.96838 size 23 (raw 31) (27.0 s)  (((SUCCOUT + PEAK) - IN) / (BLEVEL + (BLEVEL * FREE)) - max(SUCCOUT, (READY * (READY * FREE / OUT) / OUT)))
+gpp a0.0001 run 2: train 0.96245 val 0.98953 size 29 (raw 29) (25.1 s)  (((((NSUCC / max(BLEVEL, FREE) - (CREDIT + FREE)) - NSUCC) + (READY - FREE)) - FREE) / max(FREE, BLEVEL) + ((max(BLEVEL, TLEVEL) - FREE) / BLEVEL))
+gpp a0.0001 run 3: train 0.95459 val 0.95942 size 45 (raw 45) (31.7 s)  (min(OUT, NSUCC) + ((min(OUT, NSUCC) + (max(0.601 / max(BLEVEL, FREE), (SUCCOUT - BLEVEL)) / (PEAK * IN * (FREE + BLEVEL)))) / (max(UNLOCK, FREE) + max(BLEVEL, (BLEVEL * CREDIT - 0.213))))) / ((FREE + BLEVEL) + (UNLOCK * 0.213))
+gpp a0.0001 run 4: train 0.95683 val 0.99326 size 29 (raw 29) (30.5 s)  (((max(PEAK, NSUCC) / (BLEVEL + FREE) - IN) + (TLEVEL * NSUCC)) - (FREE * (max(PEAK, NSUCC) / 0.142 - (PEAK * OUT)))) / (BLEVEL + FREE)
+gpp a0.0001 run 5: train 0.95029 val 0.95059 size 25 (raw 25) (26.5 s)  max((0.672 - min((PEAK - BLEVEL), 0.672)), min((PEAK - BLEVEL), ((0.672 - FREE) + (((OUT - FREE) + (0.672 - FREE)) * PEAK))))
+gpp a0.0001 run 6: train 0.95324 val 0.97562 size 29 (raw 31) (30.9 s)  (((PEAK - CREDIT) / CUR / BLEVEL - max(CUR, OUT)) - (CREDIT * FREE + (CREDIT * FREE * READY / (0.0289 / (BLEVEL / OUT / OUT)))))
+gpp a0.0001 run 7: train 0.95571 val 0.96434 size 41 (raw 41) (29.7 s)  (min(CUR, (CUR / CREDIT * min(max(OUT, BLEVEL), ((NSUCC - FREE) * (CREDIT / UNLOCK))))) - min(min((NSUCC - FREE), (CUR / CREDIT * min(CREDIT * max(OUT, BLEVEL), ((NSUCC - FREE) * (CREDIT / UNLOCK))))), BLEVEL))
+gpp a0.0001 run 8: train 0.95034 val 0.96916 size 27 (raw 27) (19.3 s)  (min(min(NSUCC, (NSUCC / (FREE + UNLOCK) - FREE)), (NSUCC / (CREDIT + UNLOCK) / (CREDIT + UNLOCK) - FREE)) - FREE) / BLEVEL / BLEVEL
+gpp a0.0001 run 9: train 0.95578 val 0.97454 size 29 (raw 29) (26.9 s)  min((READY * min(READY, (0.286 / FREE)) + ((BLEVEL + (READY * OUT)) * min(CUR * (0.286 / FREE), SUCCOUT))), (PEAK - BLEVEL)) / (BLEVEL + FREE)
+gpp alpha 0.0003: sets ready in 2.4 s
+gpp a0.0003 run 0: train 0.97742 val 0.98013 size 9 (raw 9) (12.6 s)  max(max(PEAK / (FREE + BLEVEL), PEAK), SUCCOUT)
+gpp a0.0003 run 1: train 0.96726 val 0.96000 size 25 (raw 25) (18.4 s)  max(((((SUCCOUT + PEAK) - FREE) / (BLEVEL + (FREE * FREE)) + PEAK) - (UNLOCK + CREDIT)) / (BLEVEL + (FREE * FREE)), READY)
+gpp a0.0003 run 2: train 0.96935 val 0.99793 size 17 (raw 17) (15.3 s)  (((NSUCC / max(BLEVEL, FREE) - NSUCC) - FREE) / BLEVEL / max(BLEVEL, CREDIT) - CREDIT)
+gpp a0.0003 run 3: train 0.95914 val 0.95458 size 29 (raw 29) (21.6 s)  (((((OUT - FREE) + READY) + (OUT - FREE)) / (max(UNLOCK, FREE) + 0.714) + (TLEVEL - FREE)) / (BLEVEL / NSUCC) - (max(SUCCOUT, CUR) + CREDIT))
+gpp a0.0003 run 4: train 0.95259 val 0.94811 size 23 (raw 23) (18.5 s)  0.038 / max(BLEVEL, (FREE - min((TLEVEL - FREE) * (PEAK / OUT / OUT) * (CREDIT + NSUCC), (OUT - CREDIT))))
+gpp a0.0003 run 5: train 0.97708 val 0.99916 size 13 (raw 13) (16.7 s)  ((CUR - min(FREE / READY / FREE, BLEVEL)) - (FREE * CUR))
+gpp a0.0003 run 6: train 0.95049 val 0.94077 size 23 (raw 23) (25.8 s)  NSUCC / (min((UNLOCK + (CREDIT / OUT)), FREE) + BLEVEL) / (UNLOCK + max(BLEVEL, (min(IN, (CREDIT / OUT)) / OUT)))
+gpp a0.0003 run 7: train 0.95857 val 0.99563 size 21 (raw 21) (21.3 s)  ((CUR * ((CUR * (READY - (FREE / OUT)) - (CREDIT / (CUR + SUCCOUT))) - BLEVEL) - FREE) - BLEVEL)
+gpp a0.0003 run 8: train 0.96271 val 0.96491 size 19 (raw 19) (20.1 s)  ((BLEVEL + ((OUT - FREE) - FREE)) / BLEVEL / BLEVEL / BLEVEL - (CREDIT + (OUT / BLEVEL)))
+gpp a0.0003 run 9: train 0.95051 val 0.97842 size 23 (raw 23) (22.5 s)  ((min((((READY - (FREE / OUT / OUT)) - UNLOCK) - max(UNLOCK, CREDIT)), (CUR - READY)) - BLEVEL) - (FREE / OUT))
+gpp alpha 0.003: sets ready in 2.4 s
+gpp a0.003 run 0: train 1.01564 val 1.02396 size 3 (raw 3) (8.4 s)  (TLEVEL - FREE)
+gpp a0.003 run 1: train 0.98816 val 0.99093 size 5 (raw 5) (10.5 s)  ((0.798 - BLEVEL) - FREE)
+gpp a0.003 run 2: train 0.98814 val 0.99444 size 5 (raw 5) (10.5 s)  (-0.869 * FREE - BLEVEL)
+gpp a0.003 run 3: train 0.96332 val 0.95840 size 9 (raw 9) (12.4 s)  (min(0.543, (OUT - FREE)) / BLEVEL - FREE)
+gpp a0.003 run 4: train 0.98816 val 0.99093 size 5 (raw 5) (9.8 s)  0.038 / (FREE + BLEVEL)
+gpp a0.003 run 5: train 0.98816 val 0.99093 size 5 (raw 5) (10.2 s)  ((PEAK - BLEVEL) - FREE)
+gpp a0.003 run 6: train 1.01564 val 1.02396 size 3 (raw 3) (8.5 s)  (TLEVEL - FREE)
+gpp a0.003 run 7: train 0.98537 val 0.99895 size 5 (raw 5) (10.2 s)  (FREE / -0.411 - BLEVEL)
+gpp a0.003 run 8: train 0.98571 val 0.99968 size 5 (raw 5) (10.2 s)  (FREE / -0.459 - BLEVEL)
+gpp a0.003 run 9: train 0.99409 val 0.99015 size 5 (raw 5) (10.1 s)  (TLEVEL - FREE) / BLEVEL
+par-evolve: wall 961 s
+simplify GP: size 113 -> 65, train 0.94274 -> 0.94274 (6.5 s)  (min(min(max(FREE, 0.192) / min(UNLOCK, (NSUCC / (NSUCC + IN))), OUT), (IN - UNLOCK)) + ((PEAK - max((IN - UNLOCK), -0.0472)) / 0.497 / (CREDIT + BLEVEL) / max((FREE / OUT / OUT + (BLEVEL + UNLOCK)) / (SUCCOUT + (OUT * NSUCC * NSUCC)), ((FREE / OUT + (BLEVEL + UNLOCK)) / max(IN * UNLOCK, (NSUCC + IN))))))
+par-simplify: wall 8 s
+GPP = a0.001r08 val 0.952462544 train 0.962663942 size 9 (raw 9): (OUT - FREE) / BLEVEL / max(BLEVEL, OUT)
+par-select: wall 0 s
