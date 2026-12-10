@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -18 928 750" width="928" height="750" role="img" aria-labelledby="t d">
+<title id="t">Multi-op groups beat single-op groups only in a large population (1000 evals/op)</title>
+<desc id="d">L − U / pop 32: −0.089 [−0.167, −0.015]; L − U / pop 256: +0.134 [+0.071, +0.200]; L − U / IMS: +0.004 [−0.057, +0.064]; L − U / IMS + ctx: +0.013 [−0.037, +0.076]; L − U / 256 + ctx: +0.115 [+0.061, +0.169]; R − U / pop 32: −0.122 [−0.290, −0.007]; R − U / pop 256: +0.135 [+0.075, +0.192]; R − U / IMS: +0.030 [−0.026, +0.088]; R − U / IMS + ctx: −0.019 [−0.080, +0.052]; R − U / 256 + ctx: +0.122 [+0.064, +0.183]; S − U / pop 32: −0.011 [−0.083, +0.045]; S − U / pop 256: +0.103 [+0.056, +0.151]; S − U / IMS: +0.037 [−0.018, +0.097]; RS − U / pop 32: −0.056 [−0.135, +0.003]; RS − U / pop 256: +0.106 [+0.058, +0.152]; RS − U / IMS: −0.001 [−0.058, +0.056]; O − U / pop 32: −0.191 [−0.311, −0.089]; O − U / pop 256: +0.092 [+0.033, +0.147]; O − U / IMS: +0.019 [−0.042, +0.085]; O − U / IMS + ctx: −0.046 [−0.136, +0.033]; O − U / 256 + ctx: +0.059 [+0.006, +0.120]; RO − U / pop 32: −0.185 [−0.318, −0.073]; RO − U / pop 256: +0.090 [+0.031, +0.155]; RO − U / IMS: −0.059 [−0.138, +0.031]; RO − U / IMS + ctx: −0.077 [−0.188, +0.009]; RO − U / 256 + ctx: +0.072 [+0.011, +0.140]; Opu − U / pop 32: −0.176 [−0.301, −0.073]; Opu − U / pop 256: +0.087 [+0.030, +0.145]; Opu − U / IMS: −0.015 [−0.097, +0.064]; Opu − U / IMS + ctx: −0.045 [−0.091, +0.005]; Opu − U / 256 + ctx: +0.075 [+0.022, +0.129]; ROpu − U / pop 32: −0.210 [−0.364, −0.096]; ROpu − U / pop 256: +0.099 [+0.047, +0.156]; ROpu − U / IMS: −0.026 [−0.084, +0.035]; ROpu − U / IMS + ctx: −0.077 [−0.134, −0.024]; ROpu − U / 256 + ctx: +0.049 [+0.007, +0.093]; Od − U / pop 32: −0.156 [−0.290, −0.055]; Od − U / pop 256: +0.103 [+0.032, +0.167]; Od − U / IMS: +0.001 [−0.058, +0.058]; Od − U / IMS + ctx: −0.058 [−0.105, −0.008]; Od − U / 256 + ctx: +0.092 [+0.030, +0.152]; ROd − U / pop 32: −0.148 [−0.283, −0.041]; ROd − U / pop 256: +0.089 [+0.049, +0.129]; ROd − U / IMS: −0.002 [−0.057, +0.062]; ROd − U / IMS + ctx: −0.043 [−0.101, +0.012]; ROd − U / 256 + ctx: +0.076 [+0.034, +0.119]; Su − U / pop 32: −0.101 [−0.199, −0.016]; Su − U / pop 256: +0.122 [+0.064, +0.181]; Su − U / IMS: +0.066 [+0.017, +0.129]; Su − U / IMS + ctx: −0.008 [−0.046, +0.033]; Su − U / 256 + ctx: +0.112 [+0.050, +0.172]; RSu − U / pop 32: −0.063 [−0.150, +0.008]; RSu − U / pop 256: +0.112 [+0.053, +0.167]; RSu − U / IMS: +0.008 [−0.045, +0.058]; RSu − U / IMS + ctx: −0.009 [−0.062, +0.057]; RSu − U / 256 + ctx: +0.112 [+0.071, +0.160]; Un − U / pop 32: −0.091 [−0.230, −0.001]; Un − U / pop 256: +0.126 [+0.065, +0.188]; Un − U / IMS: +0.080 [+0.027, +0.142]; RUn − U / pop 32: −0.072 [−0.126, −0.026]; RUn − U / pop 256: +0.115 [+0.058, +0.172]; RUn − U / IMS: +0.039 [−0.039, +0.118]</desc>
+<style>
+  svg { --text-1:#191919; --text-2:#666666; --grid:#e3e3e3; --axis:#bdbdbd; --surface:#ffffff; --muted:#a3a3a3; --accent:#257de0;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    svg { --text-1:#efefef; --text-2:#9c9c9c; --grid:#2c2f36; --axis:#4a4f58; --surface:#0d1117; --muted:#6b6f78; --accent:#338ced; }
+  }
+  .t1 { fill: var(--text-1); } .t2 { fill: var(--text-2); } .ttl { font-size: 15px; font-weight: 600; } .lab { font-size: 12.5px; }
+  .sm { font-size: 11.5px; } .num { font-variant-numeric: tabular-nums; } .b { font-weight: 600; }
+  .grid { stroke: var(--grid); stroke-width: 1; } .axis { stroke: var(--axis); stroke-width: 1; }
+</style>
+<rect x="-24" y="-18" width="928" height="750" rx="10" fill="var(--surface)" stroke="var(--grid)"/>
+<text x="0" y="22" class="t1 ttl">Multi-op groups beat single-op groups only in a large population (1000 evals/op)</text>
+<text x="0" y="42" class="t2 lab">GOMEA, 6 graphs × 3 seeds. Each cell: tree from that source − single-op groups (U), same population scheme.</text>
+<text x="0" y="58" class="t2 lab">R* rows are random controls: their gain shows the benefit comes from group structure, not group content.</text>
+<text x="0" y="94" class="t2 sm">Dot and number: mean paired difference in H. Line: 95 % interval. Blue: interval excludes 0. Grid lines every 0.2.</text>
+<text x="0" y="148.0" class="t1 lab">L − U</text>
+<text x="0" y="188.0" class="t1 lab">R − U</text>
+<text x="0" y="228.0" class="t1 lab">S − U</text>
+<text x="0" y="268.0" class="t1 lab">RS − U</text>
+<text x="0" y="308.0" class="t1 lab">O − U</text>
+<text x="0" y="348.0" class="t1 lab">RO − U</text>
+<text x="0" y="388.0" class="t1 lab">Opu − U</text>
+<text x="0" y="428.0" class="t1 lab">ROpu − U</text>
+<text x="0" y="468.0" class="t1 lab">Od − U</text>
+<text x="0" y="508.0" class="t1 lab">ROd − U</text>
+<text x="0" y="548.0" class="t1 lab">Su − U</text>
+<text x="0" y="588.0" class="t1 lab">RSu − U</text>
+<text x="0" y="628.0" class="t1 lab">Un − U</text>
+<text x="0" y="668.0" class="t1 lab">RUn − U</text>
+<text x="289.4" y="114" class="t1 lab b" text-anchor="middle">pop 32</text>
+<line x1="267.2" y1="124" x2="267.2" y2="684" class="grid"/>
+<line x1="304.9" y1="124" x2="304.9" y2="684" class="axis"/>
+<line x1="342.5" y1="124" x2="342.5" y2="684" class="grid"/>
+<text x="304.9" y="700" class="t2 sm" text-anchor="middle">0</text>
+<line x1="273.5" y1="149.0" x2="302.1" y2="149.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="288.1" cy="149.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="288.1" y="141.0" class="t1 sm num" text-anchor="middle">−0.089</text>
+<line x1="250.2" y1="189.0" x2="303.5" y2="189.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="281.9" cy="189.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="281.9" y="181.0" class="t1 sm num" text-anchor="middle">−0.122</text>
+<line x1="289.3" y1="229.0" x2="313.2" y2="229.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="302.9" cy="229.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="302.9" y="221.0" class="t1 sm num" text-anchor="middle">−0.011</text>
+<line x1="279.4" y1="269.0" x2="305.5" y2="269.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="294.2" cy="269.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="294.2" y="261.0" class="t1 sm num" text-anchor="middle">−0.056</text>
+<line x1="246.4" y1="309.0" x2="288.1" y2="309.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="268.8" cy="309.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="268.8" y="301.0" class="t1 sm num" text-anchor="middle">−0.191</text>
+<line x1="245.0" y1="349.0" x2="291.2" y2="349.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="270.0" cy="349.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="270.0" y="341.0" class="t1 sm num" text-anchor="middle">−0.185</text>
+<line x1="248.1" y1="389.0" x2="291.1" y2="389.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="271.7" cy="389.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="271.7" y="381.0" class="t1 sm num" text-anchor="middle">−0.176</text>
+<line x1="236.4" y1="429.0" x2="286.7" y2="429.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="265.4" cy="429.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="265.4" y="421.0" class="t1 sm num" text-anchor="middle">−0.210</text>
+<line x1="250.3" y1="469.0" x2="294.5" y2="469.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="275.4" cy="469.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="275.4" y="461.0" class="t1 sm num" text-anchor="middle">−0.156</text>
+<line x1="251.7" y1="509.0" x2="297.1" y2="509.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="277.0" cy="509.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="277.0" y="501.0" class="t1 sm num" text-anchor="middle">−0.148</text>
+<line x1="267.4" y1="549.0" x2="301.9" y2="549.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="285.9" cy="549.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="285.9" y="541.0" class="t1 sm num" text-anchor="middle">−0.101</text>
+<line x1="276.5" y1="589.0" x2="306.4" y2="589.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="293.1" cy="589.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="293.1" y="581.0" class="t1 sm num" text-anchor="middle">−0.063</text>
+<line x1="261.6" y1="629.0" x2="304.7" y2="629.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="287.7" cy="629.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="287.7" y="621.0" class="t1 sm num" text-anchor="middle">−0.091</text>
+<line x1="281.2" y1="669.0" x2="299.9" y2="669.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="291.2" cy="669.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="291.2" y="661.0" class="t1 sm num" text-anchor="middle">−0.072</text>
+<text x="422.2" y="114" class="t1 lab b" text-anchor="middle">pop 256</text>
+<line x1="400.0" y1="124" x2="400.0" y2="684" class="grid"/>
+<line x1="437.7" y1="124" x2="437.7" y2="684" class="axis"/>
+<line x1="475.3" y1="124" x2="475.3" y2="684" class="grid"/>
+<text x="437.7" y="700" class="t2 sm" text-anchor="middle">0</text>
+<line x1="450.9" y1="149.0" x2="475.2" y2="149.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="462.8" cy="149.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="462.8" y="141.0" class="t1 sm num" text-anchor="middle">+0.134</text>
+<line x1="451.9" y1="189.0" x2="473.8" y2="189.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="463.1" cy="189.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="463.1" y="181.0" class="t1 sm num" text-anchor="middle">+0.135</text>
+<line x1="448.3" y1="229.0" x2="466.0" y2="229.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="457.0" cy="229.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="457.0" y="221.0" class="t1 sm num" text-anchor="middle">+0.103</text>
+<line x1="448.7" y1="269.0" x2="466.2" y2="269.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="457.6" cy="269.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="457.6" y="261.0" class="t1 sm num" text-anchor="middle">+0.106</text>
+<line x1="444.0" y1="309.0" x2="465.3" y2="309.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="455.0" cy="309.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="455.0" y="301.0" class="t1 sm num" text-anchor="middle">+0.092</text>
+<line x1="443.5" y1="349.0" x2="466.9" y2="349.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="454.7" cy="349.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="454.7" y="341.0" class="t1 sm num" text-anchor="middle">+0.090</text>
+<line x1="443.3" y1="389.0" x2="465.1" y2="389.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="454.1" cy="389.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="454.1" y="381.0" class="t1 sm num" text-anchor="middle">+0.087</text>
+<line x1="446.6" y1="429.0" x2="467.0" y2="429.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="456.3" cy="429.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="456.3" y="421.0" class="t1 sm num" text-anchor="middle">+0.099</text>
+<line x1="443.8" y1="469.0" x2="469.1" y2="469.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="457.0" cy="469.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="457.0" y="461.0" class="t1 sm num" text-anchor="middle">+0.103</text>
+<line x1="446.9" y1="509.0" x2="461.9" y2="509.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="454.5" cy="509.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="454.5" y="501.0" class="t1 sm num" text-anchor="middle">+0.089</text>
+<line x1="449.7" y1="549.0" x2="471.8" y2="549.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="460.7" cy="549.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="460.7" y="541.0" class="t1 sm num" text-anchor="middle">+0.122</text>
+<line x1="447.7" y1="589.0" x2="469.1" y2="589.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="458.7" cy="589.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="458.7" y="581.0" class="t1 sm num" text-anchor="middle">+0.112</text>
+<line x1="449.8" y1="629.0" x2="473.1" y2="629.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="461.4" cy="629.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="461.4" y="621.0" class="t1 sm num" text-anchor="middle">+0.126</text>
+<line x1="448.6" y1="669.0" x2="470.1" y2="669.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="459.3" cy="669.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="459.3" y="661.0" class="t1 sm num" text-anchor="middle">+0.115</text>
+<text x="555.0" y="114" class="t1 lab b" text-anchor="middle">IMS</text>
+<line x1="532.8" y1="124" x2="532.8" y2="684" class="grid"/>
+<line x1="570.5" y1="124" x2="570.5" y2="684" class="axis"/>
+<line x1="608.1" y1="124" x2="608.1" y2="684" class="grid"/>
+<text x="570.5" y="700" class="t2 sm" text-anchor="middle">0</text>
+<line x1="559.7" y1="149.0" x2="582.5" y2="149.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="571.2" cy="149.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="571.2" y="141.0" class="t1 sm num" text-anchor="middle">+0.004</text>
+<line x1="565.6" y1="189.0" x2="587.0" y2="189.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="576.2" cy="189.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="576.2" y="181.0" class="t1 sm num" text-anchor="middle">+0.030</text>
+<line x1="567.2" y1="229.0" x2="588.8" y2="229.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="577.4" cy="229.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="577.4" y="221.0" class="t1 sm num" text-anchor="middle">+0.037</text>
+<line x1="559.5" y1="269.0" x2="581.1" y2="269.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="570.3" cy="269.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="570.3" y="261.0" class="t1 sm num" text-anchor="middle">−0.001</text>
+<line x1="562.5" y1="309.0" x2="586.4" y2="309.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="574.0" cy="309.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="574.0" y="301.0" class="t1 sm num" text-anchor="middle">+0.019</text>
+<line x1="544.5" y1="349.0" x2="576.4" y2="349.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="559.4" cy="349.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="559.4" y="341.0" class="t1 sm num" text-anchor="middle">−0.059</text>
+<line x1="552.2" y1="389.0" x2="582.6" y2="389.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="567.6" cy="389.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="567.6" y="381.0" class="t1 sm num" text-anchor="middle">−0.015</text>
+<line x1="554.6" y1="429.0" x2="577.0" y2="429.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="565.6" cy="429.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="565.6" y="421.0" class="t1 sm num" text-anchor="middle">−0.026</text>
+<line x1="559.6" y1="469.0" x2="581.5" y2="469.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="570.6" cy="469.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="570.6" y="461.0" class="t1 sm num" text-anchor="middle">+0.001</text>
+<line x1="559.6" y1="509.0" x2="582.2" y2="509.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="570.1" cy="509.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="570.1" y="501.0" class="t1 sm num" text-anchor="middle">−0.002</text>
+<line x1="573.6" y1="549.0" x2="594.7" y2="549.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="582.9" cy="549.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="582.9" y="541.0" class="t1 sm num" text-anchor="middle">+0.066</text>
+<line x1="562.0" y1="589.0" x2="581.3" y2="589.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="572.0" cy="589.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="572.0" y="581.0" class="t1 sm num" text-anchor="middle">+0.008</text>
+<line x1="575.5" y1="629.0" x2="597.2" y2="629.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="585.5" cy="629.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="585.5" y="621.0" class="t1 sm num" text-anchor="middle">+0.080</text>
+<line x1="563.2" y1="669.0" x2="592.6" y2="669.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="577.9" cy="669.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="577.9" y="661.0" class="t1 sm num" text-anchor="middle">+0.039</text>
+<text x="687.8" y="114" class="t1 lab b" text-anchor="middle">IMS + ctx</text>
+<line x1="665.6" y1="124" x2="665.6" y2="684" class="grid"/>
+<line x1="703.3" y1="124" x2="703.3" y2="684" class="axis"/>
+<line x1="740.9" y1="124" x2="740.9" y2="684" class="grid"/>
+<text x="703.3" y="700" class="t2 sm" text-anchor="middle">0</text>
+<line x1="696.2" y1="149.0" x2="717.5" y2="149.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="705.7" cy="149.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="705.7" y="141.0" class="t1 sm num" text-anchor="middle">+0.013</text>
+<line x1="688.2" y1="189.0" x2="713.0" y2="189.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="699.7" cy="189.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="699.7" y="181.0" class="t1 sm num" text-anchor="middle">−0.019</text>
+<line x1="677.6" y1="309.0" x2="709.5" y2="309.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="694.6" cy="309.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="694.6" y="301.0" class="t1 sm num" text-anchor="middle">−0.046</text>
+<line x1="667.9" y1="349.0" x2="705.0" y2="349.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="688.7" cy="349.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="688.7" y="341.0" class="t1 sm num" text-anchor="middle">−0.077</text>
+<line x1="686.2" y1="389.0" x2="704.2" y2="389.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="694.8" cy="389.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="694.8" y="381.0" class="t1 sm num" text-anchor="middle">−0.045</text>
+<line x1="678.0" y1="429.0" x2="698.7" y2="429.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="688.8" cy="429.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="688.8" y="421.0" class="t1 sm num" text-anchor="middle">−0.077</text>
+<line x1="683.5" y1="469.0" x2="701.7" y2="469.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="692.4" cy="469.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="692.4" y="461.0" class="t1 sm num" text-anchor="middle">−0.058</text>
+<line x1="684.3" y1="509.0" x2="705.6" y2="509.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="695.2" cy="509.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="695.2" y="501.0" class="t1 sm num" text-anchor="middle">−0.043</text>
+<line x1="694.6" y1="549.0" x2="709.5" y2="549.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="701.8" cy="549.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="701.8" y="541.0" class="t1 sm num" text-anchor="middle">−0.008</text>
+<line x1="691.6" y1="589.0" x2="713.9" y2="589.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="701.6" cy="589.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="701.6" y="581.0" class="t1 sm num" text-anchor="middle">−0.009</text>
+<text x="820.6" y="114" class="t1 lab b" text-anchor="middle">256 + ctx</text>
+<line x1="798.4" y1="124" x2="798.4" y2="684" class="grid"/>
+<line x1="836.1" y1="124" x2="836.1" y2="684" class="axis"/>
+<line x1="873.7" y1="124" x2="873.7" y2="684" class="grid"/>
+<text x="836.1" y="700" class="t2 sm" text-anchor="middle">0</text>
+<line x1="847.6" y1="149.0" x2="868.0" y2="149.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="857.8" cy="149.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="857.8" y="141.0" class="t1 sm num" text-anchor="middle">+0.115</text>
+<line x1="848.1" y1="189.0" x2="870.5" y2="189.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="859.0" cy="189.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="859.0" y="181.0" class="t1 sm num" text-anchor="middle">+0.122</text>
+<line x1="837.1" y1="309.0" x2="858.7" y2="309.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="847.2" cy="309.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="847.2" y="301.0" class="t1 sm num" text-anchor="middle">+0.059</text>
+<line x1="838.1" y1="349.0" x2="862.4" y2="349.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="849.6" cy="349.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="849.6" y="341.0" class="t1 sm num" text-anchor="middle">+0.072</text>
+<line x1="840.1" y1="389.0" x2="860.4" y2="389.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="850.2" cy="389.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="850.2" y="381.0" class="t1 sm num" text-anchor="middle">+0.075</text>
+<line x1="837.4" y1="429.0" x2="853.5" y2="429.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="845.4" cy="429.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="845.4" y="421.0" class="t1 sm num" text-anchor="middle">+0.049</text>
+<line x1="841.6" y1="469.0" x2="864.7" y2="469.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="853.4" cy="469.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="853.4" y="461.0" class="t1 sm num" text-anchor="middle">+0.092</text>
+<line x1="842.5" y1="509.0" x2="858.5" y2="509.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="850.3" cy="509.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="850.3" y="501.0" class="t1 sm num" text-anchor="middle">+0.076</text>
+<line x1="845.5" y1="549.0" x2="868.4" y2="549.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="857.2" cy="549.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="857.2" y="541.0" class="t1 sm num" text-anchor="middle">+0.112</text>
+<line x1="849.4" y1="589.0" x2="866.2" y2="589.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="857.2" cy="589.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="857.2" y="581.0" class="t1 sm num" text-anchor="middle">+0.112</text>
+</svg>

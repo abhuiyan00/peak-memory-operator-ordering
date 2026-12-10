@@ -20,7 +20,7 @@ WHAT = {"edge": "ops joined by an edge", "comparable": "ops ordered by the graph
         "L": "learned from good orders (round 1)", "O": "static lifetime overlap, unordered pairs", "Op": "live together at the peak, random orders",
         "Opu": "the same, unordered pairs only", "Od": "live together at the peak, good orders, unordered", "Od_all": "the same, all pairs",
         "Su": "graph distance, unordered pairs only", "Un": "1 for every unordered pair"}
-PAIRS = [("Su", "RSu"), ("Un", "RUn"), ("O", "RO"), ("Opu", "ROpu"), ("Op", "ROp"), ("Od", "ROd"), ("S", "RS"), ("L", "R")]
+PAIRS = [("Su", "RSu"), ("Un", "RUn"), ("O", "RO"), ("Op", "ROp"), ("Opu", "ROpu"), ("Od", "ROd"), ("S", "RS"), ("L", "R")]
 
 
 def write(name, svg):
@@ -42,18 +42,29 @@ def mechanism():
                   srcs, panels, subs=[WHAT.get(s, s) for s in srcs], left=270, rh=30)
 
 
+VARIANTS = [("f32", "pop 32"), ("f256", "pop 256"), ("ims", "IMS"), ("t8.ims", "IMS, groups ≤ 8"), ("ims.ctx", "IMS + ctx"), ("f256.ctx", "256 + ctx")]
+
+
+def grid(D, pairs, cols):
+    return [[(lambda x, y: D.contrast(x, y)[:3] if x in D.H and y in D.H else None)(a.format(v), b.format(v)) for v, _ in cols] for a, b in pairs]
+
+
 def controls(D, b):
-    variants = [v for v in ("f32", "f256", "ims", "ims.ctx", "f256.ctx") if f"gomU.{v}" in D.H or f"gomL.{v}" in D.H]
-    rows = []
-    for a, r in PAIRS:
-        rows.append(f"{a} − {r}: {WHAT.get(a, a)} − same groups, labels permuted")
-        for v in variants:
-            x, y = f"gom{a}.{v}", f"gom{r}.{v}"
-            if x in D.H and y in D.H:
-                rows.append(F.crow(D.contrast(x, y), v, f"{D.stat(x, 'generations'):.0f} generations"))
-    return F.forest(f"Does any linkage source beat its size-matched random control? ({b} evals/op)",
-                    ["GOMEA on 6 graphs × 3 seeds. Variants: population 32 or 256, IMS, and with window + seed (ctx).",
-                     "Random control: the same tree with op labels permuted, so only the content of the groups differs."], rows)
+    cells = grid(D, [(f"gom{a}.{{}}", f"gom{r}.{{}}") for a, r in PAIRS], VARIANTS)
+    return F.forest_grid(f"No linkage source reliably beats the same groups with labels permuted ({b} evals/op)",
+                         ["GOMEA, 6 graphs × 3 seeds. Each cell: source − its size-matched random control (same tree, op labels permuted).",
+                          "Columns: population 32 or 256, IMS, IMS with groups of at most 8 ops, and with window + seed (ctx)."],
+                         [f"{a} − {r}" for a, r in PAIRS], [n for _, n in VARIANTS], cells, subs=[WHAT[a] for a, _ in PAIRS], left=290)
+
+
+def structure(D, b):
+    srcs = ["L", "R", "S", "RS", "O", "RO", "Opu", "ROpu", "Od", "ROd", "Su", "RSu", "Un", "RUn"]
+    cols = [v for v in VARIANTS if v[0] != "t8.ims"]
+    cells = grid(D, [(f"gom{k}.{{}}", "gomU.{}") for k in srcs], cols)
+    return F.forest_grid(f"Multi-op groups beat single-op groups only in a large population ({b} evals/op)",
+                         ["GOMEA, 6 graphs × 3 seeds. Each cell: tree from that source − single-op groups (U), same population scheme.",
+                          "R* rows are random controls: their gain shows the benefit comes from group structure, not group content."],
+                         [f"{k} − U" for k in srcs], [n for _, n in cols], cells)
 
 
 if __name__ == "__main__":
@@ -62,4 +73,6 @@ if __name__ == "__main__":
     for b in (1000, 10000):
         p = os.path.join(HERE, "res", f"ol_{b}.csv")
         if os.path.exists(p):
-            write(f"controls_{b}.svg", controls(cmp.Data(p), b))
+            D = cmp.Data(p)
+            write(f"controls_{b}.svg", controls(D, b))
+            write(f"structure_{b}.svg", structure(D, b))

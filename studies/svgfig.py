@@ -118,6 +118,47 @@ def forest(title, sub, rows, mei=None, W=880, xlabel="difference in mean H (head
     return "\n".join(o)
 
 
+def forest_grid(title, sub, rows, cols, cells, subs=None, W=880, left=230, rh=40, gap=14):
+    """Small-multiple forest: cells[r][c] = (d, lo, hi) or None; one shared x scale, one panel per column."""
+    vals = [v for row in cells for c in row if c for v in c]
+    lo, hi = min(0.0, *vals), max(0.0, *vals)
+    pad = 0.06 * (hi - lo or 1)
+    lo, hi = lo - pad, hi + pad
+    o, y = heading(title, sub)
+    top = y + 50
+    H = top + rh * len(rows) + 30
+    pw = (W - left - gap * (len(cols) - 1)) / len(cols)
+    o = frame(W, H, title, "; ".join(f"{rows[r]} / {cols[c]}: {num(x[0])} [{num(x[1])}, {num(x[2])}]"
+                                     for r in range(len(rows)) for c in range(len(cols)) if (x := cells[r][c]))) + o
+    tv, step = ticks(lo, hi, 4)
+    o.append(f'<text x="0" y="{top - 30}" class="t2 sm">Dot and number: mean paired difference in H. Line: 95 % interval. Blue: interval excludes 0. '
+             f'Grid lines every {step:g}.</text>')
+    for k, l in enumerate(rows):
+        yy = top + k * rh
+        o.append(f'<text x="0" y="{yy + rh / 2 + (0 if subs else 4):.1f}" class="t1 lab">{esc(l)}</text>')
+        if subs:
+            o.append(f'<text x="0" y="{yy + rh / 2 + 13:.1f}" class="t2 sm">{esc(subs[k])}</text>')
+    for c, cname in enumerate(cols):
+        x0 = left + c * (pw + gap)
+        sx = lambda v: x0 + (v - lo) / (hi - lo) * pw
+        o.append(f'<text x="{x0 + pw / 2:.1f}" y="{top - 10}" class="t1 lab b" text-anchor="middle">{esc(cname)}</text>')
+        for v in tv:
+            o.append(f'<line x1="{sx(v):.1f}" y1="{top}" x2="{sx(v):.1f}" y2="{top + rh * len(rows)}" class="{"axis" if v == 0 else "grid"}"/>')
+        o.append(f'<text x="{sx(0):.1f}" y="{top + rh * len(rows) + 16}" class="t2 sm" text-anchor="middle">0</text>')
+        for r in range(len(rows)):
+            x = cells[r][c]
+            if not x:
+                continue
+            d, a, b = x
+            cy = top + r * rh + rh / 2 + 5
+            col = "var(--accent)" if a > 0 or b < 0 else "var(--muted)"
+            o.append(f'<line x1="{sx(a):.1f}" y1="{cy:.1f}" x2="{sx(b):.1f}" y2="{cy:.1f}" stroke="{col}" stroke-width="2" stroke-linecap="round"/>')
+            o.append(f'<circle cx="{sx(d):.1f}" cy="{cy:.1f}" r="4" fill="{col}" stroke="var(--surface)" stroke-width="2"/>')
+            o.append(f'<text x="{sx(d):.1f}" y="{cy - 8:.1f}" class="t1 sm num" text-anchor="middle">{num(d)}</text>')
+    o.append("</svg>")
+    return "\n".join(o)
+
+
 def bars(title, sub, labels, panels, subs=None, nd=3, W=880, left=230, rh=24, gap=28):
     """labels: row names, shared by all panels; panels: (panel title, values, emph flags); subs: optional second label line."""
     o, y = heading(title, sub)
@@ -204,7 +245,8 @@ if __name__ == "__main__":
                                   dict(label="b", d=-0.1, lo=-0.2, hi=-0.03, wtl="0/0/4")], mei=0.05)
     b = bars("Example", ["sub", "sub 2"], ["a", "b"], [("p1", [0.5, -0.2], [True, False]), ("p2", [0.1, 0.3], [False, True])])
     l = lines("Example", "sub", ["16", "32", "IMS"], [("A", [[0.5, 0.6, 0.7], [0.6, None, 0.8]])], ["1000", "10000"], split=2)
-    for s in (f, b, l):
+    g = forest_grid("Example", "sub", ["r1", "r2"], ["c1", "c2"], [[(0.01, -0.02, 0.04), None], [(-0.1, -0.2, -0.05), (0.2, 0.1, 0.3)]])
+    for s in (f, b, l, g):
         ET.fromstring(s)
     assert "−0.100" in f and "minimum effect" in f
     print("svgfig selftest: ok")
