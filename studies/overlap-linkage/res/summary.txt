@@ -1,0 +1,284 @@
+=== Mechanism: Spearman correlation of each similarity source with measured (direction-flip) linkage, mean of 3 graphs per cell ===
+all pairs:
+  source       randwire-n24-uniform  randwire-n50-uniform   randwire-n50-skewed    layered-n50-skewed    pumpkin-n24-skewed    cells3-n50-uniform    mean
+  edge                       -0.254                -0.176                -0.146                -0.085                -0.131                -0.063  -0.143
+  comparable                 -0.660                -0.423                -0.435                -0.527                -0.294                -0.443  -0.463
+  S                          -0.186                -0.045                -0.060                 0.193                -0.084                 0.168  -0.002
+  L                          -0.283                -0.215                -0.166                -0.141                -0.227                -0.074  -0.184
+  O                           0.634                 0.362                 0.369                 0.528                 0.283                 0.433   0.435
+  Op                          0.325                 0.181                 0.228                 0.235                 0.149                 0.165   0.214
+  Opu                         0.630                 0.376                 0.423                 0.404                 0.223                 0.288   0.391
+  Od                          0.594                 0.290                 0.305                 0.206                 0.093                 0.249   0.289
+  Od_all                      0.309                 0.085                 0.137                 0.141                 0.065                 0.168   0.151
+  Su                          0.669                 0.458                 0.454                 0.559                 0.302                 0.474   0.486
+  Un                          0.660                 0.423                 0.435                 0.527                 0.294                 0.443   0.463
+unordered pairs only:
+  source       randwire-n24-uniform  randwire-n50-uniform   randwire-n50-skewed    layered-n50-skewed    pumpkin-n24-skewed    cells3-n50-uniform    mean
+  edge                        0.000                 0.000                 0.000                 0.000                 0.000                 0.000   0.000
+  comparable                  0.000                 0.000                 0.000                 0.000                 0.000                 0.000   0.000
+  S                           0.168                 0.204                 0.163                 0.316                 0.100                 0.274   0.204
+  L                          -0.130                -0.046                -0.019                -0.136                -0.058                -0.086  -0.079
+  O                           0.013                 0.004                -0.057                 0.060                 0.074                 0.004   0.016
+  Op                          0.050                 0.064                 0.132                 0.022                 0.100                -0.028   0.057
+  Opu                         0.050                 0.064                 0.132                 0.022                 0.100                -0.028   0.057
+  Od                          0.157                 0.026                 0.094                 0.101                 0.027                 0.074   0.080
+  Od_all                      0.157                 0.026                 0.094                 0.101                 0.027                 0.074   0.080
+  Su                          0.168                 0.204                 0.163                 0.316                 0.100                 0.274   0.204
+  Un                          0.000                 0.000                 0.000                 0.000                 0.000                 0.000   0.000
+
+=== 1000 evals/op: 85 configs, 6 graphs, 1530 runs ===
+
+Mean H, linkage x variant:
+  link         f32      f256       ims    t8.ims   ims.ctx  f256.ctx  gens f32 gens f256  gens ims  pops ims
+  U          0.735     0.681     0.671         -     0.782     0.700        29         4        67       3.9
+  S          0.724     0.784     0.708         -         -         -        14         2        27       3.7
+  RS         0.678     0.786     0.670         -         -         -        15         2        27       3.8
+  L          0.646     0.814     0.675     0.732     0.796     0.815        15         2        23       3.9
+  R          0.613     0.816     0.701     0.667     0.764     0.822        15         2        24       4.0
+  O          0.543     0.772     0.690     0.692     0.736     0.759        16         2        18       4.4
+  RO         0.550     0.771     0.612     0.679     0.705     0.772        15         2        21       4.0
+  Op         0.525     0.761     0.626         -         -         -        14         2        20       4.0
+  ROp        0.513     0.759     0.620         -         -         -        14         2        21       3.8
+  Opu        0.559     0.768     0.656     0.695     0.738     0.775        14         2        20       4.0
+  ROpu       0.525     0.780     0.645     0.672     0.706     0.749        13         2        21       3.9
+  Od         0.579     0.783     0.672     0.639     0.725     0.792        15         2        22       4.0
+  ROd        0.587     0.770     0.669     0.643     0.740     0.775        15         2        23       4.0
+  Su         0.634     0.803     0.737     0.687     0.774     0.812        16         2        21       4.0
+  RSu        0.672     0.792     0.679     0.691     0.774     0.812        15         2        24       3.8
+  Un         0.644     0.807     0.751         -         -         -        16         2        20       4.0
+  RUn        0.663     0.795     0.710         -         -         -        15         2        22       4.1
+  gaW.f32: 0.867
+  gaW.ims: 0.914
+
+Each source against its size-matched random control, mean H difference [95 % two-level bootstrap], W/T/L:
+ f32:
+  gomS.f32           vs gomRS.f32          +0.046 [-0.002, +0.092]  6/0/0
+  gomL.f32           vs gomR.f32           +0.033 [-0.069, +0.160]  3/0/3
+  gomO.f32           vs gomRO.f32          -0.006 [-0.091, +0.082]  2/0/4
+  gomOp.f32          vs gomROp.f32         +0.012 [-0.080, +0.103]  4/0/2
+  gomOpu.f32         vs gomROpu.f32        +0.033 [-0.025, +0.104]  5/0/1
+  gomOd.f32          vs gomROd.f32         -0.009 [-0.099, +0.068]  3/0/3
+  gomSu.f32          vs gomRSu.f32         -0.038 [-0.099, +0.019]  1/0/5
+  gomUn.f32          vs gomRUn.f32         -0.019 [-0.142, +0.073]  4/0/2
+ f256:
+  gomS.f256          vs gomRS.f256         -0.003 [-0.018, +0.014]  2/1/3
+  gomL.f256          vs gomR.f256          -0.002 [-0.037, +0.032]  3/0/3
+  gomO.f256          vs gomRO.f256         +0.002 [-0.043, +0.041]  3/0/3
+  gomOp.f256         vs gomROp.f256        +0.003 [-0.053, +0.067]  3/0/3
+  gomOpu.f256        vs gomROpu.f256       -0.012 [-0.079, +0.042]  3/0/3
+  gomOd.f256         vs gomROd.f256        +0.013 [-0.036, +0.061]  4/1/1
+  gomSu.f256         vs gomRSu.f256        +0.011 [-0.014, +0.036]  4/0/2
+  gomUn.f256         vs gomRUn.f256        +0.011 [-0.023, +0.053]  5/0/1
+ ims:
+  gomS.ims           vs gomRS.ims          +0.038 [-0.014, +0.106]  4/0/2
+  gomL.ims           vs gomR.ims           -0.026 [-0.079, +0.028]  2/0/4
+  gomO.ims           vs gomRO.ims          +0.078 [+0.024, +0.132]  6/0/0
+  gomOp.ims          vs gomROp.ims         +0.006 [-0.065, +0.072]  3/0/3
+  gomOpu.ims         vs gomROpu.ims        +0.011 [-0.065, +0.079]  3/0/3
+  gomOd.ims          vs gomROd.ims         +0.003 [-0.044, +0.048]  3/0/3
+  gomSu.ims          vs gomRSu.ims         +0.058 [+0.010, +0.123]  6/0/0
+  gomUn.ims          vs gomRUn.ims         +0.041 [-0.024, +0.123]  4/1/1
+ t8.ims:
+  gomL.t8.ims        vs gomR.t8.ims        +0.066 [+0.013, +0.121]  5/0/1
+  gomO.t8.ims        vs gomRO.t8.ims       +0.013 [-0.036, +0.067]  3/0/3
+  gomOpu.t8.ims      vs gomROpu.t8.ims     +0.023 [-0.031, +0.069]  4/0/2
+  gomOd.t8.ims       vs gomROd.t8.ims      -0.003 [-0.062, +0.058]  2/0/4
+  gomSu.t8.ims       vs gomRSu.t8.ims      -0.004 [-0.071, +0.060]  3/0/3
+ ims.ctx:
+  gomL.ims.ctx       vs gomR.ims.ctx       +0.032 [-0.010, +0.078]  4/1/1
+  gomO.ims.ctx       vs gomRO.ims.ctx      +0.031 [-0.016, +0.092]  3/1/2
+  gomOpu.ims.ctx     vs gomROpu.ims.ctx    +0.032 [+0.001, +0.068]  5/0/1
+  gomOd.ims.ctx      vs gomROd.ims.ctx     -0.015 [-0.052, +0.024]  2/0/4
+  gomSu.ims.ctx      vs gomRSu.ims.ctx     +0.001 [-0.035, +0.036]  4/0/2
+ f256.ctx:
+  gomL.f256.ctx      vs gomR.f256.ctx      -0.006 [-0.033, +0.022]  2/1/3
+  gomO.f256.ctx      vs gomRO.f256.ctx     -0.013 [-0.104, +0.060]  4/0/2
+  gomOpu.f256.ctx    vs gomROpu.f256.ctx   +0.025 [-0.018, +0.072]  4/0/2
+  gomOd.f256.ctx     vs gomROd.f256.ctx    +0.016 [-0.026, +0.060]  4/0/2
+  gomSu.f256.ctx     vs gomRSu.f256.ctx    -0.000 [-0.041, +0.039]  3/0/3
+
+Against single-op groups (U) and against the GA winner:
+  gomL.f32           vs gomU.f32           -0.089 [-0.167, -0.015]  1/0/5
+  gomO.f32           vs gomU.f32           -0.191 [-0.311, -0.089]  0/0/6
+  gomOpu.f32         vs gomU.f32           -0.176 [-0.301, -0.073]  0/0/6
+  gomOd.f32          vs gomU.f32           -0.156 [-0.290, -0.055]  0/0/6
+  gomSu.f32          vs gomU.f32           -0.101 [-0.199, -0.016]  1/0/5
+  gomUn.f32          vs gomU.f32           -0.091 [-0.230, -0.001]  1/0/5
+  gomL.f256          vs gomU.f256          +0.134 [+0.071, +0.200]  6/0/0
+  gomO.f256          vs gomU.f256          +0.092 [+0.033, +0.147]  6/0/0
+  gomOpu.f256        vs gomU.f256          +0.087 [+0.030, +0.145]  6/0/0
+  gomOd.f256         vs gomU.f256          +0.103 [+0.032, +0.167]  5/0/1
+  gomSu.f256         vs gomU.f256          +0.122 [+0.064, +0.181]  6/0/0
+  gomUn.f256         vs gomU.f256          +0.126 [+0.065, +0.188]  6/0/0
+  gomL.ims           vs gomU.ims           +0.004 [-0.057, +0.064]  3/0/3
+  gomO.ims           vs gomU.ims           +0.019 [-0.042, +0.085]  2/1/3
+  gomOpu.ims         vs gomU.ims           -0.015 [-0.097, +0.064]  3/0/3
+  gomOd.ims          vs gomU.ims           +0.001 [-0.058, +0.058]  4/0/2
+  gomSu.ims          vs gomU.ims           +0.066 [+0.017, +0.129]  6/0/0
+  gomUn.ims          vs gomU.ims           +0.080 [+0.027, +0.142]  6/0/0
+  gomL.ims.ctx       vs gomU.ims.ctx       +0.013 [-0.037, +0.076]  2/1/3
+  gomO.ims.ctx       vs gomU.ims.ctx       -0.046 [-0.136, +0.033]  2/0/4
+  gomOpu.ims.ctx     vs gomU.ims.ctx       -0.045 [-0.091, +0.005]  1/0/5
+  gomOd.ims.ctx      vs gomU.ims.ctx       -0.058 [-0.105, -0.008]  1/0/5
+  gomSu.ims.ctx      vs gomU.ims.ctx       -0.008 [-0.046, +0.033]  2/0/4
+  gomL.f256.ctx      vs gomU.f256.ctx      +0.115 [+0.061, +0.169]  6/0/0
+  gomO.f256.ctx      vs gomU.f256.ctx      +0.059 [+0.006, +0.120]  5/0/1
+  gomOpu.f256.ctx    vs gomU.f256.ctx      +0.075 [+0.022, +0.129]  6/0/0
+  gomOd.f256.ctx     vs gomU.f256.ctx      +0.092 [+0.030, +0.152]  6/0/0
+  gomSu.f256.ctx     vs gomU.f256.ctx      +0.112 [+0.050, +0.172]  6/0/0
+  gomU.ims.ctx       vs gaW.ims            -0.132 [-0.210, -0.063]  0/0/6
+  gomU.ims.ctx       vs gaW.f32            -0.085 [-0.157, -0.031]  0/0/6
+  gomU.f256.ctx      vs gaW.ims            -0.215 [-0.302, -0.125]  0/0/6
+  gomU.f256.ctx      vs gaW.f32            -0.168 [-0.240, -0.097]  0/0/6
+  gomL.ims.ctx       vs gaW.ims            -0.119 [-0.181, -0.060]  0/0/6
+  gomL.ims.ctx       vs gaW.f32            -0.072 [-0.130, -0.012]  1/0/5
+  gomL.f256.ctx      vs gaW.ims            -0.099 [-0.188, -0.025]  0/0/6
+  gomL.f256.ctx      vs gaW.f32            -0.052 [-0.138, +0.012]  2/0/4
+  gomSu.ims.ctx      vs gaW.ims            -0.140 [-0.201, -0.073]  0/0/6
+  gomSu.ims.ctx      vs gaW.f32            -0.093 [-0.151, -0.041]  0/0/6
+  gomSu.f256.ctx     vs gaW.ims            -0.103 [-0.208, -0.022]  0/0/6
+  gomSu.f256.ctx     vs gaW.f32            -0.056 [-0.153, +0.004]  1/1/4
+  gomOd.ims.ctx      vs gaW.ims            -0.190 [-0.256, -0.124]  0/0/6
+  gomOd.ims.ctx      vs gaW.f32            -0.143 [-0.197, -0.090]  0/0/6
+  gomOd.f256.ctx     vs gaW.ims            -0.123 [-0.220, -0.045]  0/0/6
+  gomOd.f256.ctx     vs gaW.f32            -0.076 [-0.168, -0.013]  1/0/5
+  gomOpu.ims.ctx     vs gaW.ims            -0.177 [-0.250, -0.105]  0/0/6
+  gomOpu.ims.ctx     vs gaW.f32            -0.130 [-0.189, -0.072]  0/0/6
+  gomOpu.f256.ctx    vs gaW.ims            -0.140 [-0.238, -0.057]  0/0/6
+  gomOpu.f256.ctx    vs gaW.f32            -0.093 [-0.178, -0.029]  1/0/5
+
+Truncated trees (subsets of at most 8 ops) against full trees, IMS:
+  gomL.t8.ims        vs gomL.ims           +0.057 [+0.006, +0.116]  5/0/1
+  gomO.t8.ims        vs gomO.ims           +0.002 [-0.033, +0.039]  3/1/2
+  gomOpu.t8.ims      vs gomOpu.ims         +0.039 [-0.028, +0.110]  3/1/2
+  gomOd.t8.ims       vs gomOd.ims          -0.032 [-0.079, +0.014]  2/0/4
+  gomSu.t8.ims       vs gomSu.ims          -0.050 [-0.119, +0.008]  1/0/5
+
+=== 10000 evals/op: 85 configs, 6 graphs, 1530 runs ===
+
+Mean H, linkage x variant:
+  link         f32      f256       ims    t8.ims   ims.ctx  f256.ctx  gens f32 gens f256  gens ims  pops ims
+  U          0.771     0.864     0.840         -     0.881     0.882       186        34       208       6.2
+  S          0.724     0.831     0.837         -         -         -        93        18        73       6.2
+  RS         0.680     0.848     0.825         -         -         -        99        18        75       6.1
+  L          0.646     0.838     0.856     0.858     0.895     0.854       143        19        57       6.8
+  R          0.613     0.823     0.841     0.851     0.879     0.855       148        17        65       6.4
+  O          0.543     0.773     0.798     0.832     0.839     0.761       158        20        40       7.1
+  RO         0.550     0.772     0.802     0.847     0.852     0.782       141        19        47       7.0
+  Op         0.525     0.764     0.770         -         -         -       122        17        48       6.7
+  ROp        0.513     0.767     0.781         -         -         -       112        17        53       6.8
+  Opu        0.559     0.775     0.793     0.849     0.813     0.784       124        16        48       6.9
+  ROpu       0.525     0.785     0.784     0.833     0.805     0.777       110        16        52       6.7
+  Od         0.579     0.784     0.806     0.846     0.818     0.802       157        19        50       7.0
+  ROd        0.587     0.784     0.818     0.823     0.852     0.787       157        19        54       7.0
+  Su         0.634     0.828     0.843     0.852     0.864     0.828       158        20        52       7.0
+  RSu        0.672     0.823     0.820     0.829     0.867     0.839       140        19        62       6.5
+  Un         0.644     0.822     0.835         -         -         -       158        20        49       7.0
+  RUn        0.663     0.812     0.837         -         -         -       139        19        53       6.9
+  gaW.f32: 0.888
+  gaW.ims: 0.918
+
+Each source against its size-matched random control, mean H difference [95 % two-level bootstrap], W/T/L:
+ f32:
+  gomS.f32           vs gomRS.f32          +0.044 [-0.004, +0.091]  6/0/0
+  gomL.f32           vs gomR.f32           +0.033 [-0.069, +0.160]  3/0/3
+  gomO.f32           vs gomRO.f32          -0.006 [-0.091, +0.082]  2/0/4
+  gomOp.f32          vs gomROp.f32         +0.012 [-0.080, +0.103]  4/0/2
+  gomOpu.f32         vs gomROpu.f32        +0.033 [-0.025, +0.104]  5/0/1
+  gomOd.f32          vs gomROd.f32         -0.009 [-0.099, +0.068]  3/0/3
+  gomSu.f32          vs gomRSu.f32         -0.038 [-0.099, +0.019]  1/0/5
+  gomUn.f32          vs gomRUn.f32         -0.019 [-0.142, +0.073]  4/0/2
+ f256:
+  gomS.f256          vs gomRS.f256         -0.017 [-0.063, +0.015]  2/1/3
+  gomL.f256          vs gomR.f256          +0.015 [-0.018, +0.055]  3/1/2
+  gomO.f256          vs gomRO.f256         +0.001 [-0.043, +0.041]  3/0/3
+  gomOp.f256         vs gomROp.f256        -0.002 [-0.061, +0.065]  3/0/3
+  gomOpu.f256        vs gomROpu.f256       -0.010 [-0.079, +0.049]  2/1/3
+  gomOd.f256         vs gomROd.f256        +0.000 [-0.043, +0.042]  3/2/1
+  gomSu.f256         vs gomRSu.f256        +0.005 [-0.024, +0.036]  3/0/3
+  gomUn.f256         vs gomRUn.f256        +0.010 [-0.019, +0.046]  4/0/2
+ ims:
+  gomS.ims           vs gomRS.ims          +0.012 [-0.004, +0.030]  5/0/1
+  gomL.ims           vs gomR.ims           +0.016 [-0.015, +0.055]  4/0/2
+  gomO.ims           vs gomRO.ims          -0.004 [-0.054, +0.045]  2/0/4
+  gomOp.ims          vs gomROp.ims         -0.011 [-0.036, +0.017]  2/0/4
+  gomOpu.ims         vs gomROpu.ims        +0.009 [-0.028, +0.049]  2/1/3
+  gomOd.ims          vs gomROd.ims         -0.012 [-0.053, +0.020]  2/0/4
+  gomSu.ims          vs gomRSu.ims         +0.023 [-0.001, +0.056]  4/2/0
+  gomUn.ims          vs gomRUn.ims         -0.002 [-0.029, +0.014]  4/1/1
+ t8.ims:
+  gomL.t8.ims        vs gomR.t8.ims        +0.007 [-0.009, +0.028]  2/1/3
+  gomO.t8.ims        vs gomRO.t8.ims       -0.015 [-0.037, +0.001]  0/1/5
+  gomOpu.t8.ims      vs gomROpu.t8.ims     +0.016 [-0.019, +0.058]  4/0/2
+  gomOd.t8.ims       vs gomROd.t8.ims      +0.023 [-0.008, +0.063]  3/2/1
+  gomSu.t8.ims       vs gomRSu.t8.ims      +0.023 [-0.007, +0.055]  4/0/2
+ ims.ctx:
+  gomL.ims.ctx       vs gomR.ims.ctx       +0.016 [+0.001, +0.036]  5/1/0
+  gomO.ims.ctx       vs gomRO.ims.ctx      -0.012 [-0.047, +0.022]  2/0/4
+  gomOpu.ims.ctx     vs gomROpu.ims.ctx    +0.009 [-0.034, +0.053]  3/0/3
+  gomOd.ims.ctx      vs gomROd.ims.ctx     -0.034 [-0.079, +0.002]  1/0/5
+  gomSu.ims.ctx      vs gomRSu.ims.ctx     -0.003 [-0.028, +0.017]  2/2/2
+ f256.ctx:
+  gomL.f256.ctx      vs gomR.f256.ctx      -0.001 [-0.039, +0.043]  3/0/3
+  gomO.f256.ctx      vs gomRO.f256.ctx     -0.021 [-0.117, +0.056]  3/1/2
+  gomOpu.f256.ctx    vs gomROpu.f256.ctx   +0.007 [-0.034, +0.052]  3/0/3
+  gomOd.f256.ctx     vs gomROd.f256.ctx    +0.015 [-0.027, +0.055]  4/0/2
+  gomSu.f256.ctx     vs gomRSu.f256.ctx    -0.011 [-0.046, +0.019]  2/1/3
+
+Against single-op groups (U) and against the GA winner:
+  gomL.f32           vs gomU.f32           -0.125 [-0.199, -0.054]  0/0/6
+  gomO.f32           vs gomU.f32           -0.227 [-0.339, -0.126]  0/0/6
+  gomOpu.f32         vs gomU.f32           -0.212 [-0.328, -0.117]  0/0/6
+  gomOd.f32          vs gomU.f32           -0.192 [-0.320, -0.094]  0/0/6
+  gomSu.f32          vs gomU.f32           -0.137 [-0.227, -0.060]  0/0/6
+  gomUn.f32          vs gomU.f32           -0.127 [-0.261, -0.037]  0/0/6
+  gomL.f256          vs gomU.f256          -0.026 [-0.088, +0.028]  2/0/4
+  gomO.f256          vs gomU.f256          -0.091 [-0.144, -0.043]  0/0/6
+  gomOpu.f256        vs gomU.f256          -0.089 [-0.154, -0.032]  0/0/6
+  gomOd.f256         vs gomU.f256          -0.079 [-0.130, -0.040]  0/0/6
+  gomSu.f256         vs gomU.f256          -0.036 [-0.099, +0.008]  1/0/5
+  gomUn.f256         vs gomU.f256          -0.041 [-0.099, +0.003]  0/0/6
+  gomL.ims           vs gomU.ims           +0.016 [-0.019, +0.052]  5/0/1
+  gomO.ims           vs gomU.ims           -0.042 [-0.085, +0.003]  2/0/4
+  gomOpu.ims         vs gomU.ims           -0.047 [-0.079, -0.018]  0/0/6
+  gomOd.ims          vs gomU.ims           -0.034 [-0.072, -0.001]  2/0/4
+  gomSu.ims          vs gomU.ims           +0.003 [-0.029, +0.028]  4/1/1
+  gomUn.ims          vs gomU.ims           -0.005 [-0.038, +0.019]  4/0/2
+  gomL.ims.ctx       vs gomU.ims.ctx       +0.014 [-0.009, +0.048]  3/2/1
+  gomO.ims.ctx       vs gomU.ims.ctx       -0.042 [-0.080, -0.002]  2/0/4
+  gomOpu.ims.ctx     vs gomU.ims.ctx       -0.067 [-0.113, -0.026]  1/0/5
+  gomOd.ims.ctx      vs gomU.ims.ctx       -0.063 [-0.108, -0.020]  0/0/6
+  gomSu.ims.ctx      vs gomU.ims.ctx       -0.017 [-0.046, +0.004]  2/1/3
+  gomL.f256.ctx      vs gomU.f256.ctx      -0.028 [-0.085, +0.009]  0/1/5
+  gomO.f256.ctx      vs gomU.f256.ctx      -0.121 [-0.206, -0.042]  0/0/6
+  gomOpu.f256.ctx    vs gomU.f256.ctx      -0.098 [-0.162, -0.046]  0/0/6
+  gomOd.f256.ctx     vs gomU.f256.ctx      -0.080 [-0.145, -0.032]  0/0/6
+  gomSu.f256.ctx     vs gomU.f256.ctx      -0.054 [-0.128, -0.003]  0/1/5
+  gomU.ims.ctx       vs gaW.ims            -0.037 [-0.081, -0.003]  0/2/4
+  gomU.ims.ctx       vs gaW.f32            -0.007 [-0.057, +0.038]  3/1/2
+  gomU.f256.ctx      vs gaW.ims            -0.037 [-0.077, -0.003]  0/1/5
+  gomU.f256.ctx      vs gaW.f32            -0.006 [-0.055, +0.040]  4/0/2
+  gomL.ims.ctx       vs gaW.ims            -0.024 [-0.052, -0.002]  0/1/5
+  gomL.ims.ctx       vs gaW.f32            +0.007 [-0.038, +0.060]  5/0/1
+  gomL.f256.ctx      vs gaW.ims            -0.064 [-0.147, -0.009]  0/0/6
+  gomL.f256.ctx      vs gaW.f32            -0.034 [-0.109, +0.021]  3/0/3
+  gomSu.ims.ctx      vs gaW.ims            -0.054 [-0.113, -0.005]  0/1/5
+  gomSu.ims.ctx      vs gaW.f32            -0.024 [-0.088, +0.028]  4/0/2
+  gomSu.f256.ctx     vs gaW.ims            -0.090 [-0.199, -0.010]  0/0/6
+  gomSu.f256.ctx     vs gaW.f32            -0.060 [-0.160, +0.016]  3/0/3
+  gomOd.ims.ctx      vs gaW.ims            -0.100 [-0.171, -0.030]  0/0/6
+  gomOd.ims.ctx      vs gaW.f32            -0.070 [-0.147, +0.002]  1/0/5
+  gomOd.f256.ctx     vs gaW.ims            -0.117 [-0.212, -0.045]  0/0/6
+  gomOd.f256.ctx     vs gaW.f32            -0.086 [-0.174, -0.016]  1/0/5
+  gomOpu.ims.ctx     vs gaW.ims            -0.105 [-0.174, -0.041]  0/0/6
+  gomOpu.ims.ctx     vs gaW.f32            -0.075 [-0.150, -0.004]  1/0/5
+  gomOpu.f256.ctx    vs gaW.ims            -0.134 [-0.233, -0.056]  0/0/6
+  gomOpu.f256.ctx    vs gaW.f32            -0.104 [-0.196, -0.027]  1/0/5
+
+Truncated trees (subsets of at most 8 ops) against full trees, IMS:
+  gomL.t8.ims        vs gomL.ims           +0.002 [-0.036, +0.043]  4/0/2
+  gomO.t8.ims        vs gomO.ims           +0.034 [-0.003, +0.075]  4/0/2
+  gomOpu.t8.ims      vs gomOpu.ims         +0.056 [+0.017, +0.101]  6/0/0
+  gomOd.t8.ims       vs gomOd.ims          +0.041 [-0.006, +0.093]  4/0/2
+  gomSu.t8.ims       vs gomSu.ims          +0.009 [-0.018, +0.047]  2/1/3
+

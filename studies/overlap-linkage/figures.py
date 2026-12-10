@@ -57,13 +57,19 @@ def controls(D, b):
                          [f"{a} − {r}" for a, r in PAIRS], [n for _, n in VARIANTS], cells, subs=[WHAT[a] for a, _ in PAIRS], left=290)
 
 
+STRUCT = {1000: ("Multi-op groups beat single-op groups only in a large population",
+                 "R* rows are random controls: their gain shows the benefit comes from group structure, not group content."),
+          10000: ("With 10× the evaluations, single-op groups match or beat every tree",
+                  "The population-256 gain at 1000/op was an early-search effect: given more generations, U catches up and passes.")}
+
+
 def structure(D, b):
     srcs = ["L", "R", "S", "RS", "O", "RO", "Opu", "ROpu", "Od", "ROd", "Su", "RSu", "Un", "RUn"]
     cols = [v for v in VARIANTS if v[0] != "t8.ims"]
     cells = grid(D, [(f"gom{k}.{{}}", "gomU.{}") for k in srcs], cols)
-    return F.forest_grid(f"Multi-op groups beat single-op groups only in a large population ({b} evals/op)",
-                         ["GOMEA, 6 graphs × 3 seeds. Each cell: tree from that source − single-op groups (U), same population scheme.",
-                          "R* rows are random controls: their gain shows the benefit comes from group structure, not group content."],
+    title, note = STRUCT[b]
+    return F.forest_grid(f"{title} ({b} evals/op)",
+                         ["GOMEA, 6 graphs × 3 seeds. Each cell: tree from that source − single-op groups (U), same population scheme.", note],
                          [f"{k} − U" for k in srcs], [n for _, n in cols], cells)
 
 
