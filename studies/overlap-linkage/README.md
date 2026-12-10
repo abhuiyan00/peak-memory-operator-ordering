@@ -103,6 +103,7 @@ The GA winner `gaW` closes 0.867 (fixed 32) and 0.914 (IMS) at 1000/op, and 0.88
 - **Hypothesis 3 is not supported.** Linkage groups from lifetime overlap do no better than the same groups with labels permuted, at any population scheme or budget tried.
 - What helped GOMEA was population size (`studies/ims`), not the content of its groups.
 - The only content effect left standing is `L` under IMS with window and seed (+0.016 at 10000/op, 1 hit of 39). It is not worth a confirmation run on its own.
+- It was tested anyway, as H4 of the family in [`studies/confirm-ims-overlap`](../confirm-ims-overlap/RESULTS.md): +0.007 [−0.001, +0.014] on 20 fresh graphs, **drop**. Single-op groups also tie the learned tree there (+0.001).
 
 ## Checks
 

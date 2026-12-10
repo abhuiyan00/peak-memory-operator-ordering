@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -18 928 674" width="928" height="674" role="img" aria-labelledby="t d">
+<title id="t">What helped: restarts for the GA and population sizing for GOMEA; linkage content never did</title>
+<desc id="d">Screen winner − E8 winner confirm-winner · pre-registered, fresh graphs, 1000/op · drop: +0.021 [−0.005, +0.046]; GOMEA: learned linkage − permuted gomea-budget · population 32, 10000/op: −0.014 [−0.094, +0.058]; GOMEA − GA, both with window + seed gomea-budget · population 32, 10000/op: −0.069 [−0.127, −0.011]; Beam search → GA − GA winner gp-beam · 200-op graphs, 1000/op: +0.003 [−0.025, +0.036]; GOMEA: IMS − fixed population 32 ims · learned tree, 10000/op: +0.210 [+0.135, +0.294]; GA winner: restart on stall − fixed 32 ims · 1000/op: +0.054 [+0.009, +0.115]; GA with restarts − best sized GOMEA ims · 10000/op: +0.044 [+0.011, +0.083]; GOMEA: lifetime-overlap tree − permuted overlap-linkage · IMS, 10000/op: −0.004 [−0.054, +0.045]; GA: restart on stall − fixed population 32 confirm-ims-overlap H1 · keep · 1000 evals/op: +0.038 [+0.020, +0.060]; GOMEA: IMS − fixed population 32 confirm-ims-overlap H2 · keep · learned tree, 10000 evals/op: +0.135 [+0.112, +0.160]; GA with restarts − best sized GOMEA confirm-ims-overlap H3 · keep · vs GOMEA with IMS, window + seed; 10000 evals/op: +0.040 [+0.025, +0.055]; GOMEA: learned tree − same tree, labels permuted confirm-ims-overlap H4 · drop · IMS, window + seed, 10000 evals/op: +0.007 [−0.001, +0.014]</desc>
+<style>
+  svg { --text-1:#191919; --text-2:#666666; --grid:#e3e3e3; --axis:#bdbdbd; --surface:#ffffff; --muted:#a3a3a3; --accent:#257de0;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    svg { --text-1:#efefef; --text-2:#9c9c9c; --grid:#2c2f36; --axis:#4a4f58; --surface:#0d1117; --muted:#6b6f78; --accent:#338ced; }
+  }
+  .t1 { fill: var(--text-1); } .t2 { fill: var(--text-2); } .ttl { font-size: 15px; font-weight: 600; } .lab { font-size: 12.5px; }
+  .sm { font-size: 11.5px; } .num { font-variant-numeric: tabular-nums; } .b { font-weight: 600; }
+  .grid { stroke: var(--grid); stroke-width: 1; } .axis { stroke: var(--axis); stroke-width: 1; }
+</style>
+<rect x="-24" y="-18" width="928" height="674" rx="10" fill="var(--surface)" stroke="var(--grid)"/>
+<text x="0" y="22" class="t1 ttl">What helped: restarts for the GA and population sizing for GOMEA; linkage content never did</text>
+<text x="0" y="42" class="t2 lab">The headline contrast of every study on this branch. Bold: pre-registered on fresh graphs; the rest exploratory (6–8 graphs × 3 seeds).</text>
+<text x="0" y="58" class="t2 lab">H = share of headroom closed between the best of five heuristics and the certified lower bound. Dashed: the 0.05 minimum effect.</text>
+<text x="0" y="94" class="t2 sm">Dot: mean paired difference over graphs. Line: 95 % two-level bootstrap interval. Blue: interval excludes 0.</text>
+<line x1="404.1" y1="104" x2="404.1" y2="594" class="grid"/>
+<text x="404.1" y="610" class="t2 sm num" text-anchor="middle">−0.10</text>
+<line x1="469.9" y1="104" x2="469.9" y2="594" class="axis"/>
+<text x="469.9" y="610" class="t2 sm num" text-anchor="middle">0</text>
+<line x1="535.8" y1="104" x2="535.8" y2="594" class="grid"/>
+<text x="535.8" y="610" class="t2 sm num" text-anchor="middle">+0.10</text>
+<line x1="601.6" y1="104" x2="601.6" y2="594" class="grid"/>
+<text x="601.6" y="610" class="t2 sm num" text-anchor="middle">+0.20</text>
+<line x1="667.4" y1="104" x2="667.4" y2="594" class="grid"/>
+<text x="667.4" y="610" class="t2 sm num" text-anchor="middle">+0.30</text>
+<text x="525.0" y="628" class="t2 sm" text-anchor="middle">difference in mean H (headroom closed)</text>
+<line x1="502.9" y1="104" x2="502.9" y2="594" stroke="var(--text-2)" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="506.9" y="114" class="t2 sm">minimum effect +0.05</text>
+<text x="880" y="94" class="t2 sm" text-anchor="end">difference [interval]  W/T/L</text>
+<text x="0" y="125" class="t1 lab b">Round 1</text>
+<text x="0" y="147" class="t1 lab b">Screen winner − E8 winner</text>
+<text x="0" y="162" class="t2 sm">confirm-winner · pre-registered, fresh graphs, 1000/op · drop</text>
+<line x1="466.8" y1="151.0" x2="500.2" y2="151.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="483.6" cy="151.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="155.0" class="t1 sm num" text-anchor="end">+0.021 [−0.005, +0.046]</text>
+<text x="880" y="155.0" class="t2 sm num" text-anchor="end">11/1/8</text>
+<text x="0" y="181" class="t1 lab">GOMEA: learned linkage − permuted</text>
+<text x="0" y="196" class="t2 sm">gomea-budget · population 32, 10000/op</text>
+<line x1="408.0" y1="185.0" x2="507.8" y2="185.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="461.0" cy="185.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="189.0" class="t1 sm num" text-anchor="end">−0.014 [−0.094, +0.058]</text>
+<text x="880" y="189.0" class="t2 sm num" text-anchor="end">3/0/3</text>
+<text x="0" y="215" class="t1 lab">GOMEA − GA, both with window + seed</text>
+<text x="0" y="230" class="t2 sm">gomea-budget · population 32, 10000/op</text>
+<line x1="386.6" y1="219.0" x2="462.7" y2="219.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="424.7" cy="219.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="223.0" class="t1 sm num" text-anchor="end">−0.069 [−0.127, −0.011]</text>
+<text x="880" y="223.0" class="t2 sm num" text-anchor="end">0/0/6</text>
+<text x="0" y="249" class="t1 lab">Beam search → GA − GA winner</text>
+<text x="0" y="264" class="t2 sm">gp-beam · 200-op graphs, 1000/op</text>
+<line x1="453.3" y1="253.0" x2="493.7" y2="253.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="472.2" cy="253.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="257.0" class="t1 sm num" text-anchor="end">+0.003 [−0.025, +0.036]</text>
+<text x="880" y="257.0" class="t2 sm num" text-anchor="end">3/1/4</text>
+<text x="0" y="287" class="t1 lab b">Round 2, exploratory</text>
+<text x="0" y="309" class="t1 lab">GOMEA: IMS − fixed population 32</text>
+<text x="0" y="324" class="t2 sm">ims · learned tree, 10000/op</text>
+<line x1="559.1" y1="313.0" x2="663.4" y2="313.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="608.3" cy="313.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="317.0" class="t1 sm num" text-anchor="end">+0.210 [+0.135, +0.294]</text>
+<text x="880" y="317.0" class="t2 sm num" text-anchor="end">6/0/0</text>
+<text x="0" y="343" class="t1 lab">GA winner: restart on stall − fixed 32</text>
+<text x="0" y="358" class="t2 sm">ims · 1000/op</text>
+<line x1="476.2" y1="347.0" x2="545.5" y2="347.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="505.6" cy="347.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="351.0" class="t1 sm num" text-anchor="end">+0.054 [+0.009, +0.115]</text>
+<text x="880" y="351.0" class="t2 sm num" text-anchor="end">6/0/0</text>
+<text x="0" y="377" class="t1 lab">GA with restarts − best sized GOMEA</text>
+<text x="0" y="392" class="t2 sm">ims · 10000/op</text>
+<line x1="477.4" y1="381.0" x2="524.3" y2="381.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="498.7" cy="381.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="385.0" class="t1 sm num" text-anchor="end">+0.044 [+0.011, +0.083]</text>
+<text x="880" y="385.0" class="t2 sm num" text-anchor="end">5/1/0</text>
+<text x="0" y="411" class="t1 lab">GOMEA: lifetime-overlap tree − permuted</text>
+<text x="0" y="426" class="t2 sm">overlap-linkage · IMS, 10000/op</text>
+<line x1="434.5" y1="415.0" x2="499.5" y2="415.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="467.5" cy="415.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="419.0" class="t1 sm num" text-anchor="end">−0.004 [−0.054, +0.045]</text>
+<text x="880" y="419.0" class="t2 sm num" text-anchor="end">2/0/4</text>
+<text x="0" y="449" class="t1 lab b">Round 2, pre-registered (fresh graphs, Holm over four)</text>
+<text x="0" y="471" class="t1 lab b">GA: restart on stall − fixed population 32</text>
+<text x="0" y="486" class="t2 sm">confirm-ims-overlap H1 · keep · 1000 evals/op</text>
+<line x1="482.8" y1="475.0" x2="509.6" y2="475.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="495.2" cy="475.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="479.0" class="t1 sm num" text-anchor="end">+0.038 [+0.020, +0.060]</text>
+<text x="880" y="479.0" class="t2 sm num" text-anchor="end">16/1/3</text>
+<text x="0" y="505" class="t1 lab b">GOMEA: IMS − fixed population 32</text>
+<text x="0" y="520" class="t2 sm">confirm-ims-overlap H2 · keep · learned tree, 10000 evals/op</text>
+<line x1="543.4" y1="509.0" x2="575.0" y2="509.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="558.6" cy="509.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="513.0" class="t1 sm num" text-anchor="end">+0.135 [+0.112, +0.160]</text>
+<text x="880" y="513.0" class="t2 sm num" text-anchor="end">20/0/0</text>
+<text x="0" y="539" class="t1 lab b">GA with restarts − best sized GOMEA</text>
+<text x="0" y="554" class="t2 sm">confirm-ims-overlap H3 · keep · vs GOMEA with IMS, window + seed; 10000 evals/op</text>
+<line x1="486.5" y1="543.0" x2="505.9" y2="543.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="496.0" cy="543.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="547.0" class="t1 sm num" text-anchor="end">+0.040 [+0.025, +0.055]</text>
+<text x="880" y="547.0" class="t2 sm num" text-anchor="end">18/1/1</text>
+<text x="0" y="573" class="t1 lab b">GOMEA: learned tree − same tree, labels permuted</text>
+<text x="0" y="588" class="t2 sm">confirm-ims-overlap H4 · drop · IMS, window + seed, 10000 evals/op</text>
+<line x1="469.4" y1="577.0" x2="479.3" y2="577.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="474.5" cy="577.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="581.0" class="t1 sm num" text-anchor="end">+0.007 [−0.001, +0.014]</text>
+<text x="880" y="581.0" class="t2 sm num" text-anchor="end">14/1/5</text>
+</svg>

@@ -283,6 +283,22 @@ Done 2026-12-09, branch `followup-studies` (progress log: `PROGRESS.md`):
 - `studies/gomea-budget/` (exploratory; the screen's 6 randwire graphs; 1000, 3000 and 10000/op, at least 12, 29 and 85 generations). E5's linkage contrasts, now scored: graph-distance against random groups +0.018 (−0.035 to +0.065); learned against random −0.014 (−0.094 to +0.058). The linkage trees converge early (the same peaks at all three budgets), single-op groups beat every tree, and the GA beats GOMEA at every budget (−0.069 at 10000/op with window and seed). The bottleneck is population sizing (interleaved multistart, above), not the generation count.
 - `studies/gp-beam/` (exploratory; 8 fresh 200-op randwire graphs, master 20261214). Beam search pruned by the GP-seed incumbent, and with the GP rule's op order, is identical to plain beam search; beam is weak there (H 0.696 against 0.836 for the GA winner). Beam then GA ties the GA winner at 1000/op (+0.003, −0.025 to +0.036) and loses at 100/op; a three-way portfolio loses. Dropped.
 
+Done 2026-12-10, branch `followup-studies`, round 2 (the two open directions above):
+- `studies/ims/` (exploratory; the screen's 6 randwire graphs, 3 seeds, 1000 and 10000/op). GOMEA and the GA rewritten to run one generation at a time (`studies/ims/pop.hpp`; a single population of 32 reproduces `gomea()` and `ga()` step for step), with fixed populations of 16–512, restart on stall and interleaved multistart (reference 27).
+  - GOMEA's population of 32 was the bottleneck: the learned tree closes H 0.646 at 32 at both budgets and 0.814–0.853 at 256–512. IMS against 32 at 10000/op: +0.210 (+0.135 to +0.294), 6 / 0 / 0.
+  - IMS finds the right size only when the budget allows it: it ties the best fixed size at 10000/op (+0.003) but reaches only about 62 at 1000/op and loses to a fixed 256 (−0.139).
+  - The GA prefers small populations and restarts: restarting a population of 32 on stall beats one fixed population by +0.054 (+0.009 to +0.115) at 1000/op and +0.045 (+0.009 to +0.104) at 10000/op.
+  - The best sized GOMEA (learned tree, IMS, window and seed, 0.890) still trails the GA with restarts (0.933): −0.044 (−0.082 to −0.011).
+- `studies/overlap-linkage/` (exploratory; hypothesis 3 of section 10). Mechanism on 18 small graphs: measured (direction-flip) linkage sits on unordered op pairs (the unordered mask alone: Spearman 0.46); among unordered pairs lifetime overlap barely tracks it (0.02–0.08), graph distance does better (0.20) and learned linkage is anti-correlated over all pairs (−0.18).
+  - In GOMEA (85 configs: 8 sources and their size-matched random controls × population 32, 256, IMS, truncated trees, with and without window and seed; 1000 and 10000/op), no source beats its random control: 4 of 39 intervals exclude 0 at 1000/op and 1 of 39 at 10000/op, none at both budgets.
+  - Multi-op trees beat single-op groups only early (population 256 at 1000/op, about 2 generations: +0.09 to +0.13, random trees included); at 10000/op single-op groups tie or win. Hypothesis 3 is not supported.
+- `studies/confirm-ims-overlap/` (pre-registered; 20 fresh randwire graphs, master 20261215, × 10 seeds; four one-sided Wilcoxon tests, Holm-adjusted). All four as predicted:
+  - H1, the GA restarted on stall against one fixed population of 32 at 1000/op: +0.038 (+0.020 to +0.060), 16 / 1 / 3, keep.
+  - H2, GOMEA with IMS against a fixed 32 at 10000/op: +0.135 (+0.112 to +0.160), 20 / 0 / 0, keep.
+  - H3, the GA with restarts against the best sized GOMEA at 10000/op: +0.040 (+0.025 to +0.055), 18 / 1 / 1, keep.
+  - H4, the learned tree against the same tree with op labels permuted: +0.007 (−0.001 to +0.014), drop.
+  - Exploratory: the restart gain is 0 at 100/op and +0.068 at 10000/op; IMS without a stall limit is slightly worse than restart for the GA (−0.011); single-op groups tie the learned tree once GOMEA is sized (+0.001).
+
 ## 12. References and verification status
 
 Confirmed by a second, independent lookup unless marked.

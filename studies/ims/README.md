@@ -87,6 +87,7 @@ IMS settings matter at 1000/op (for `gomL`, c = 2 beats c = 4 by +0.076 [+0.014,
 
 ## Limits
 
+- Three claims were confirmed on 20 fresh graphs under a pre-registered rule in [`studies/confirm-ims-overlap`](../confirm-ims-overlap/RESULTS.md): restarts help `gaW` (+0.038 at 1000/op), IMS rescues `gomL` (+0.135 at 10000/op), and `gaW.rs32` beats `gomLc.ims` (+0.040). On fresh graphs, IMS without a stall limit is slightly worse than restart for `gaW` (−0.011).
 - Exploratory: these are the screen's graphs, the best fixed sizes and IMS variants were picked after the fact, and there are no p-values.
 - Only 6 graphs, all randomly wired, with n of 100 and 200.
 - IMS was tried with one doubling rule. Its death rule compares means, as in Harik & Lobo; other rules were not tried.

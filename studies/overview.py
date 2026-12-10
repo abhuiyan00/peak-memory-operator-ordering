@@ -47,7 +47,7 @@ def rows():
            "Round 2, exploratory",
            F.crow(i10.contrast("gomL.ims", "gomL.f32"), "GOMEA: IMS − fixed population 32", "ims · learned tree, 10000/op"),
            F.crow(i1.contrast("gaW.rs32", "gaW.f32"), "GA winner: restart on stall − fixed 32", "ims · 1000/op"),
-           F.crow(i10.contrast("gomLc.ims", "gaW.rs32"), "Best sized GOMEA − GA with restarts", "ims · 10000/op"),
+           F.crow(i10.contrast("gaW.rs32", "gomLc.ims"), "GA with restarts − best sized GOMEA", "ims · 10000/op"),
            F.crow(ol.contrast("gomO.ims", "gomRO.ims"), "GOMEA: lifetime-overlap tree − permuted", "overlap-linkage · IMS, 10000/op")]
     res = CI.primary(CI.load(), [])
     if res:
