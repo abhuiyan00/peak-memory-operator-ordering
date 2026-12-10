@@ -1,0 +1,94 @@
+=== 1000 evals/op: 61 configs, 6 graphs, 1098 runs ===
+
+Mean H, engine x scheme:
+  engine     f16     f32     f64    f128    f256    f512    rs32     ims  ims.c2  ims.c8  ims.p4 ims.p32  ims.s5 ims.s30  ims.s0
+  gomU     0.619   0.735   0.758   0.781   0.681   0.521   0.731   0.671       -       -       -       -       -       -       -
+  gomL     0.535   0.646   0.759   0.802   0.814   0.739   0.692   0.675   0.751   0.701   0.696   0.749   0.714   0.693   0.718
+  gomLc    0.791   0.809   0.828   0.872   0.833   0.766   0.814   0.820       -       -       -       -       -       -       -
+  ga       0.815   0.828   0.844   0.829   0.823   0.845   0.851   0.861   0.819   0.848   0.847   0.854   0.833   0.868   0.857
+  gaW      0.872   0.867   0.870   0.841   0.827   0.849   0.921   0.914   0.901   0.907   0.915   0.876   0.853   0.927   0.924
+
+Generations (all populations) / populations created / largest population, mean per run:
+  gomU   f32 29 / 1.0 / 32   rs32 29 / 1.0 / 32   ims 67 / 3.9 / 62
+  gomL   f32 15 / 1.0 / 32   rs32 15 / 1.3 / 32   ims 23 / 3.9 / 62
+  gomLc  f32 15 / 1.0 / 32   rs32 15 / 1.4 / 32   ims 29 / 3.7 / 55
+  ga     f32 4166 / 1.0 / 32   rs32 4154 / 12.9 / 32   ims 1305 / 9.2 / 2503
+  gaW    f32 3775 / 1.0 / 32   rs32 3582 / 17.9 / 32   ims 1080 / 9.3 / 2731
+
+Contrasts, mean H(a) - H(b) [95 % two-level bootstrap], W/T/L over graphs:
+  gomU.ims       vs gomU.f32       -0.064 [-0.155, +0.020]  1/0/5
+  gomU.rs32      vs gomU.f32       -0.004 [-0.071, +0.050]  4/0/2
+  gomU.ims       vs gomU.f128      -0.110 [-0.199, -0.040]  0/0/6   (best fixed size, chosen after the fact)
+  gomU.ims       vs gomU.rs32      -0.060 [-0.124, +0.010]  1/0/5
+  gomL.ims       vs gomL.f32       +0.029 [-0.036, +0.091]  4/0/2
+  gomL.rs32      vs gomL.f32       +0.046 [-0.059, +0.139]  3/0/3
+  gomL.ims       vs gomL.f256      -0.139 [-0.201, -0.082]  0/0/6   (best fixed size, chosen after the fact)
+  gomL.ims       vs gomL.rs32      -0.017 [-0.107, +0.079]  3/0/3
+  gomL.ims.c2    vs gomL.ims       +0.076 [+0.014, +0.140]  5/0/1   (best IMS variant, chosen after the fact)
+  gomLc.ims      vs gomLc.f32      +0.011 [-0.025, +0.047]  3/1/2
+  gomLc.rs32     vs gomLc.f32      +0.005 [-0.032, +0.039]  3/0/3
+  gomLc.ims      vs gomLc.f128     -0.052 [-0.100, -0.002]  0/0/6   (best fixed size, chosen after the fact)
+  gomLc.ims      vs gomLc.rs32     +0.006 [-0.023, +0.037]  4/1/1
+  ga.ims         vs ga.f32         +0.033 [+0.003, +0.069]  5/0/1
+  ga.rs32        vs ga.f32         +0.023 [-0.002, +0.052]  5/0/1
+  ga.ims         vs ga.f512        +0.017 [-0.005, +0.043]  5/0/1   (best fixed size, chosen after the fact)
+  ga.ims         vs ga.rs32        +0.010 [-0.009, +0.033]  3/0/3
+  ga.ims.s30     vs ga.ims         +0.007 [-0.020, +0.035]  4/0/2   (best IMS variant, chosen after the fact)
+  gaW.ims        vs gaW.f32        +0.047 [+0.007, +0.103]  6/0/0
+  gaW.rs32       vs gaW.f32        +0.054 [+0.009, +0.115]  6/0/0
+  gaW.ims        vs gaW.f16        +0.043 [-0.006, +0.103]  4/1/1   (best fixed size, chosen after the fact)
+  gaW.ims        vs gaW.rs32       -0.007 [-0.016, +0.001]  0/3/3
+  gaW.ims.s30    vs gaW.ims        +0.013 [+0.001, +0.026]  4/2/0   (best IMS variant, chosen after the fact)
+
+Across engines (each with its default IMS):
+  gomL.ims       vs gomU.ims       +0.004 [-0.057, +0.064]  3/0/3
+  gomLc.ims      vs gaW.ims        -0.095 [-0.144, -0.042]  0/0/6
+  gomL.ims       vs ga.ims         -0.186 [-0.265, -0.112]  0/0/6
+  gaW.ims        vs gaW.f32        +0.047 [+0.007, +0.103]  6/0/0
+
+=== 10000 evals/op: 61 configs, 6 graphs, 1098 runs ===
+
+Mean H, engine x scheme:
+  engine     f16     f32     f64    f128    f256    f512    rs32     ims  ims.c2  ims.c8  ims.p4 ims.p32  ims.s5 ims.s30  ims.s0
+  gomU     0.637   0.771   0.827   0.873   0.864   0.862   0.834   0.840       -       -       -       -       -       -       -
+  gomL     0.535   0.646   0.762   0.804   0.838   0.853   0.785   0.856   0.845   0.842   0.842   0.847   0.833   0.834   0.851
+  gomLc    0.834   0.833   0.854   0.888   0.873   0.874   0.875   0.890       -       -       -       -       -       -       -
+  ga       0.815   0.829   0.848   0.839   0.827   0.845   0.896   0.873   0.856   0.862   0.861   0.869   0.856   0.873   0.863
+  gaW      0.903   0.888   0.871   0.852   0.839   0.850   0.933   0.918   0.914   0.915   0.920   0.881   0.866   0.929   0.937
+
+Generations (all populations) / populations created / largest population, mean per run:
+  gomU   f32 186 / 1.0 / 32   rs32 227 / 3.8 / 32   ims 208 / 6.2 / 313
+  gomL   f32 143 / 1.0 / 32   rs32 138 / 10.0 / 32   ims 57 / 6.8 / 455
+  gomLc  f32 144 / 1.0 / 32   rs32 138 / 7.3 / 32   ims 73 / 6.7 / 441
+  ga     f32 41666 / 1.0 / 32   rs32 41541 / 126.0 / 32   ims 1946 / 12.0 / 16384
+  gaW    f32 38060 / 1.0 / 32   rs32 35881 / 173.7 / 32   ims 1573 / 12.0 / 16384
+
+Contrasts, mean H(a) - H(b) [95 % two-level bootstrap], W/T/L over graphs:
+  gomU.ims       vs gomU.f32       +0.069 [+0.035, +0.106]  6/0/0
+  gomU.rs32      vs gomU.f32       +0.064 [+0.031, +0.098]  6/0/0
+  gomU.ims       vs gomU.f128      -0.033 [-0.083, +0.006]  1/0/5   (best fixed size, chosen after the fact)
+  gomU.ims       vs gomU.rs32      +0.006 [-0.017, +0.031]  3/0/3
+  gomL.ims       vs gomL.f32       +0.210 [+0.135, +0.294]  6/0/0
+  gomL.rs32      vs gomL.f32       +0.139 [+0.070, +0.208]  6/0/0
+  gomL.ims       vs gomL.f512      +0.003 [-0.021, +0.036]  2/2/2   (best fixed size, chosen after the fact)
+  gomL.ims       vs gomL.rs32      +0.071 [+0.022, +0.143]  6/0/0
+  gomLc.ims      vs gomLc.f32      +0.056 [+0.027, +0.088]  6/0/0
+  gomLc.rs32     vs gomLc.f32      +0.042 [+0.013, +0.075]  6/0/0
+  gomLc.ims      vs gomLc.f128     +0.001 [-0.028, +0.025]  4/0/2   (best fixed size, chosen after the fact)
+  gomLc.ims      vs gomLc.rs32     +0.015 [-0.008, +0.034]  5/0/1
+  ga.ims         vs ga.f32         +0.044 [+0.020, +0.075]  6/0/0
+  ga.rs32        vs ga.f32         +0.067 [+0.027, +0.110]  6/0/0
+  ga.ims         vs ga.f64         +0.025 [-0.002, +0.053]  3/3/0   (best fixed size, chosen after the fact)
+  ga.ims         vs ga.rs32        -0.022 [-0.060, +0.000]  0/3/3
+  gaW.ims        vs gaW.f32        +0.030 [+0.001, +0.082]  5/1/0
+  gaW.rs32       vs gaW.f32        +0.045 [+0.009, +0.104]  5/1/0
+  gaW.ims        vs gaW.f16        +0.016 [-0.013, +0.049]  3/2/1   (best fixed size, chosen after the fact)
+  gaW.ims        vs gaW.rs32       -0.015 [-0.031, -0.001]  0/3/3
+  gaW.ims.s0     vs gaW.ims        +0.019 [+0.001, +0.040]  3/3/0   (best IMS variant, chosen after the fact)
+
+Across engines (each with its default IMS):
+  gomL.ims       vs gomU.ims       +0.016 [-0.019, +0.052]  5/0/1
+  gomLc.ims      vs gaW.ims        -0.029 [-0.060, +0.001]  1/1/4
+  gomL.ims       vs ga.ims         -0.017 [-0.045, +0.021]  1/1/4
+  gaW.ims        vs gaW.f32        +0.030 [+0.001, +0.082]  5/1/0
+

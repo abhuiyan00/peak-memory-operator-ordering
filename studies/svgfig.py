@@ -191,8 +191,9 @@ def lines(title, sub, xlabels, panels, series_names, cols=3, W=880, ylabel="mean
             for j, v in enumerate(s):
                 if v is not None:
                     o.append(f'<circle cx="{sx(j):.1f}" cy="{sy(v):.1f}" r="4" fill="{col}" stroke="var(--surface)" stroke-width="2"><title>{esc(ptitle)} {esc(xlabels[j])}: {v:.3f}</title></circle>')
-            best = max((v, j) for j, v in enumerate(s) if v is not None)  # label the best point of each series
-            o.append(f'<text x="{sx(best[1]):.1f}" y="{sy(best[0]) - 9:.1f}" class="t1 sm num" text-anchor="middle">{num(best[0], 3, False)}</text>')
+            best = max((v, j) for j, v in enumerate(s) if v is not None)  # label the best point; first of two series below it
+            dy = 19 if i == 0 and len(ss) > 1 else -9
+            o.append(f'<text x="{sx(best[1]):.1f}" y="{sy(best[0]) + dy:.1f}" class="t1 sm num" text-anchor="middle">{num(best[0], 3, False)}</text>')
     o.append(f'<text x="{W / 2:.0f}" y="{H - 2}" class="t2 sm" text-anchor="middle">{esc(ylabel)} by population scheme</text>')
     o.append("</svg>")
     return "\n".join(o)

@@ -29,7 +29,7 @@ def write(name, svg):
 def sizes(D):
     schemes = ia.FIXED + ["rs32", "ims"]
     panels = [(f"{NAMES[e]} ({e})", [[d.mean_h(f"{e}.{s}") for s in schemes] for d in D.values()]) for e in ia.ENGINES]
-    return F.lines("GOMEA needs a population of 128–256; the GA gains from restarts instead",
+    return F.lines("GOMEA needs populations of 128–512 (IMS finds them at 10000/op); the GA wants restarts",
                    ["Mean H over 6 graphs × 3 seeds. Left of the dotted line: one fixed population; right: restart on stall (32) and IMS.",
                     "The best point of each line is labelled. The round-1 studies all ran GOMEA at 32."],
                    [s[1:] for s in ia.FIXED] + ["restart", "IMS"], panels, [f"{b} evals/op" for b in D], split=len(ia.FIXED))
@@ -40,10 +40,14 @@ def sweep(D):
     es = ["gomL", "ga", "gaW"]
     panels = [(f"{e}, {b}/op", [d.mean_h(f"{e}.{s}") for s, _ in SWEEP],
                [d.mean_h(f"{e}.{s}") == max(d.mean_h(f"{e}.{x}") for x, _ in SWEEP) for s, _ in SWEEP]) for e in es]
-    return F.bars(f"IMS settings: c and the stall limit matter most ({b} evals/op)",
+    return F.bars(f"IMS settings change little once the budget is large ({b} evals/op)",
                   ["Mean H over 6 graphs × 3 seeds for each IMS variant; blue: best variant per engine (chosen after the fact).",
                    "c = generations of a population per generation of the next larger one; stall = generations without a better best."],
                   [s for s, _ in SWEEP], panels, subs=[w for _, w in SWEEP], left=290, rh=30)
+
+
+TITLES = {1000: "At 1000 evals/op IMS grows GOMEA too slowly; a fixed 128–256 is better. The GA gains from IMS",
+          10000: "At 10000 evals/op IMS matches GOMEA's best fixed size; for the GA, restarts beat IMS"}
 
 
 def contrasts(d, b):
@@ -54,8 +58,11 @@ def contrasts(d, b):
         rows.append(F.crow(d.contrast(f"{e}.ims", f"{e}.f32"), "IMS − fixed 32"))
         rows.append(F.crow(d.contrast(f"{e}.rs32", f"{e}.f32"), "restart − fixed 32"))
         rows.append(F.crow(d.contrast(f"{e}.ims", best_fixed), f"IMS − best fixed ({best_fixed.split('.')[1]})", "best size chosen after the fact"))
-    return F.forest(f"The GA gains from IMS and restarts; GOMEA gains more from a larger fixed population ({b} evals/op)",
-                    ["Paired differences in mean H over 6 graphs (3 seeds each). IMS: start 8, c = 4, stall 10; restart: population 32, stall 10."], rows)
+    rows.append("Across engines")
+    rows.append(F.crow(d.contrast("gomL.ims", "gomU.ims"), "GOMEA: learned tree − single-op groups", "both IMS"))
+    rows.append(F.crow(d.contrast("gomLc.ims", "gaW.ims"), "best GOMEA − GA winner", "gomLc.ims − gaW.ims"))
+    rows.append(F.crow(d.contrast("gomLc.ims", "gaW.rs32"), "best GOMEA − GA winner with restarts", "gomLc.ims − gaW.rs32"))
+    return F.forest(TITLES[b], ["Paired differences in mean H over 6 graphs (3 seeds each). IMS: start 8, c = 4, stall 10; restart: population 32, stall 10."], rows)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -18 928 664" width="928" height="664" role="img" aria-labelledby="t d">
-<title id="t">GOMEA needs a population of 128–256; the GA gains from restarts instead</title>
-<desc id="d">GOMEA, single-op groups (gomU): 1000 evals/op 16=0.619, 32=0.735, 64=0.758, 128=0.781, 256=0.681, 512=0.521, restart=0.731, IMS=0.671; GOMEA, learned linkage tree (gomL): 1000 evals/op 16=0.535, 32=0.646, 64=0.759, 128=0.802, 256=0.814, 512=0.739, restart=0.692, IMS=0.675; GOMEA learned + window + seed (gomLc): 1000 evals/op 16=0.791, 32=0.809, 64=0.828, 128=0.872, 256=0.833, 512=0.766, restart=0.814, IMS=0.820; GA (random keys) (ga): 1000 evals/op 16=0.815, 32=0.828, 64=0.844, 128=0.829, 256=0.823, 512=0.845, restart=0.851, IMS=0.861; GA + window + seed (winner) (gaW): 1000 evals/op 16=0.872, 32=0.867, 64=0.870, 128=0.841, 256=0.827, 512=0.849, restart=0.921, IMS=0.914</desc>
+<title id="t">GOMEA needs populations of 128–512 (IMS finds them at 10000/op); the GA wants restarts</title>
+<desc id="d">GOMEA, single-op groups (gomU): 1000 evals/op 16=0.619, 32=0.735, 64=0.758, 128=0.781, 256=0.681, 512=0.521, restart=0.731, IMS=0.671 | 10000 evals/op 16=0.637, 32=0.771, 64=0.827, 128=0.873, 256=0.864, 512=0.862, restart=0.834, IMS=0.840; GOMEA, learned linkage tree (gomL): 1000 evals/op 16=0.535, 32=0.646, 64=0.759, 128=0.802, 256=0.814, 512=0.739, restart=0.692, IMS=0.675 | 10000 evals/op 16=0.535, 32=0.646, 64=0.762, 128=0.804, 256=0.838, 512=0.853, restart=0.785, IMS=0.856; GOMEA learned + window + seed (gomLc): 1000 evals/op 16=0.791, 32=0.809, 64=0.828, 128=0.872, 256=0.833, 512=0.766, restart=0.814, IMS=0.820 | 10000 evals/op 16=0.834, 32=0.833, 64=0.854, 128=0.888, 256=0.873, 512=0.874, restart=0.875, IMS=0.890; GA (random keys) (ga): 1000 evals/op 16=0.815, 32=0.828, 64=0.844, 128=0.829, 256=0.823, 512=0.845, restart=0.851, IMS=0.861 | 10000 evals/op 16=0.815, 32=0.829, 64=0.848, 128=0.839, 256=0.827, 512=0.845, restart=0.896, IMS=0.873; GA + window + seed (winner) (gaW): 1000 evals/op 16=0.872, 32=0.867, 64=0.870, 128=0.841, 256=0.827, 512=0.849, restart=0.921, IMS=0.914 | 10000 evals/op 16=0.903, 32=0.888, 64=0.871, 128=0.852, 256=0.839, 512=0.850, restart=0.933, IMS=0.918</desc>
 <style>
   svg { --text-1:#191919; --text-2:#666666; --grid:#e3e3e3; --axis:#bdbdbd; --surface:#ffffff; --muted:#a3a3a3; --accent:#257de0;
         font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
@@ -12,10 +12,11 @@
   .grid { stroke: var(--grid); stroke-width: 1; } .axis { stroke: var(--axis); stroke-width: 1; }
 </style>
 <rect x="-24" y="-18" width="928" height="664" rx="10" fill="var(--surface)" stroke="var(--grid)"/>
-<text x="0" y="22" class="t1 ttl">GOMEA needs a population of 128–256; the GA gains from restarts instead</text>
+<text x="0" y="22" class="t1 ttl">GOMEA needs populations of 128–512 (IMS finds them at 10000/op); the GA wants restarts</text>
 <text x="0" y="42" class="t2 lab">Mean H over 6 graphs × 3 seeds. Left of the dotted line: one fixed population; right: restart on stall (32) and IMS.</text>
 <text x="0" y="58" class="t2 lab">The best point of each line is labelled. The round-1 studies all ran GOMEA at 32.</text>
 <circle cx="5" cy="92" r="4.5" fill="var(--muted)"/><text x="15" y="96" class="t1 sm">1000 evals/op</text>
+<circle cx="120.8" cy="92" r="4.5" fill="var(--accent)"/><text x="130.8" y="96" class="t1 sm">10000 evals/op</text>
 <text x="40.0" y="122" class="t1 lab b">GOMEA, single-op groups (gomU)</text>
 <line x1="40.0" y1="320.0" x2="296.0" y2="320.0" class="grid"/>
 <text x="34.0" y="324.0" class="t2 sm num" text-anchor="end">0.50</text>
@@ -47,7 +48,17 @@
 <circle cx="219.4" cy="311.9" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, single-op groups (gomU) 512: 0.521</title></circle>
 <circle cx="253.7" cy="232.2" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, single-op groups (gomU) restart: 0.731</title></circle>
 <circle cx="288.0" cy="255.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, single-op groups (gomU) IMS: 0.671</title></circle>
-<text x="150.9" y="204.3" class="t1 sm num" text-anchor="middle">0.781</text>
+<text x="150.9" y="232.3" class="t1 sm num" text-anchor="middle">0.781</text>
+<polyline points="48.0,268.1 82.3,217.1 116.6,195.7 150.9,178.2 185.1,181.9 219.4,182.6" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="48.0" cy="268.1" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, single-op groups (gomU) 16: 0.637</title></circle>
+<circle cx="82.3" cy="217.1" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, single-op groups (gomU) 32: 0.771</title></circle>
+<circle cx="116.6" cy="195.7" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, single-op groups (gomU) 64: 0.827</title></circle>
+<circle cx="150.9" cy="178.2" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, single-op groups (gomU) 128: 0.873</title></circle>
+<circle cx="185.1" cy="181.9" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, single-op groups (gomU) 256: 0.864</title></circle>
+<circle cx="219.4" cy="182.6" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, single-op groups (gomU) 512: 0.862</title></circle>
+<circle cx="253.7" cy="192.9" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, single-op groups (gomU) restart: 0.834</title></circle>
+<circle cx="288.0" cy="190.8" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, single-op groups (gomU) IMS: 0.840</title></circle>
+<text x="150.9" y="169.2" class="t1 sm num" text-anchor="middle">0.873</text>
 <text x="332.0" y="122" class="t1 lab b">GOMEA, learned linkage tree (gomL)</text>
 <line x1="332.0" y1="320.0" x2="588.0" y2="320.0" class="grid"/>
 <line x1="332.0" y1="282.0" x2="588.0" y2="282.0" class="grid"/>
@@ -73,7 +84,17 @@
 <circle cx="511.4" cy="229.2" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, learned linkage tree (gomL) 512: 0.739</title></circle>
 <circle cx="545.7" cy="247.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, learned linkage tree (gomL) restart: 0.692</title></circle>
 <circle cx="580.0" cy="253.5" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, learned linkage tree (gomL) IMS: 0.675</title></circle>
-<text x="477.1" y="191.7" class="t1 sm num" text-anchor="middle">0.814</text>
+<text x="477.1" y="219.7" class="t1 sm num" text-anchor="middle">0.814</text>
+<polyline points="340.0,306.6 374.3,264.5 408.6,220.3 442.9,204.5 477.1,191.7 511.4,185.8" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="340.0" cy="306.6" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, learned linkage tree (gomL) 16: 0.535</title></circle>
+<circle cx="374.3" cy="264.5" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, learned linkage tree (gomL) 32: 0.646</title></circle>
+<circle cx="408.6" cy="220.3" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, learned linkage tree (gomL) 64: 0.762</title></circle>
+<circle cx="442.9" cy="204.5" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, learned linkage tree (gomL) 128: 0.804</title></circle>
+<circle cx="477.1" cy="191.7" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, learned linkage tree (gomL) 256: 0.838</title></circle>
+<circle cx="511.4" cy="185.8" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, learned linkage tree (gomL) 512: 0.853</title></circle>
+<circle cx="545.7" cy="211.8" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, learned linkage tree (gomL) restart: 0.785</title></circle>
+<circle cx="580.0" cy="184.6" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA, learned linkage tree (gomL) IMS: 0.856</title></circle>
+<text x="580.0" y="175.6" class="t1 sm num" text-anchor="middle">0.856</text>
 <text x="624.0" y="122" class="t1 lab b">GOMEA learned + window + seed (gomLc)</text>
 <line x1="624.0" y1="320.0" x2="880.0" y2="320.0" class="grid"/>
 <line x1="624.0" y1="282.0" x2="880.0" y2="282.0" class="grid"/>
@@ -99,7 +120,17 @@
 <circle cx="803.4" cy="218.8" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"><title>GOMEA learned + window + seed (gomLc) 512: 0.766</title></circle>
 <circle cx="837.7" cy="200.7" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"><title>GOMEA learned + window + seed (gomLc) restart: 0.814</title></circle>
 <circle cx="872.0" cy="198.6" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"><title>GOMEA learned + window + seed (gomLc) IMS: 0.820</title></circle>
-<text x="734.9" y="169.6" class="t1 sm num" text-anchor="middle">0.872</text>
+<text x="734.9" y="197.6" class="t1 sm num" text-anchor="middle">0.872</text>
+<polyline points="632.0,193.0 666.3,193.4 700.6,185.5 734.9,172.5 769.1,178.1 803.4,178.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="632.0" cy="193.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA learned + window + seed (gomLc) 16: 0.834</title></circle>
+<circle cx="666.3" cy="193.4" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA learned + window + seed (gomLc) 32: 0.833</title></circle>
+<circle cx="700.6" cy="185.5" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA learned + window + seed (gomLc) 64: 0.854</title></circle>
+<circle cx="734.9" cy="172.5" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA learned + window + seed (gomLc) 128: 0.888</title></circle>
+<circle cx="769.1" cy="178.1" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA learned + window + seed (gomLc) 256: 0.873</title></circle>
+<circle cx="803.4" cy="178.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA learned + window + seed (gomLc) 512: 0.874</title></circle>
+<circle cx="837.7" cy="177.5" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA learned + window + seed (gomLc) restart: 0.875</title></circle>
+<circle cx="872.0" cy="171.9" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GOMEA learned + window + seed (gomLc) IMS: 0.890</title></circle>
+<text x="872.0" y="162.9" class="t1 sm num" text-anchor="middle">0.890</text>
 <text x="40.0" y="376" class="t1 lab b">GA (random keys) (ga)</text>
 <line x1="40.0" y1="574.0" x2="296.0" y2="574.0" class="grid"/>
 <text x="34.0" y="578.0" class="t2 sm num" text-anchor="end">0.50</text>
@@ -131,7 +162,17 @@
 <circle cx="219.4" cy="443.0" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"><title>GA (random keys) (ga) 512: 0.845</title></circle>
 <circle cx="253.7" cy="440.5" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"><title>GA (random keys) (ga) restart: 0.851</title></circle>
 <circle cx="288.0" cy="436.7" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"><title>GA (random keys) (ga) IMS: 0.861</title></circle>
-<text x="288.0" y="427.7" class="t1 sm num" text-anchor="middle">0.861</text>
+<text x="288.0" y="455.7" class="t1 sm num" text-anchor="middle">0.861</text>
+<polyline points="48.0,454.1 82.3,449.0 116.6,441.7 150.9,445.0 185.1,449.8 219.4,443.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="48.0" cy="454.1" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GA (random keys) (ga) 16: 0.815</title></circle>
+<circle cx="82.3" cy="449.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GA (random keys) (ga) 32: 0.829</title></circle>
+<circle cx="116.6" cy="441.7" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GA (random keys) (ga) 64: 0.848</title></circle>
+<circle cx="150.9" cy="445.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GA (random keys) (ga) 128: 0.839</title></circle>
+<circle cx="185.1" cy="449.8" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GA (random keys) (ga) 256: 0.827</title></circle>
+<circle cx="219.4" cy="443.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GA (random keys) (ga) 512: 0.845</title></circle>
+<circle cx="253.7" cy="423.7" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GA (random keys) (ga) restart: 0.896</title></circle>
+<circle cx="288.0" cy="432.1" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GA (random keys) (ga) IMS: 0.873</title></circle>
+<text x="253.7" y="414.7" class="t1 sm num" text-anchor="middle">0.896</text>
 <text x="332.0" y="376" class="t1 lab b">GA + window + seed (winner) (gaW)</text>
 <line x1="332.0" y1="574.0" x2="588.0" y2="574.0" class="grid"/>
 <line x1="332.0" y1="536.0" x2="588.0" y2="536.0" class="grid"/>
@@ -157,6 +198,16 @@
 <circle cx="511.4" cy="441.3" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"><title>GA + window + seed (winner) (gaW) 512: 0.849</title></circle>
 <circle cx="545.7" cy="413.8" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"><title>GA + window + seed (winner) (gaW) restart: 0.921</title></circle>
 <circle cx="580.0" cy="416.5" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"><title>GA + window + seed (winner) (gaW) IMS: 0.914</title></circle>
-<text x="545.7" y="404.8" class="t1 sm num" text-anchor="middle">0.921</text>
+<text x="545.7" y="432.8" class="t1 sm num" text-anchor="middle">0.921</text>
+<polyline points="340.0,421.0 374.3,426.6 408.6,433.1 442.9,440.2 477.1,445.2 511.4,441.0" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="340.0" cy="421.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GA + window + seed (winner) (gaW) 16: 0.903</title></circle>
+<circle cx="374.3" cy="426.6" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GA + window + seed (winner) (gaW) 32: 0.888</title></circle>
+<circle cx="408.6" cy="433.1" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GA + window + seed (winner) (gaW) 64: 0.871</title></circle>
+<circle cx="442.9" cy="440.2" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GA + window + seed (winner) (gaW) 128: 0.852</title></circle>
+<circle cx="477.1" cy="445.2" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GA + window + seed (winner) (gaW) 256: 0.839</title></circle>
+<circle cx="511.4" cy="441.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GA + window + seed (winner) (gaW) 512: 0.850</title></circle>
+<circle cx="545.7" cy="409.3" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GA + window + seed (winner) (gaW) restart: 0.933</title></circle>
+<circle cx="580.0" cy="415.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>GA + window + seed (winner) (gaW) IMS: 0.918</title></circle>
+<text x="545.7" y="400.3" class="t1 sm num" text-anchor="middle">0.933</text>
 <text x="440" y="626" class="t2 sm" text-anchor="middle">mean H by population scheme</text>
 </svg>
