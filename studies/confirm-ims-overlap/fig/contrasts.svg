@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -18 928 546" width="928" height="546" role="img" aria-labelledby="t d">
+<title id="t">Fresh graphs confirm three of four: restarts and IMS help, the GA still wins, linkage content does not</title>
+<desc id="d">GA: restart on stall − fixed population 32 H1 · keep · 1000 evals/op: +0.038 [+0.020, +0.060]; GOMEA: IMS − fixed population 32 H2 · keep · learned tree, 10000 evals/op: +0.135 [+0.112, +0.160]; GA with restarts − best sized GOMEA H3 · keep · vs GOMEA with IMS, window + seed; 10000 evals/op: +0.040 [+0.025, +0.055]; GOMEA: learned tree − same tree, labels permuted H4 · drop · IMS, window + seed, 10000 evals/op: +0.007 [−0.001, +0.014]; GA: restart − fixed 32, at 10000 evals/op S1 · H1 at a 10× budget: +0.068 [+0.040, +0.102]; GA: restart − fixed 32, at 100 evals/op S2 · H1 at a 10× tighter budget: +0.000 [−0.016, +0.017]; GA: IMS without stall limit − restart S3 · 10000 evals/op: −0.011 [−0.024, −0.000]; GOMEA: learned tree − single-op groups S4 · IMS, window + seed, 10000 evals/op: +0.001 [−0.017, +0.015]; GOMEA: with − without window + seed S5 · learned tree, IMS, 10000 evals/op: +0.009 [−0.002, +0.020]</desc>
+<style>
+  svg { --text-1:#191919; --text-2:#666666; --grid:#e3e3e3; --axis:#bdbdbd; --surface:#ffffff; --muted:#a3a3a3; --accent:#257de0;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  @media (prefers-color-scheme: dark) {
+    svg { --text-1:#efefef; --text-2:#9c9c9c; --grid:#2c2f36; --axis:#4a4f58; --surface:#0d1117; --muted:#6b6f78; --accent:#338ced; }
+  }
+  .t1 { fill: var(--text-1); } .t2 { fill: var(--text-2); } .ttl { font-size: 15px; font-weight: 600; } .lab { font-size: 12.5px; }
+  .sm { font-size: 11.5px; } .num { font-variant-numeric: tabular-nums; } .b { font-weight: 600; }
+  .grid { stroke: var(--grid); stroke-width: 1; } .axis { stroke: var(--axis); stroke-width: 1; }
+</style>
+<rect x="-24" y="-18" width="928" height="546" rx="10" fill="var(--surface)" stroke="var(--grid)"/>
+<text x="0" y="22" class="t1 ttl">Fresh graphs confirm three of four: restarts and IMS help, the GA still wins, linkage content does not</text>
+<text x="0" y="42" class="t2 lab">20 fresh graphs (randomly wired, n = 100 and 200) × 10 seeds. Bold: pre-registered, Holm-adjusted over four.</text>
+<text x="0" y="58" class="t2 lab">H = share of headroom closed between the best of five heuristics and the certified lower bound.</text>
+<text x="0" y="94" class="t2 sm">Dot: mean paired difference over graphs. Line: 95 % two-level bootstrap interval. Blue: interval excludes 0.</text>
+<line x1="422.5" y1="104" x2="422.5" y2="466" class="axis"/>
+<text x="422.5" y="482" class="t2 sm num" text-anchor="middle">0</text>
+<line x1="498.0" y1="104" x2="498.0" y2="466" class="grid"/>
+<text x="498.0" y="482" class="t2 sm num" text-anchor="middle">+0.05</text>
+<line x1="573.5" y1="104" x2="573.5" y2="466" class="grid"/>
+<text x="573.5" y="482" class="t2 sm num" text-anchor="middle">+0.10</text>
+<line x1="648.9" y1="104" x2="648.9" y2="466" class="grid"/>
+<text x="648.9" y="482" class="t2 sm num" text-anchor="middle">+0.15</text>
+<text x="525.0" y="500" class="t2 sm" text-anchor="middle">difference in mean H (headroom closed)</text>
+<line x1="498.0" y1="104" x2="498.0" y2="466" stroke="var(--text-2)" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="502.0" y="114" class="t2 sm">minimum effect +0.05</text>
+<text x="880" y="94" class="t2 sm" text-anchor="end">difference [interval]  W/T/L</text>
+<text x="0" y="125" class="t1 lab b">Pre-registered (Holm over four)</text>
+<text x="0" y="147" class="t1 lab b">GA: restart on stall − fixed population 32</text>
+<text x="0" y="162" class="t2 sm">H1 · keep · 1000 evals/op</text>
+<line x1="452.1" y1="151.0" x2="513.5" y2="151.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="480.5" cy="151.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="155.0" class="t1 sm num" text-anchor="end">+0.038 [+0.020, +0.060]</text>
+<text x="880" y="155.0" class="t2 sm num" text-anchor="end">16/1/3</text>
+<text x="0" y="181" class="t1 lab b">GOMEA: IMS − fixed population 32</text>
+<text x="0" y="196" class="t2 sm">H2 · keep · learned tree, 10000 evals/op</text>
+<line x1="590.9" y1="185.0" x2="663.4" y2="185.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="625.8" cy="185.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="189.0" class="t1 sm num" text-anchor="end">+0.135 [+0.112, +0.160]</text>
+<text x="880" y="189.0" class="t2 sm num" text-anchor="end">20/0/0</text>
+<text x="0" y="215" class="t1 lab b">GA with restarts − best sized GOMEA</text>
+<text x="0" y="230" class="t2 sm">H3 · keep · vs GOMEA with IMS, window + seed; 10000 evals/op</text>
+<line x1="460.5" y1="219.0" x2="504.9" y2="219.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="482.4" cy="219.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="223.0" class="t1 sm num" text-anchor="end">+0.040 [+0.025, +0.055]</text>
+<text x="880" y="223.0" class="t2 sm num" text-anchor="end">18/1/1</text>
+<text x="0" y="249" class="t1 lab b">GOMEA: learned tree − same tree, labels permuted</text>
+<text x="0" y="264" class="t2 sm">H4 · drop · IMS, window + seed, 10000 evals/op</text>
+<line x1="421.3" y1="253.0" x2="444.0" y2="253.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="432.9" cy="253.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="257.0" class="t1 sm num" text-anchor="end">+0.007 [−0.001, +0.014]</text>
+<text x="880" y="257.0" class="t2 sm num" text-anchor="end">14/1/5</text>
+<text x="0" y="287" class="t1 lab b">Exploratory</text>
+<text x="0" y="309" class="t1 lab">GA: restart − fixed 32, at 10000 evals/op</text>
+<text x="0" y="324" class="t2 sm">S1 · H1 at a 10× budget</text>
+<line x1="483.1" y1="313.0" x2="576.9" y2="313.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="525.1" cy="313.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="317.0" class="t1 sm num" text-anchor="end">+0.068 [+0.040, +0.102]</text>
+<text x="880" y="317.0" class="t2 sm num" text-anchor="end">19/1/0</text>
+<text x="0" y="343" class="t1 lab">GA: restart − fixed 32, at 100 evals/op</text>
+<text x="0" y="358" class="t2 sm">S2 · H1 at a 10× tighter budget</text>
+<line x1="397.9" y1="347.0" x2="448.3" y2="347.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="423.1" cy="347.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="351.0" class="t1 sm num" text-anchor="end">+0.000 [−0.016, +0.017]</text>
+<text x="880" y="351.0" class="t2 sm num" text-anchor="end">9/1/10</text>
+<text x="0" y="377" class="t1 lab">GA: IMS without stall limit − restart</text>
+<text x="0" y="392" class="t2 sm">S3 · 10000 evals/op</text>
+<line x1="386.6" y1="381.0" x2="422.4" y2="381.0" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="405.2" cy="381.0" r="5" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="385.0" class="t1 sm num" text-anchor="end">−0.011 [−0.024, −0.000]</text>
+<text x="880" y="385.0" class="t2 sm num" text-anchor="end">6/3/11</text>
+<text x="0" y="411" class="t1 lab">GOMEA: learned tree − single-op groups</text>
+<text x="0" y="426" class="t2 sm">S4 · IMS, window + seed, 10000 evals/op</text>
+<line x1="396.9" y1="415.0" x2="444.8" y2="415.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="424.0" cy="415.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="419.0" class="t1 sm num" text-anchor="end">+0.001 [−0.017, +0.015]</text>
+<text x="880" y="419.0" class="t2 sm num" text-anchor="end">13/1/6</text>
+<text x="0" y="445" class="t1 lab">GOMEA: with − without window + seed</text>
+<text x="0" y="460" class="t2 sm">S5 · learned tree, IMS, 10000 evals/op</text>
+<line x1="420.0" y1="449.0" x2="452.1" y2="449.0" stroke="var(--muted)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="435.5" cy="449.0" r="5" fill="var(--muted)" stroke="var(--surface)" stroke-width="2"/>
+<text x="828" y="453.0" class="t1 sm num" text-anchor="end">+0.009 [−0.002, +0.020]</text>
+<text x="880" y="453.0" class="t2 sm num" text-anchor="end">13/3/4</text>
+</svg>

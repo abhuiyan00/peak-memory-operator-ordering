@@ -1,0 +1,2 @@
+2 configs x 20 graphs x 10 seeds at 100 evals/op
+done: 400 runs in 26.5 s

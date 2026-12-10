@@ -20,7 +20,7 @@ LABELS = {"H1": ("GA: restart on stall − fixed population 32", "1000 evals/op"
           "S3": ("GA: IMS without stall limit − restart", "10000 evals/op"),
           "S4": ("GOMEA: learned tree − single-op groups", "IMS, window + seed, 10000 evals/op"),
           "S5": ("GOMEA: with − without window + seed", "learned tree, IMS, 10000 evals/op")}
-TITLE = "Pre-registered confirmation of round 2"  # set to the finding once the verdicts are in
+TITLE = "Fresh graphs confirm three of four: restarts and IMS help, the GA still wins, linkage content does not"
 SUB = ["20 fresh graphs (randomly wired, n = 100 and 200) × 10 seeds. Bold: pre-registered, Holm-adjusted over four.",
        "H = share of headroom closed between the best of five heuristics and the certified lower bound."]
 
