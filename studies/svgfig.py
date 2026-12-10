@@ -70,7 +70,7 @@ def crow(c, label, sub="", **kw):  # forest row from compare.Data.contrast's (d,
     return dict(label=label, sub=sub, d=d, lo=lo, hi=hi, wtl=f"{w}/{t}/{l}", **kw)
 
 
-def forest(title, sub, rows, mei=None, W=880, xlabel="difference in mean H (headroom closed)"):
+def forest(title, sub, rows, mei=None, W=880, xlabel="difference in mean H (headroom closed)", left=300):
     """rows: dicts label, sub, d, lo, hi, wtl (str), emph (default: interval excludes 0); a plain string is a group header.
     mei: draws a dashed line at the minimum effect of interest."""
     data = [r for r in rows if not isinstance(r, str)]
@@ -78,7 +78,7 @@ def forest(title, sub, rows, mei=None, W=880, xlabel="difference in mean H (head
     hi = max([0.0] + [r["hi"] for r in data] + ([mei] if mei else []))
     pad = 0.06 * (hi - lo or 1)
     lo, hi = lo - pad, hi + pad
-    left, right, rh, hh = 300, 200, 34, 26
+    right, rh, hh = 200, 34, 26
     o, y = heading(title, sub)
     top = y + 34
     H = top + sum(hh if isinstance(r, str) else rh for r in rows) + 44

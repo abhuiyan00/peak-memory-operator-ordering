@@ -78,25 +78,37 @@ def pops(lines, data):
                 lines.append(f"  {f:12} {cfg:12} pops {mean(float(r['pops']) for r in sub):7.1f}; max_pop mean {mean(mp):7.0f}, max {max(mp):.0f}")
 
 
+def load():
+    data = {f: rows(f) for f in {p[1] for p in PRIMARY} | {s[1] for s in SECONDARY} | {s[3] for s in SECONDARY}}
+    return {f: r for f, r in data.items() if r}
+
+
+def primary(data, lines):
+    """[(id, cand, ctrl, what, contrast, Holm p, verdict)]; Holm p and verdict are None until all four are in."""
+    res = [(hid, a, b, what, lc.contrast(bg(data, f, a), bg(data, f, b), f"PRIMARY {hid}: {a} vs {b} ({what})", lines, test=True))
+           for hid, f, a, b, what in PRIMARY if f in data]
+    if len(res) < len(PRIMARY):
+        return [r + (None, None) for r in res]
+    return [r + (p, lc.verdict(dict(r[4], p=p)).replace("Wilcoxon p", "Holm-adjusted p")) for r, p in zip(res, holm([r[4]["p"] for r in res]))]
+
+
+def secondary(data, lines):
+    """[(id, cand, ctrl, what, contrast)] for the secondaries whose files are in."""
+    return [(sid, a, b, what, lc.contrast(bg(data, fa, a), bg(data, fb, b), f"{sid} (exploratory): {a} vs {b} ({what})", lines))
+            for sid, fa, a, fb, b, what in SECONDARY if fa in data and fb in data]
+
+
 def main():
     lines = []
     freshness(lines)
-    data = {f: rows(f) for f in {p[1] for p in PRIMARY} | {s[1] for s in SECONDARY} | {s[3] for s in SECONDARY}}
-    data = {f: r for f, r in data.items() if r}
-    res = []
-    for hid, f, a, b, what in PRIMARY:
-        if f in data:
-            c = lc.contrast(bg(data, f, a), bg(data, f, b), f"PRIMARY {hid}: {a} vs {b} ({what})", lines, test=True)
-            res.append((hid, a, b, c))
-    if len(res) == len(PRIMARY):
+    data = load()
+    res = primary(data, lines)
+    if res and res[0][5] is not None:
         lines.append("\n=== VERDICTS (pre-registered rule; Wilcoxon p Holm-adjusted over H1-H4, familywise alpha 0.05) ===")
-        for (hid, a, b, c), p in zip(res, holm([c["p"] for *_, c in res])):
-            v = lc.verdict(dict(c, p=p)).replace("Wilcoxon p", "Holm-adjusted p")
+        for hid, a, b, _, c, p, v in res:
             lines.append(f"  {hid}: {a} - {b}: d {mean(c['d']):+.4f} [{c['lo']:+.4f}, {c['hi']:+.4f}], W/T/L {'/'.join(map(str, c['wtl']))}, "
                          f"p {c['p']:.3g}, Holm p {p:.3g} -> {v}")
-    for sid, fa, a, fb, b, what in SECONDARY:
-        if fa in data and fb in data:
-            lc.contrast(bg(data, fa, a), bg(data, fb, b), f"{sid} (exploratory): {a} vs {b} ({what})", lines)
+    secondary(data, lines)
     pops(lines, data)
     text = "\n".join(lines)
     print(text)
